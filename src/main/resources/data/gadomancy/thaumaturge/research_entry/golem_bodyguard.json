@@ -1,0 +1,54 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.golem_bodyguard.title",
+  "parents": [
+    "thaumaturge:seal_guard",
+    "thaumaturge:golem_direct"
+  ],
+  "column": 5,
+  "row": -3,
+  "icons": [
+    "thaumaturge:seal_guard"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.golem_bodyguard.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.gadomancy.golem_bodyguard.stage_1"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 3
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

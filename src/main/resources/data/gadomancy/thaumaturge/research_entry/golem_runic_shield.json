@@ -1,0 +1,54 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.golem_runic_shield.title",
+  "parents": [
+    "gadomancy:golem_silverwood",
+    "thaumaturge:runic_shielding",
+    "thaumaturge:golem_accessories"
+  ],
+  "column": 0,
+  "row": 0,
+  "icons": [
+    "gadomancy:runic_golem_girdle"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.golem_runic_shield.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.gadomancy.golem_runic_shield.stage_1",
+      "recipes": [
+        "gadomancy:infusion/runic_golem_girdle"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 3
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden"
+  ]
+}

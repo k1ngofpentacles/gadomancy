@@ -88,6 +88,48 @@ for e in json.load(open('tools/g1_effect_entries.json', encoding='utf-8')):
     L[f'research.{NS}.{e["entry"]}.title'] = e['aspect'].capitalize()
     L[f'research.{NS}.{e["entry"]}.stage_0'] = effect_text(e['original']) + '.'
 
+# ---------------------------------------------------------------- Golems (G2-1)
+L[f'item.{NS}.silverwood_golem_frame'] = 'Silverwood Golem Frame'
+L[f'item.{NS}.runic_golem_girdle'] = 'Runic Golem Girdle'
+L[f'golem.material.{NS}.silverwood'] = 'Silverwood'
+L[f'golem.material.text.{NS}.silverwood'] = (
+    'The golem is built on a frame of silverwood. It is light and quick like a wooden golem, a little sturdier, and silverwood '
+    'carries a runic shield better than any other body.')
+# GOLEMSILVERWOOD page: the original with the upgrade sentence and the "Upgrades: 3" line removed (user Q2); one sentence on the
+# larger runic shield stands in their place.
+page = o('gadomancy.research_page.GOLEMSILVERWOOD.1')
+UPG_SENTENCE = ' The extra magical affinities of silverwood allow this golem to hold more upgrades.'
+UPG_LINE = '<BR>§lUpgrades:§r 3'
+# Host golems have no carry stat either (same rule as Q2: a stat with no host counterpart is dropped).
+CARRY_LINE = '<BR>§lCarry Limit:§r 8'
+assert UPG_SENTENCE in page and UPG_LINE in page and CARRY_LINE in page, 'the original silverwood page changed'
+page = page.replace(UPG_SENTENCE, " Its runic shield (Golemic Shielding) is larger than that of any other golem.").replace(UPG_LINE, '')
+page = page.replace(CARRY_LINE, '')
+L[f'research.{NS}.golem_silverwood.title'] = o('tc.research_name.GADOMANCY.GOLEMSILVERWOOD')
+L[f'research.{NS}.golem_silverwood.stage_0'] = join(o('tc.research_text.GADOMANCY.GOLEMSILVERWOOD'), fix(page))
+L[f'research.{NS}.golem_silverwood.stage_1'] = (
+    "The infusion makes a Silverwood Golem Frame. Used at the golem builder as the golem's body material, it builds a Silverwood golem.")
+# GOLEMRUNICSHIELD page: the original, plus a line on how it is worn on the host.
+L[f'research.{NS}.golem_runic_shield.title'] = o('tc.research_name.GADOMANCY.GOLEMRUNICSHIELD')
+L[f'research.{NS}.golem_runic_shield.stage_0'] = join(
+    o('tc.research_text.GADOMANCY.GOLEMRUNICSHIELD'), fix(o('gadomancy.research_page.GOLEMRUNICSHIELD.1')),
+    "The Runic Golem Girdle is worn like other golem accessories: use it on a golem, and it is returned when the golem is picked up.")
+L[f'research.{NS}.golem_runic_shield.stage_1'] = (
+    "A Fancy Belt, two Salis Mundus and the right aspects make a Runic Golem Girdle.")
+# GOLEMCOREBODYGUARD: the original's text, then how the host does it (user Q6: no item).
+L[f'research.{NS}.golem_bodyguard.title'] = o('tc.research_name.GADOMANCY.GOLEMCOREBODYGUARD')
+L[f'research.{NS}.golem_bodyguard.stage_0'] = join(
+    o('tc.research_text.GADOMANCY.GOLEMCOREBODYGUARD'), fix(o('gadomancy.research_page.GOLEMCOREBODYGUARD.1')))
+L[f'research.{NS}.golem_bodyguard.stage_1'] = (
+    "No new core is needed here. Click a golem with the Golemancer's Bell and it follows you like a tamed wolf. Given an "
+    "Aggression Module (the fighter addon), it also attacks whatever hurts you and whatever you attack.")
+# GOLEMCOREBREAK: the original's first sentence, then the host's seal (decision 2: no item).
+L[f'research.{NS}.golem_break.title'] = o('tc.research_name.GADOMANCY.GOLEMCOREBREAK')
+L[f'research.{NS}.golem_break.stage_0'] = join(
+    o('tc.research_text.GADOMANCY.GOLEMCOREBREAK'), o('gadomancy.research_page.GOLEMCOREBREAK.1').split('<BR>')[0])
+L[f'research.{NS}.golem_break.stage_1'] = (
+    "No new core is needed here. The Control Seal: Block Breaker (see its own entry) sends golems to break the blocks of its area.")
+
 out = f'src/main/resources/assets/{NS}/lang/en_us.json'
 os.makedirs(os.path.dirname(out), exist_ok=True)
 json.dump(dict(sorted(L.items())), open(out, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)

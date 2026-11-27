@@ -1,6 +1,9 @@
 package dev.movingcastle.gadomancy;
 
+import dev.movingcastle.gadomancy.golem.GolemShieldEvents;
 import dev.movingcastle.gadomancy.network.AchromaticPayload;
+import dev.movingcastle.gadomancy.registry.GGolems;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import dev.movingcastle.gadomancy.registry.GAuraEffects;
 import dev.movingcastle.gadomancy.registry.GBlocks;
 import dev.movingcastle.gadomancy.registry.GCreativeTabs;
@@ -32,6 +35,8 @@ public final class Gadomancy {
         GMobEffects.MOB_EFFECTS.register(modBus);
         GAuraEffects.register(modBus);
         modBus.addListener(AchromaticPayload::register);
+        GGolems.MATERIALS.register(modBus);
+        modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(GolemShieldEvents::registerAccessory));
     }
 
     public static ResourceLocation id(String path) {

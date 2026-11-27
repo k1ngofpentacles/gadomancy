@@ -22,6 +22,13 @@ public final class GItems {
     public static final DeferredItem<BlockItem> PYLON_PEAK = ITEMS.registerSimpleBlockItem("pylon_peak", GBlocks.PYLON_PEAK,
             new Item.Properties().rarity(Rarity.RARE));
 
+    /** G2-1: the Silverwood golem's builder component (the original's golem infusion, split in two on the host, user Q3). */
+    public static final DeferredItem<Item> SILVERWOOD_GOLEM_FRAME = ITEMS.registerSimpleItem("silverwood_golem_frame",
+            new Item.Properties().rarity(Rarity.UNCOMMON));
+    /** G2-1: the golem accessory that carries Golemic Shielding (user Q4); bound by the {@code thaumaturge:golem_accessory} data map. */
+    public static final DeferredItem<Item> RUNIC_GOLEM_GIRDLE = ITEMS.registerSimpleItem("runic_golem_girdle",
+            new Item.Properties().rarity(Rarity.RARE).stacksTo(1));
+
     private GItems() {
     }
 }

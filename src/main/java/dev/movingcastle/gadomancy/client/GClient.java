@@ -44,7 +44,11 @@ public final class GClient {
             }
             return type.fallbackColor();
         }, GItems.AURA_CORE.get());
+        // The Runic Golem Girdle is the host's fancy belt texture tinted toward the runic shield's blue (art rule: same item type, tint).
+        event.register((stack, tint) -> RUNIC_BLUE, GItems.RUNIC_GOLEM_GIRDLE.get());
     }
+
+    private static final int RUNIC_BLUE = 0xFF8FB4FF;
 
     /** Selects the blank model (animated blank core art) from the item model's overrides. */
     @SubscribeEvent

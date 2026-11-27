@@ -1,0 +1,46 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.golem_break.title",
+  "parents": [
+    "thaumaturge:seal_harvest",
+    "thaumaturge:elemental_tools"
+  ],
+  "column": 3,
+  "row": -3,
+  "icons": [
+    "thaumaturge:seal_breaker"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.golem_break.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.gadomancy.golem_break.stage_1"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 3
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden"
+  ]
+}

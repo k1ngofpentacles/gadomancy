@@ -1,0 +1,45 @@
+{
+  "type": "gadomancy:arcane_sticky_jar",
+  "vis": 20,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 1
+    }
+  ],
+  "research": {
+    "entry": "gadomancy:sticky_jar",
+    "stage": 1
+  },
+  "pattern": [
+    "J",
+    "S"
+  ],
+  "key": {
+    "J": [
+      {
+        "item": "thaumaturge:jar_normal"
+      },
+      {
+        "item": "thaumaturge:jar_void"
+      },
+      {
+        "item": "gadomancy:mirrored_jar"
+      }
+    ],
+    "S": {
+      "item": "minecraft:slime_ball"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumaturge:jar_normal",
+    "components": {
+      "gadomancy:sticky": {}
+    }
+  }
+}

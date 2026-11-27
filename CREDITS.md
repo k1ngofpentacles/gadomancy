@@ -14,5 +14,9 @@ Original art is LGPL and is reused under that licence; adapted parts are marked 
 - G1-2a reuses Gadomancy's `models/aura_pylon.png`, `aura_pylon_base.png` and `aura_pylon_peak.png` (LGPL, Makeo and the Gadomancy team),
   unaltered, as block textures; the block models are converted from the original's Techne models (`ModelAuraPylon`, `ModelAuraPylonBottom`,
   `ModelAuraPylonTop`), altered: tilted boxes are rounded to the nearest angle block models allow (22.5 degree steps).
+- G3-1 reuses Gadomancy's `models/jar_pot.png` (LGPL, Makeo and the Gadomancy team), unaltered, as the block texture `jar_pot`, and `blocks/jar_remote_side.png` (same licence and authors), unaltered, as the glass side
+  of the mirrored jar (its `jar_remote_top.png` is not used: it is Thaumcraft 4's jar top; the host's top is referenced instead); the pot
+  of the mirrored jar's block model is converted from the original's Techne model (`ModelJarPot`), altered: the pot's inner faces stand
+  0.02 of a pixel off the jar's glass.
 - The Aura Core item, entity, attunement wand event and their text moved here from Thaumic Concilium 0.17.1 (where they were
   already adapted from Gadomancy under the LGPL).

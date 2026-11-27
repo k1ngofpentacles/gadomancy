@@ -1,0 +1,53 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.mirrored_jar.title",
+  "parents": [
+    "thaumaturge:warded_jars",
+    "thaumaturge:mirror_essentia"
+  ],
+  "column": -4,
+  "row": -3,
+  "icons": [
+    "gadomancy:mirrored_jar"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.mirrored_jar.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.gadomancy.mirrored_jar.stage_1",
+      "recipes": [
+        "gadomancy:arcane_workbench/mirrored_jar"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 3
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden"
+  ]
+}

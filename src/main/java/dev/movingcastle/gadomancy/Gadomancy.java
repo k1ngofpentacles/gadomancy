@@ -11,6 +11,7 @@ import dev.movingcastle.gadomancy.registry.GDataComponents;
 import dev.movingcastle.gadomancy.registry.GEntities;
 import dev.movingcastle.gadomancy.registry.GItems;
 import dev.movingcastle.gadomancy.registry.GMobEffects;
+import dev.movingcastle.gadomancy.registry.GRecipes;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -30,6 +31,7 @@ public final class Gadomancy {
         GDataComponents.COMPONENTS.register(modBus);
         GBlocks.register(modBus);
         GItems.ITEMS.register(modBus);
+        GRecipes.SERIALIZERS.register(modBus);
         GEntities.ENTITY_TYPES.register(modBus);
         GCreativeTabs.TABS.register(modBus);
         GMobEffects.MOB_EFFECTS.register(modBus);

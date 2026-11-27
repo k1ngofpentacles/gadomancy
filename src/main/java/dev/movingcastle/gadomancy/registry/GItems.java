@@ -1,7 +1,9 @@
 package dev.movingcastle.gadomancy.registry;
 
 import dev.movingcastle.gadomancy.Gadomancy;
+import com.leclowndu93150.thaumaturge.content.essentia.jar.JarItem;
 import dev.movingcastle.gadomancy.item.AuraCore;
+import dev.movingcastle.gadomancy.jar.MirroredJarItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
@@ -28,6 +30,28 @@ public final class GItems {
     /** G2-1: the golem accessory that carries Golemic Shielding (user Q4); bound by the {@code thaumaturge:golem_accessory} data map. */
     public static final DeferredItem<Item> RUNIC_GOLEM_GIRDLE = ITEMS.registerSimpleItem("runic_golem_girdle",
             new Item.Properties().rarity(Rarity.RARE).stacksTo(1));
+
+    // ---------------------------------------------------------------- G3-1: sticky jars and the mirrored jar
+
+    /** The mirrored jar (original uncommon rarity). The network id travels in the {@code gadomancy:network_id} component. */
+    public static final DeferredItem<MirroredJarItem> MIRRORED_JAR = ITEMS.register("mirrored_jar",
+            () -> new MirroredJarItem(GBlocks.MIRRORED_JAR.get(), new Item.Properties().rarity(Rarity.UNCOMMON)));
+
+    /**
+     * The sticky twins' items: never given out (not in the creative tab; a marked host jar places its twin through
+     * {@code JarEvents}, which runs the twin's own {@code useOn}). They exist so the twin blocks have a {@code BlockItem} to place with.
+     */
+    public static final DeferredItem<JarItem> STICKY_JAR_NORMAL = ITEMS.register("sticky_jar_normal",
+            () -> new JarItem(GBlocks.STICKY_JAR_NORMAL.get(), new Item.Properties()));
+    public static final DeferredItem<JarItem> STICKY_JAR_VOID = ITEMS.register("sticky_jar_void",
+            () -> new JarItem(GBlocks.STICKY_JAR_VOID.get(), new Item.Properties()));
+    public static final DeferredItem<JarItem> STICKY_JAR_MIRRORED = ITEMS.register("sticky_jar_mirrored",
+            () -> new JarItem(GBlocks.STICKY_JAR_MIRRORED.get(), new Item.Properties()));
+
+    /** Items kept out of the creative tab. */
+    public static boolean hidden(Object item) {
+        return item == STICKY_JAR_NORMAL || item == STICKY_JAR_VOID || item == STICKY_JAR_MIRRORED;
+    }
 
     private GItems() {
     }

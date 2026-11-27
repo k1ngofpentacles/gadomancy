@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "thaumaturge:block/jar_normal"
+    },
+    "facing=up": {
+      "model": "thaumaturge:block/jar_normal",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "thaumaturge:block/jar_normal",
+      "x": 90,
+      "y": 180
+    },
+    "facing=south": {
+      "model": "thaumaturge:block/jar_normal",
+      "x": 90
+    },
+    "facing=west": {
+      "model": "thaumaturge:block/jar_normal",
+      "x": 90,
+      "y": 90
+    },
+    "facing=east": {
+      "model": "thaumaturge:block/jar_normal",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

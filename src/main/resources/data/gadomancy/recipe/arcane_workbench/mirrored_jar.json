@@ -1,0 +1,41 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    "GJG",
+    "GMG"
+  ],
+  "key": {
+    "G": {
+      "item": "thaumaturge:log_greatwood"
+    },
+    "J": {
+      "item": "thaumaturge:jar_normal"
+    },
+    "M": {
+      "item": "thaumaturge:mirror_essentia"
+    }
+  },
+  "vis": 30,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    }
+  ],
+  "research": {
+    "entry": "gadomancy:mirrored_jar",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "gadomancy:mirrored_jar"
+  }
+}

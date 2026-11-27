@@ -1,0 +1,338 @@
+{
+  "parent": "thaumaturge:block/jar_normal",
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "gadomancy:block/jar_remote_side"
+  },
+  "children": {
+    "pot": {
+      "ambientocclusion": false,
+      "render_type": "minecraft:cutout",
+      "textures": {
+        "pot": "gadomancy:block/jar_pot",
+        "particle": "gadomancy:block/jar_pot"
+      },
+      "elements": [
+        {
+          "from": [
+            3,
+            0.03,
+            3
+          ],
+          "to": [
+            13,
+            0.03,
+            13
+          ],
+          "faces": {
+            "up": {
+              "uv": [
+                10.0,
+                0.0,
+                15.0,
+                2.5
+              ],
+              "texture": "#pot"
+            },
+            "down": {
+              "uv": [
+                10.0,
+                0.0,
+                15.0,
+                2.5
+              ],
+              "texture": "#pot"
+            }
+          }
+        },
+        {
+          "from": [
+            13.02,
+            0,
+            2
+          ],
+          "to": [
+            14,
+            6,
+            14
+          ],
+          "faces": {
+            "west": {
+              "uv": [
+                0.0,
+                10.0,
+                6.0,
+                11.5
+              ],
+              "texture": "#pot"
+            },
+            "east": {
+              "uv": [
+                6.5,
+                10.0,
+                12.5,
+                11.5
+              ],
+              "texture": "#pot"
+            },
+            "north": {
+              "uv": [
+                6.0,
+                10.0,
+                6.5,
+                11.5
+              ],
+              "texture": "#pot"
+            },
+            "south": {
+              "uv": [
+                12.5,
+                10.0,
+                13.0,
+                11.5
+              ],
+              "texture": "#pot"
+            },
+            "up": {
+              "uv": [
+                6.0,
+                7.0,
+                6.5,
+                10.0
+              ],
+              "texture": "#pot"
+            },
+            "down": {
+              "uv": [
+                6.5,
+                7.0,
+                7.0,
+                10.0
+              ],
+              "texture": "#pot",
+              "cullface": "down"
+            }
+          }
+        },
+        {
+          "from": [
+            2,
+            0,
+            2
+          ],
+          "to": [
+            2.98,
+            6,
+            14
+          ],
+          "faces": {
+            "west": {
+              "uv": [
+                0.0,
+                5.5,
+                6.0,
+                7.0
+              ],
+              "texture": "#pot"
+            },
+            "east": {
+              "uv": [
+                6.5,
+                5.5,
+                12.5,
+                7.0
+              ],
+              "texture": "#pot"
+            },
+            "north": {
+              "uv": [
+                6.0,
+                5.5,
+                6.5,
+                7.0
+              ],
+              "texture": "#pot"
+            },
+            "south": {
+              "uv": [
+                12.5,
+                5.5,
+                13.0,
+                7.0
+              ],
+              "texture": "#pot"
+            },
+            "up": {
+              "uv": [
+                6.0,
+                2.5,
+                6.5,
+                5.5
+              ],
+              "texture": "#pot"
+            },
+            "down": {
+              "uv": [
+                6.5,
+                2.5,
+                7.0,
+                5.5
+              ],
+              "texture": "#pot",
+              "cullface": "down"
+            }
+          }
+        },
+        {
+          "from": [
+            3,
+            0,
+            13.02
+          ],
+          "to": [
+            13,
+            6,
+            14
+          ],
+          "faces": {
+            "west": {
+              "uv": [
+                0.0,
+                13.5,
+                0.5,
+                15.0
+              ],
+              "texture": "#pot"
+            },
+            "east": {
+              "uv": [
+                5.5,
+                13.5,
+                6.0,
+                15.0
+              ],
+              "texture": "#pot"
+            },
+            "north": {
+              "uv": [
+                0.5,
+                13.5,
+                5.5,
+                15.0
+              ],
+              "texture": "#pot"
+            },
+            "south": {
+              "uv": [
+                6.0,
+                13.5,
+                11.0,
+                15.0
+              ],
+              "texture": "#pot"
+            },
+            "up": {
+              "uv": [
+                0.5,
+                13.25,
+                5.5,
+                13.5
+              ],
+              "texture": "#pot"
+            },
+            "down": {
+              "uv": [
+                5.5,
+                13.25,
+                10.5,
+                13.5
+              ],
+              "texture": "#pot",
+              "cullface": "down"
+            }
+          }
+        },
+        {
+          "from": [
+            3,
+            0,
+            2
+          ],
+          "to": [
+            13,
+            6,
+            2.98
+          ],
+          "faces": {
+            "west": {
+              "uv": [
+                0.0,
+                11.75,
+                0.5,
+                13.25
+              ],
+              "texture": "#pot"
+            },
+            "east": {
+              "uv": [
+                5.5,
+                11.75,
+                6.0,
+                13.25
+              ],
+              "texture": "#pot"
+            },
+            "north": {
+              "uv": [
+                0.5,
+                11.75,
+                5.5,
+                13.25
+              ],
+              "texture": "#pot"
+            },
+            "south": {
+              "uv": [
+                6.0,
+                11.75,
+                11.0,
+                13.25
+              ],
+              "texture": "#pot"
+            },
+            "up": {
+              "uv": [
+                0.5,
+                11.5,
+                5.5,
+                11.75
+              ],
+              "texture": "#pot"
+            },
+            "down": {
+              "uv": [
+                5.5,
+                11.5,
+                10.5,
+                11.75
+              ],
+              "texture": "#pot",
+              "cullface": "down"
+            }
+          }
+        }
+      ]
+    },
+    "jar": {
+      "parent": "thaumaturge:block/jar_normal",
+      "textures": {
+        "side": "gadomancy:block/jar_remote_side",
+        "particle": "gadomancy:block/jar_remote_side"
+      }
+    }
+  },
+  "item_render_order": [
+    "pot",
+    "jar"
+  ]
+}

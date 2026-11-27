@@ -1,7 +1,17 @@
 package dev.movingcastle.gadomancy.registry;
 
+import com.leclowndu93150.thaumaturge.api.aspect.AspectCapabilities;
 import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
+import com.leclowndu93150.thaumaturge.content.essentia.item.ComponentEssentia;
+import com.leclowndu93150.thaumaturge.content.essentia.jar.AbstractBlockEntityJar;
+import com.leclowndu93150.thaumaturge.content.essentia.storage.SingleAspectItemStorage;
+import com.leclowndu93150.thaumaturge.registry.TTSoundTypes;
 import dev.movingcastle.gadomancy.Gadomancy;
+import dev.movingcastle.gadomancy.jar.GadoJarBlock;
+import dev.movingcastle.gadomancy.jar.GadoJarEntity;
+import dev.movingcastle.gadomancy.jar.JarKind;
+import java.util.List;
+import net.minecraft.world.level.ItemLike;
 import dev.movingcastle.gadomancy.block.AuraPylonBlock;
 import dev.movingcastle.gadomancy.block.AuraPylonBlockEntity;
 import dev.movingcastle.gadomancy.block.PylonPeakBlock;
@@ -38,6 +48,53 @@ public final class GBlocks {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PylonPeakBlockEntity>> PYLON_PEAK_BE = BLOCK_ENTITIES.register("pylon_peak",
             () -> BlockEntityType.Builder.of(PylonPeakBlockEntity::new, PYLON_PEAK.get()).build(null));
 
+    // ---------------------------------------------------------------- G3-1: sticky jars and the mirrored jar
+
+    /** The host jar's properties (hardness 0.3, jar sound), as its own registration. */
+    private static BlockBehaviour.Properties jar() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(0.3F).sound(TTSoundTypes.JAR).noOcclusion();
+    }
+
+    /** The standing mirrored jar (original {@code BlockRemoteJar}). */
+    public static final DeferredBlock<GadoJarBlock> MIRRORED_JAR = BLOCKS.register("mirrored_jar",
+            () -> new GadoJarBlock(jar(), JarKind.MIRRORED, false));
+    /** The sticky twins: they hang from the face they were placed against ({@code FACING}), drop the marked plain jar item. */
+    public static final DeferredBlock<GadoJarBlock> STICKY_JAR_NORMAL = BLOCKS.register("sticky_jar_normal",
+            () -> new GadoJarBlock(jar(), JarKind.NORMAL, true));
+    public static final DeferredBlock<GadoJarBlock> STICKY_JAR_VOID = BLOCKS.register("sticky_jar_void",
+            () -> new GadoJarBlock(jar(), JarKind.VOID, true));
+    public static final DeferredBlock<GadoJarBlock> STICKY_JAR_MIRRORED = BLOCKS.register("sticky_jar_mirrored",
+            () -> new GadoJarBlock(jar(), JarKind.MIRRORED, true));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GadoJarEntity>> MIRRORED_JAR_BE = jarEntity("mirrored_jar", MIRRORED_JAR);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GadoJarEntity>> STICKY_JAR_BE = jarEntity("sticky_jar_normal", STICKY_JAR_NORMAL);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GadoJarEntity>> STICKY_VOID_BE = jarEntity("sticky_jar_void", STICKY_JAR_VOID);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GadoJarEntity>> STICKY_MIRRORED_BE = jarEntity("sticky_jar_mirrored", STICKY_JAR_MIRRORED);
+
+    private static DeferredHolder<BlockEntityType<?>, BlockEntityType<GadoJarEntity>> jarEntity(String name, DeferredBlock<GadoJarBlock> block) {
+        return BLOCK_ENTITIES.register(name, () -> BlockEntityType.Builder.of(GadoJarEntity::new, block.get()).build(null));
+    }
+
+    /** The block entity type of a jar block (the block asks for it: {@code AbstractBlockJar.jarType()}). */
+    public static BlockEntityType<GadoJarEntity> jarEntity(JarKind kind, boolean sticky) {
+        if (!sticky) {
+            if (kind == JarKind.MIRRORED) {
+                return MIRRORED_JAR_BE.get();
+            }
+            throw new IllegalArgumentException("only the mirrored jar has a standing Gadomancy block");
+        }
+        return switch (kind) {
+            case NORMAL -> STICKY_JAR_BE.get();
+            case VOID -> STICKY_VOID_BE.get();
+            case MIRRORED -> STICKY_MIRRORED_BE.get();
+        };
+    }
+
+    /** The four jar block entity types (renderers, capabilities and tests iterate this). */
+    public static List<DeferredHolder<BlockEntityType<?>, BlockEntityType<GadoJarEntity>>> jarEntities() {
+        return List.of(MIRRORED_JAR_BE, STICKY_JAR_BE, STICKY_VOID_BE, STICKY_MIRRORED_BE);
+    }
+
     private GBlocks() {
     }
 
@@ -49,5 +106,18 @@ public final class GBlocks {
 
     private static void capabilities(RegisterCapabilitiesEvent event) {
         EssentiaCapabilities.registerConduit(event, AURA_PYLON_BE.get(), (be, side) -> be);
+        // The same three registrations the host makes for its jars (TTCapabilities.jarCapabilities): tubes and storage on the connecting
+        // face only (the host asks connectsOn, which GadoJarEntity answers for the jar's own top), the aspect container on every face.
+        for (DeferredHolder<BlockEntityType<?>, BlockEntityType<GadoJarEntity>> holder : jarEntities()) {
+            BlockEntityType<GadoJarEntity> type = holder.get();
+            EssentiaCapabilities.registerConduit(event, type, (be, side) -> side != null && !be.connectsOn(side) ? null : be);
+            event.registerBlockEntity(EssentiaCapabilities.STORAGE, type, (be, side) -> side != null && be.connectsOn(side) ? be.storage(side) : null);
+            event.registerBlockEntity(AspectCapabilities.CONTAINER, type, (be, side) -> be);
+        }
+        // The jar items' essentia (phials fill and drain a held jar; the host registers its two jar items the same way).
+        ItemLike[] jarItems = {GItems.MIRRORED_JAR.get(), GItems.STICKY_JAR_NORMAL.get(), GItems.STICKY_JAR_VOID.get(), GItems.STICKY_JAR_MIRRORED.get()};
+        event.registerItem(EssentiaCapabilities.CONTAINER, (stack, ctx) -> ComponentEssentia.jar(stack), jarItems);
+        event.registerItem(EssentiaCapabilities.ITEM_STORAGE,
+                (stack, ctx) -> new SingleAspectItemStorage(stack, ComponentEssentia::jar, AbstractBlockEntityJar.CAPACITY, false), jarItems);
     }
 }

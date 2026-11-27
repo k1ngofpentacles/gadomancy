@@ -3,9 +3,11 @@ package dev.movingcastle.gadomancy.client;
 import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
 import dev.movingcastle.gadomancy.Gadomancy;
 import dev.movingcastle.gadomancy.item.AuraCore;
+import dev.movingcastle.gadomancy.registry.GBlocks;
 import dev.movingcastle.gadomancy.registry.GEntities;
 import dev.movingcastle.gadomancy.registry.GItems;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.entity.ItemEntityRenderer;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.neoforged.api.distmarker.Dist;
@@ -14,6 +16,8 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 /** Client-only registration. */
 @EventBusSubscriber(modid = Gadomancy.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -25,6 +29,27 @@ public final class GClient {
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(GEntities.AURA_CORE.get(), ItemEntityRenderer::new);
         event.registerEntityRenderer(GEntities.PYLON_CRYSTAL.get(), PylonCrystalRenderer::new);
+        // G3-1: one renderer for the four jar block entities (liquid, label, brace and lid extension turned onto the face a sticky jar
+        // hangs from; the mirror pane inside an empty mirrored jar). The host registers its own renderer for its three types only.
+        for (var type : GBlocks.jarEntities()) {
+            event.registerBlockEntityRenderer(type.get(), GadoJarRenderer::new);
+        }
+    }
+
+    /** The mirrored jar item is drawn by code, like the host's jar items (liquid, label, and the mirror while it is empty). */
+    @SubscribeEvent
+    public static void itemRenderers(RegisterClientExtensionsEvent event) {
+        event.registerItem(new IClientItemExtensions() {
+            private BlockEntityWithoutLevelRenderer renderer;
+
+            @Override
+            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                if (this.renderer == null) {
+                    this.renderer = new MirroredJarItemRenderer();
+                }
+                return this.renderer;
+            }
+        }, GItems.MIRRORED_JAR.get());
     }
 
     /** The core layer takes its aspect's colour (original: getColorFromItemStack pass 0); the border stays untinted. */

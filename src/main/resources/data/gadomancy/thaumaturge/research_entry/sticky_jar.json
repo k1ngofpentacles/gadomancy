@@ -1,0 +1,44 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.sticky_jar.title",
+  "parents": [
+    "thaumaturge:warded_jars"
+  ],
+  "column": -5,
+  "row": -5,
+  "icons": [
+    "thaumaturge:jar_normal"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.sticky_jar.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.gadomancy.sticky_jar.stage_1",
+      "recipes": [
+        "gadomancy:arcane_workbench/sticky_jar"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 3
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

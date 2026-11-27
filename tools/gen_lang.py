@@ -130,6 +130,27 @@ L[f'research.{NS}.golem_break.stage_0'] = join(
 L[f'research.{NS}.golem_break.stage_1'] = (
     "No new core is needed here. The Control Seal: Block Breaker (see its own entry) sends golems to break the blocks of its area.")
 
+# ---------------------------------------------------------------- Sticky jars and the mirrored jar (G3-1)
+L[f'block.{NS}.mirrored_jar'] = o('tile.BlockRemoteJar.name')
+for n in ('sticky_jar_normal', 'sticky_jar_void', 'sticky_jar_mirrored'):
+    L[f'block.{NS}.{n}'] = o('tile.BlockStickyJar.name')
+L[f'{NS}.lore.stickyjar'] = o('gadomancy.lore.stickyjar')
+L[f'{NS}.lore.remotejar'] = o('gadomancy.lore.remotejar')
+for k in ('new', 'clear', 'connected'):
+    L[f'{NS}.info.RemoteJar.{k}'] = o(f'gadomancy.info.RemoteJar.{k}')
+L[f'research.{NS}.sticky_jar.title'] = o('tc.research_name.GADOMANCY.STICKYJAR')
+L[f'research.{NS}.sticky_jar.stage_0'] = join(o('tc.research_text.GADOMANCY.STICKYJAR'), fix(o('gadomancy.research_page.STICKYJAR.1')))
+L[f'research.{NS}.sticky_jar.stage_1'] = (
+    "Craft it in the arcane workbench: a warded jar, a void jar or a mirrored jar with a slimeball in the slot directly below it. "
+    "Placed against any face, it hangs there with its base on that face; essentia tubes join its lid, the side away from the surface. "
+    "Its contents, label and brace go with it when it is broken, and the adhesive stays.")
+L[f'research.{NS}.mirrored_jar.title'] = o('tc.research_name.GADOMANCY.REMOTEJAR')
+L[f'research.{NS}.mirrored_jar.stage_0'] = join(o('tc.research_text.GADOMANCY.REMOTEJAR'), fix(o('gadomancy.research_page.REMOTEJAR.1')))
+L[f'research.{NS}.mirrored_jar.stage_1'] = join(
+    fix(o('gadomancy.research_page.REMOTEJAR.2')),
+    "Right-click a placed mirrored jar with a mirrored jar to copy its network onto the item; place the item to join. "
+    "Sneak and use the item in the air to clear it.")
+
 out = f'src/main/resources/assets/{NS}/lang/en_us.json'
 os.makedirs(os.path.dirname(out), exist_ok=True)
 json.dump(dict(sorted(L.items())), open(out, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)

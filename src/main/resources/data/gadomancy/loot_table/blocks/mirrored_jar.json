@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "gadomancy:blocks/mirrored_jar",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "gadomancy:mirrored_jar",
+          "functions": [
+            {
+              "function": "minecraft:copy_components",
+              "source": "block_entity",
+              "include": [
+                "thaumaturge:essentia_contents",
+                "thaumaturge:aspect_filter",
+                "gadomancy:network_id"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

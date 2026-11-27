@@ -16,10 +16,18 @@ public final class GCreativeTabs {
             .icon(() -> AuraCore.stack(AuraCore.Type.AIR))
             .displayItems((params, out) -> {
                 GItems.ITEMS.getEntries().forEach(item -> {
-                    if (item != GItems.AURA_CORE) {
+                    if (item != GItems.AURA_CORE && !GItems.hidden(item)) {
                         out.accept(item.get());
                     }
                 });
+                // G3-1: the sticky variants of the host's jars and ours (the marked items the sticky recipe makes).
+                for (net.minecraft.world.item.Item jar : new net.minecraft.world.item.Item[] {
+                        com.leclowndu93150.thaumaturge.registry.TTItems.JAR_NORMAL.get(),
+                        com.leclowndu93150.thaumaturge.registry.TTItems.JAR_VOID.get(), GItems.MIRRORED_JAR.get()}) {
+                    net.minecraft.world.item.ItemStack sticky = new net.minecraft.world.item.ItemStack(jar);
+                    sticky.set(GDataComponents.STICKY.get(), net.minecraft.util.Unit.INSTANCE);
+                    out.accept(sticky);
+                }
                 for (AuraCore.Type type : AuraCore.Type.values()) {
                     out.accept(AuraCore.stack(type));
                 }

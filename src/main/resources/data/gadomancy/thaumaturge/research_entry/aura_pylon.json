@@ -1,0 +1,91 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura_pylon.title",
+  "parents": [
+    "gadomancy:aura_core",
+    "thaumaturge:tubes"
+  ],
+  "column": 0,
+  "row": 9,
+  "icons": [
+    "gadomancy:pylon_peak"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura_pylon.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.gadomancy.aura_pylon.stage_1",
+      "recipes": [
+        "gadomancy:arcane_workbench/aura_pylon",
+        "gadomancy:arcane_workbench/pylon_peak"
+      ],
+      "construct": {
+        "x_size": 1,
+        "y_size": 4,
+        "z_size": 1,
+        "cells": [
+          "gadomancy:pylon_peak",
+          "gadomancy:aura_pylon",
+          "gadomancy:aura_pylon",
+          "gadomancy:aura_pylon"
+        ],
+        "cost": [
+          {
+            "aspect": "thaumaturge:aer",
+            "amount": 150
+          },
+          {
+            "aspect": "thaumaturge:terra",
+            "amount": 150
+          },
+          {
+            "aspect": "thaumaturge:ignis",
+            "amount": 150
+          },
+          {
+            "aspect": "thaumaturge:aqua",
+            "amount": 150
+          },
+          {
+            "aspect": "thaumaturge:ordo",
+            "amount": 150
+          },
+          {
+            "aspect": "thaumaturge:perditio",
+            "amount": 150
+          }
+        ]
+      }
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 3
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

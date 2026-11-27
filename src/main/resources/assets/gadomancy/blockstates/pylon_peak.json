@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "formed=true": {
+      "model": "gadomancy:block/pylon_peak"
+    },
+    "formed=false": {
+      "model": "gadomancy:block/pylon_peak"
+    }
+  }
+}

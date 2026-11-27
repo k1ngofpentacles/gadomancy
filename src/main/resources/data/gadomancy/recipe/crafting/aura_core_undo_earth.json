@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "thaumicconcilium"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "gadomancy:aura_core",
+      "components": {
+        "gadomancy:core_type": "earth"
+      }
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "gadomancy:aura_core"
+  }
+}

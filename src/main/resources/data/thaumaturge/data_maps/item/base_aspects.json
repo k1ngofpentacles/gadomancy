@@ -1,0 +1,58 @@
+{
+  "values": {
+    "gadomancy:aura_core": [
+      {
+        "aspect": "thaumaturge:auram",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 5
+      }
+    ],
+    "gadomancy:aura_pylon": [
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 12
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 4
+      }
+    ],
+    "gadomancy:pylon_peak": [
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:auram",
+        "amount": 12
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 4
+      }
+    ]
+  }
+}

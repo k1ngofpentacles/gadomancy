@@ -1,0 +1,57 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.core_cleaning.title",
+  "parents": [
+    "gadomancy:aura_core"
+  ],
+  "column": 1,
+  "row": 5,
+  "icons": [
+    "gadomancy:aura_core"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.core_cleaning.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.gadomancy.core_cleaning.stage_1",
+      "recipes": [
+        "gadomancy:crucible/aura_core_clean_air",
+        "gadomancy:crucible/aura_core_clean_fire",
+        "gadomancy:crucible/aura_core_clean_water",
+        "gadomancy:crucible/aura_core_clean_earth",
+        "gadomancy:crucible/aura_core_clean_order",
+        "gadomancy:crucible/aura_core_clean_entropy"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 4
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

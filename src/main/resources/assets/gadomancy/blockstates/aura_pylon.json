@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "base=true,role=none": {
+      "model": "gadomancy:block/aura_pylon_base"
+    },
+    "base=false,role=none": {
+      "model": "gadomancy:block/aura_pylon"
+    },
+    "base=true,role=input": {
+      "model": "gadomancy:block/aura_pylon_base"
+    },
+    "base=false,role=input": {
+      "model": "gadomancy:block/aura_pylon_base"
+    },
+    "base=true,role=middle": {
+      "model": "gadomancy:block/aura_pylon_base"
+    },
+    "base=false,role=middle": {
+      "model": "gadomancy:block/aura_pylon"
+    },
+    "base=true,role=master": {
+      "model": "gadomancy:block/aura_pylon_base"
+    },
+    "base=false,role=master": {
+      "model": "gadomancy:block/aura_pylon"
+    }
+  }
+}

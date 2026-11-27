@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "gadomancy:item/aura_core_core",
+    "layer1": "gadomancy:item/aura_core_border"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "gadomancy:blank": 1
+      },
+      "model": "gadomancy:item/aura_core_blank"
+    }
+  ]
+}

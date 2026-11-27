@@ -1,0 +1,328 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura_core.title",
+  "parents": [
+    "thaumaturge:infusion",
+    "thaumaturge:metallurgy"
+  ],
+  "column": -1,
+  "row": 6,
+  "icons": [
+    "gadomancy:aura_core"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura_core.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.gadomancy.aura_core.stage_1",
+      "recipes": [
+        "gadomancy:infusion/aura_core"
+      ]
+    },
+    {
+      "text": "research.gadomancy.aura_core.stage_2",
+      "construct": {
+        "x_size": 3,
+        "y_size": 2,
+        "z_size": 3,
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          "thaumaturge:crystal_aer",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "cost": [
+          {
+            "aspect": "thaumaturge:aer",
+            "amount": 84
+          }
+        ]
+      }
+    },
+    {
+      "text": "research.gadomancy.aura_core.stage_3",
+      "construct": {
+        "x_size": 3,
+        "y_size": 2,
+        "z_size": 3,
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          "thaumaturge:crystal_ignis",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "cost": [
+          {
+            "aspect": "thaumaturge:ignis",
+            "amount": 84
+          }
+        ]
+      }
+    },
+    {
+      "text": "research.gadomancy.aura_core.stage_4",
+      "construct": {
+        "x_size": 3,
+        "y_size": 2,
+        "z_size": 3,
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          "thaumaturge:crystal_aqua",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "cost": [
+          {
+            "aspect": "thaumaturge:aqua",
+            "amount": 84
+          }
+        ]
+      }
+    },
+    {
+      "text": "research.gadomancy.aura_core.stage_5",
+      "construct": {
+        "x_size": 3,
+        "y_size": 2,
+        "z_size": 3,
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          "thaumaturge:crystal_terra",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "cost": [
+          {
+            "aspect": "thaumaturge:terra",
+            "amount": 84
+          }
+        ]
+      }
+    },
+    {
+      "text": "research.gadomancy.aura_core.stage_6",
+      "construct": {
+        "x_size": 3,
+        "y_size": 2,
+        "z_size": 3,
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          "thaumaturge:crystal_ordo",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "cost": [
+          {
+            "aspect": "thaumaturge:ordo",
+            "amount": 84
+          }
+        ]
+      }
+    },
+    {
+      "text": "research.gadomancy.aura_core.stage_7",
+      "construct": {
+        "x_size": 3,
+        "y_size": 2,
+        "z_size": 3,
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          "thaumaturge:crystal_perditio",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "cost": [
+          {
+            "aspect": "thaumaturge:perditio",
+            "amount": 84
+          }
+        ]
+      }
+    },
+    {
+      "text": "research.gadomancy.aura_core.stage_8",
+      "construct": {
+        "x_size": 3,
+        "y_size": 2,
+        "z_size": 3,
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "cost": [
+          {
+            "aspect": "thaumaturge:aer",
+            "amount": 14
+          },
+          {
+            "aspect": "thaumaturge:terra",
+            "amount": 14
+          },
+          {
+            "aspect": "thaumaturge:ignis",
+            "amount": 14
+          },
+          {
+            "aspect": "thaumaturge:aqua",
+            "amount": 14
+          },
+          {
+            "aspect": "thaumaturge:ordo",
+            "amount": 14
+          },
+          {
+            "aspect": "thaumaturge:perditio",
+            "amount": 14
+          }
+        ]
+      }
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 9
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 3
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    " N ",
+    "ACA",
+    " P "
+  ],
+  "key": {
+    "A": {
+      "item": "thaumaturge:alumentum"
+    },
+    "N": {
+      "item": "thaumaturge:nitor_yellow"
+    },
+    "C": {
+      "type": "neoforge:components",
+      "items": "gadomancy:aura_core",
+      "components": {
+        "gadomancy:core_type": "fire"
+      }
+    },
+    "P": {
+      "item": "gadomancy:aura_pylon"
+    }
+  },
+  "vis": 280,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 9
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 7
+    }
+  ],
+  "research": {
+    "entry": "gadomancy:aura_pylon",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "gadomancy:pylon_peak"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "background": "gadomancy:textures/researchback.png",
+  "overlay_background": "thaumaturge:textures/gui/gui_research_back_over.png",
+  "icon": "gadomancy:textures/category.png",
+  "index": 22,
+  "required_research": "thaumaturge:infusion",
+  "formula": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 20
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 5
+    }
+  ]
+}

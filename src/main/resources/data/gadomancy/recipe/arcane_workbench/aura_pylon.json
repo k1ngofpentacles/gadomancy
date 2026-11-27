@@ -1,0 +1,46 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    "TST",
+    "S S",
+    "TJT"
+  ],
+  "key": {
+    "T": {
+      "item": "thaumaturge:tube_oneway"
+    },
+    "S": {
+      "item": "thaumaturge:log_silverwood"
+    },
+    "J": {
+      "item": "thaumaturge:jar_normal"
+    }
+  },
+  "vis": 230,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 5
+    }
+  ],
+  "research": {
+    "entry": "gadomancy:aura_pylon",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "gadomancy:aura_pylon"
+  }
+}

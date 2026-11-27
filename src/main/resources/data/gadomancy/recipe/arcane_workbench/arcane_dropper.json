@@ -1,0 +1,45 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    "SDS",
+    "BAB",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "thaumaturge:stone_arcane"
+    },
+    "D": {
+      "item": "minecraft:dropper"
+    },
+    "B": {
+      "item": "thaumaturge:bellows"
+    },
+    "A": {
+      "item": "thaumaturge:alchemical_construct"
+    }
+  },
+  "vis": 38,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 1
+    }
+  ],
+  "research": {
+    "entry": "gadomancy:arcane_dropper",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "gadomancy:arcane_dropper"
+  }
+}

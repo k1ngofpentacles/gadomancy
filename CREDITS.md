@@ -18,5 +18,9 @@ Original art is LGPL and is reused under that licence; adapted parts are marked 
   of the mirrored jar (its `jar_remote_top.png` is not used: it is Thaumcraft 4's jar top; the host's top is referenced instead); the pot
   of the mirrored jar's block model is converted from the original's Techne model (`ModelJarPot`), altered: the pot's inner faces stand
   0.02 of a pixel off the jar's glass.
+- G3-2 reuses Gadomancy's `models/arcane_dropper.png`, `models/arcane_packager.png` and `gui/gui_packager.png` (LGPL, Makeo and the Gadomancy team),
+  unaltered, as the block textures `arcane_dropper` and `arcane_packager` and the packager's screen; the block models are converted from the
+  original's Techne models (`ModelArcaneDropper`, `ModelArcanePackager`), altered: the dropper has one baked model per facing and flip, and the
+  packager's moving piston (`ModelPackagerPiston`) is not part of the static model. The piston is drawn by `client/ArcanePackagerRenderer` from the same model boxes with Gadomancy's `models/packager_piston.png` (LGPL, unaltered) as `textures/block/packager_piston.png`; the packager's window panels are given their picture on both faces. The package items use the host's loot bag art by reference.
 - The Aura Core item, entity, attunement wand event and their text moved here from Thaumic Concilium 0.17.1 (where they were
   already adapted from Gadomancy under the LGPL).

@@ -32,6 +32,11 @@ public final class GDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<UUID>> NETWORK_ID =
             COMPONENTS.registerComponentType("network_id", b -> b.persistent(UUIDUtil.CODEC).networkSynchronized(UUIDUtil.STREAM_CODEC));
 
+    /** G3-2: the stacks inside an Arcane Package (original: the compressed {@code items} NBT bytes). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<dev.movingcastle.gadomancy.packager.PackageContents>> PACKAGE_CONTENTS =
+            COMPONENTS.registerComponentType("package_contents", b -> b.persistent(dev.movingcastle.gadomancy.packager.PackageContents.CODEC)
+                    .networkSynchronized(dev.movingcastle.gadomancy.packager.PackageContents.STREAM_CODEC));
+
     private GDataComponents() {
     }
 }

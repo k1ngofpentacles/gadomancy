@@ -34,6 +34,15 @@ public final class GClient {
         for (var type : GBlocks.jarEntities()) {
             event.registerBlockEntityRenderer(type.get(), GadoJarRenderer::new);
         }
+        // G3-2: the bellows pumping inside the dropper, and the packager's piston.
+        event.registerBlockEntityRenderer(GBlocks.ARCANE_DROPPER_BE.get(), ArcaneDropperRenderer::new);
+        event.registerBlockEntityRenderer(GBlocks.ARCANE_PACKAGER_BE.get(), ArcanePackagerRenderer::new);
+    }
+
+    /** G3-2: the packager's screen. */
+    @SubscribeEvent
+    public static void screens(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) {
+        event.register(dev.movingcastle.gadomancy.registry.GMenus.PACKAGER.get(), PackagerScreen::new);
     }
 
     /** The mirrored jar item is drawn by code, like the host's jar items (liquid, label, and the mirror while it is empty). */

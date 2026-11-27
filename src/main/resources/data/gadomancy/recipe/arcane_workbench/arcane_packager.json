@@ -1,0 +1,55 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    "PSP",
+    "GCG",
+    "JTJ"
+  ],
+  "key": {
+    "P": {
+      "item": "thaumaturge:plank_greatwood"
+    },
+    "S": {
+      "item": "minecraft:piston"
+    },
+    "G": {
+      "item": "thaumaturge:warded_glass"
+    },
+    "C": {
+      "type": "neoforge:components",
+      "items": "gadomancy:aura_core",
+      "components": {
+        "gadomancy:core_type": "air"
+      }
+    },
+    "J": {
+      "item": "thaumaturge:jar_normal"
+    },
+    "T": {
+      "item": "thaumaturge:arcane_workbench"
+    }
+  },
+  "vis": 210,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 5
+    }
+  ],
+  "research": {
+    "entry": "gadomancy:arcane_packager",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "gadomancy:arcane_packager"
+  }
+}

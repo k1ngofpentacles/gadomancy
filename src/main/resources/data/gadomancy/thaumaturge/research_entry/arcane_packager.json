@@ -1,0 +1,53 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.arcane_packager.title",
+  "parents": [
+    "gadomancy:aura_core",
+    "thaumaturge:warded_arcana"
+  ],
+  "column": 2,
+  "row": 7,
+  "icons": [
+    "gadomancy:arcane_packager"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.arcane_packager.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.gadomancy.arcane_packager.stage_1",
+      "recipes": [
+        "gadomancy:arcane_workbench/arcane_packager"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 4
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

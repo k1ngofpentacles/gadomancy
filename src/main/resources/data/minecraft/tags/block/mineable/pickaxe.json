@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "gadomancy:aura_pylon",
-    "gadomancy:pylon_peak"
+    "gadomancy:pylon_peak",
+    "gadomancy:arcane_dropper",
+    "gadomancy:arcane_packager"
   ]
 }

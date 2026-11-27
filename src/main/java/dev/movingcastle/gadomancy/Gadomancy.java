@@ -32,6 +32,7 @@ public final class Gadomancy {
         GBlocks.register(modBus);
         GItems.ITEMS.register(modBus);
         GRecipes.SERIALIZERS.register(modBus);
+        dev.movingcastle.gadomancy.registry.GMenus.MENUS.register(modBus);
         GEntities.ENTITY_TYPES.register(modBus);
         GCreativeTabs.TABS.register(modBus);
         GMobEffects.MOB_EFFECTS.register(modBus);

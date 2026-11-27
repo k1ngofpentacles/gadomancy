@@ -1,0 +1,54 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.arcane_dropper.title",
+  "parents": [
+    "thaumaturge:essentia_smelter",
+    "thaumaturge:bellows"
+  ],
+  "column": -1,
+  "row": -3,
+  "icons": [
+    "gadomancy:arcane_dropper"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.arcane_dropper.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.gadomancy.arcane_dropper.stage_1",
+      "recipes": [
+        "gadomancy:arcane_workbench/arcane_dropper"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 3
+    }
+  ],
+  "complexity": 2
+}

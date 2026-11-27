@@ -3,6 +3,7 @@ package dev.movingcastle.gadomancy.registry;
 import dev.movingcastle.gadomancy.Gadomancy;
 import com.leclowndu93150.thaumaturge.content.essentia.jar.JarItem;
 import dev.movingcastle.gadomancy.item.AuraCore;
+import dev.movingcastle.gadomancy.packager.PackageItem;
 import dev.movingcastle.gadomancy.jar.MirroredJarItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -48,9 +49,28 @@ public final class GItems {
     public static final DeferredItem<JarItem> STICKY_JAR_MIRRORED = ITEMS.register("sticky_jar_mirrored",
             () -> new JarItem(GBlocks.STICKY_JAR_MIRRORED.get(), new Item.Properties()));
 
+    // ---------------------------------------------------------------- G3-2: the arcane dropper, the arcane packager and the packages
+
+    public static final DeferredItem<BlockItem> ARCANE_DROPPER = ITEMS.registerSimpleBlockItem("arcane_dropper", GBlocks.ARCANE_DROPPER,
+            new Item.Properties());
+    public static final DeferredItem<BlockItem> ARCANE_PACKAGER = ITEMS.registerSimpleBlockItem("arcane_packager", GBlocks.ARCANE_PACKAGER,
+            new Item.Properties());
+
+    /** Leather package (original meta 0; the host's common loot bag look) and essentia package (meta 1; uncommon look); stack to 16 as TC4's loot bag. */
+    public static final DeferredItem<PackageItem> ARCANE_PACKAGE = ITEMS.register("arcane_package",
+            () -> new PackageItem(new Item.Properties().stacksTo(16), false, false));
+    public static final DeferredItem<PackageItem> ARCANE_PACKAGE_ESSENTIA = ITEMS.register("arcane_package_essentia",
+            () -> new PackageItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON), true, false));
+    /** The packager's "disguise as loot bag" output: not in the creative tab, named as the host bag. */
+    public static final DeferredItem<PackageItem> DISGUISED_PACKAGE = ITEMS.register("disguised_package",
+            () -> new PackageItem(new Item.Properties().stacksTo(16), false, true));
+    public static final DeferredItem<PackageItem> DISGUISED_PACKAGE_ESSENTIA = ITEMS.register("disguised_package_essentia",
+            () -> new PackageItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON), true, true));
+
     /** Items kept out of the creative tab. */
     public static boolean hidden(Object item) {
-        return item == STICKY_JAR_NORMAL || item == STICKY_JAR_VOID || item == STICKY_JAR_MIRRORED;
+        return item == STICKY_JAR_NORMAL || item == STICKY_JAR_VOID || item == STICKY_JAR_MIRRORED
+                || item == DISGUISED_PACKAGE || item == DISGUISED_PACKAGE_ESSENTIA;
     }
 
     private GItems() {

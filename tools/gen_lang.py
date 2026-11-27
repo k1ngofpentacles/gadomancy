@@ -151,6 +151,28 @@ L[f'research.{NS}.mirrored_jar.stage_1'] = join(
     "Right-click a placed mirrored jar with a mirrored jar to copy its network onto the item; place the item to join. "
     "Sneak and use the item in the air to clear it.")
 
+# ---------------------------------------------------------------- Arcane Dropper, Arcane Packager and the packages (G3-2)
+def fix3(t):
+    """fix() plus the spelling slips of the G3-2 pages ("disintergrates", "among of things") and the <LINE> break."""
+    return (fix(t).replace('<LINE>', '<BR>').replace('disintergrate', 'disintegrate').replace('among of things', 'amount of things').replace('Pannus', 'Fabrico'))
+L[f'block.{NS}.arcane_dropper'] = o('tile.BlockArcaneDropper.name')
+L[f'block.{NS}.arcane_packager'] = o('tile.BlockStoneMachine.4.name')
+L[f'item.{NS}.arcane_package'] = o('item.ItemArcanePackage.name')
+L[f'{NS}.info.ArcanePackage'] = o('gadomancy.info.ArcanePackage')
+for k in ('useEssentia', 'autoStart', 'disguisePackage'):
+    L[f'{NS}.info.ArcanePackager.{k}'] = o(f'gadomancy.info.ArcanePackager.{k}')
+L[f'research.{NS}.arcane_dropper.title'] = o('tc.research_name.GADOMANCY.ARCANEDROPPER')
+# the original's joke subtitle (research_text) is kept
+L[f'research.{NS}.arcane_dropper.stage_0'] = join(o('tc.research_text.GADOMANCY.ARCANEDROPPER'), fix3(o('gadomancy.research_page.ARCANEDROPPER.1')))
+L[f'research.{NS}.arcane_dropper.stage_1'] = (
+    "Place it against a block: it opens away from the face you click, and the three flat sides take hoppers and pipes, which see the items "
+    "lying in the box as slots, and ten empty slots that drop what they are given at the open face. A comparator reads how full the box is. "
+    "Dropped over a crucible, an item goes in as if its owner (whoever placed the dropper, while online) had thrown it.")
+L[f'research.{NS}.arcane_packager.title'] = o('tc.research_name.GADOMANCY.ARCANE_PACKAGER')
+L[f'research.{NS}.arcane_packager.locked'] = 'You have not yet held a core attuned to air'
+L[f'research.{NS}.arcane_packager.stage_0'] = join(o('tc.research_text.GADOMANCY.ARCANE_PACKAGER'), fix3(o('gadomancy.research_page.ARCANE_PACKAGER.1')))
+L[f'research.{NS}.arcane_packager.stage_1'] = join(fix3(o('gadomancy.research_page.ARCANE_PACKAGER.3')), fix3(o('gadomancy.research_page.ARCANE_PACKAGER.4')))
+
 out = f'src/main/resources/assets/{NS}/lang/en_us.json'
 os.makedirs(os.path.dirname(out), exist_ok=True)
 json.dump(dict(sorted(L.items())), open(out, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)

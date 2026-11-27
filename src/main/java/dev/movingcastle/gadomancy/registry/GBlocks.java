@@ -7,6 +7,13 @@ import com.leclowndu93150.thaumaturge.content.essentia.jar.AbstractBlockEntityJa
 import com.leclowndu93150.thaumaturge.content.essentia.storage.SingleAspectItemStorage;
 import com.leclowndu93150.thaumaturge.registry.TTSoundTypes;
 import dev.movingcastle.gadomancy.Gadomancy;
+import dev.movingcastle.gadomancy.dropper.ArcaneDropperBlock;
+import dev.movingcastle.gadomancy.dropper.ArcaneDropperEntity;
+import dev.movingcastle.gadomancy.packager.ArcanePackagerBlock;
+import dev.movingcastle.gadomancy.packager.ArcanePackagerEntity;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.items.wrapper.InvWrapper;
+import net.neoforged.neoforge.items.wrapper.SidedInvWrapper;
 import dev.movingcastle.gadomancy.jar.GadoJarBlock;
 import dev.movingcastle.gadomancy.jar.GadoJarEntity;
 import dev.movingcastle.gadomancy.jar.JarKind;
@@ -95,6 +102,24 @@ public final class GBlocks {
         return List.of(MIRRORED_JAR_BE, STICKY_JAR_BE, STICKY_VOID_BE, STICKY_MIRRORED_BE);
     }
 
+    // ---------------------------------------------------------------- G3-2: the arcane dropper and the arcane packager
+
+    /** Original: rock material, hardness 3.5 (the dropper) and 3.0 / resistance 25 (the stone machine the packager is); stone sound. */
+    private static BlockBehaviour.Properties stone(float hardness, float resistance) {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(hardness, resistance).sound(SoundType.STONE)
+                .requiresCorrectToolForDrops().noOcclusion();
+    }
+
+    public static final DeferredBlock<ArcaneDropperBlock> ARCANE_DROPPER = BLOCKS.register("arcane_dropper",
+            () -> new ArcaneDropperBlock(stone(3.5F, 10.0F)));
+    public static final DeferredBlock<ArcanePackagerBlock> ARCANE_PACKAGER = BLOCKS.register("arcane_packager",
+            () -> new ArcanePackagerBlock(stone(3.0F, 25.0F)));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ArcaneDropperEntity>> ARCANE_DROPPER_BE = BLOCK_ENTITIES.register("arcane_dropper",
+            () -> BlockEntityType.Builder.of(ArcaneDropperEntity::new, ARCANE_DROPPER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ArcanePackagerEntity>> ARCANE_PACKAGER_BE = BLOCK_ENTITIES.register("arcane_packager",
+            () -> BlockEntityType.Builder.of(ArcanePackagerEntity::new, ARCANE_PACKAGER.get()).build(null));
+
     private GBlocks() {
     }
 
@@ -114,6 +139,16 @@ public final class GBlocks {
             event.registerBlockEntity(EssentiaCapabilities.STORAGE, type, (be, side) -> side != null && be.connectsOn(side) ? be.storage(side) : null);
             event.registerBlockEntity(AspectCapabilities.CONTAINER, type, (be, side) -> be);
         }
+        // G3-2: the dropper's 3x3x3 box as an item handler on its three flat faces only; the packager's slots on the faces it names, and its
+        // fabrico store on the top face only (the host's jar registrations, with the face test the host jar uses).
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ARCANE_DROPPER_BE.get(),
+                (be, side) -> side != null && ArcaneDropperBlock.isFlatFace(be.getBlockState(), side) ? be.handler() : null);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ARCANE_PACKAGER_BE.get(),
+                (be, side) -> side == null ? new InvWrapper(be) : new SidedInvWrapper(be, side));
+        BlockEntityType<ArcanePackagerEntity> packager = ARCANE_PACKAGER_BE.get();
+        EssentiaCapabilities.registerConduit(event, packager, (be, side) -> side != null && !be.connectsOn(side) ? null : be);
+        event.registerBlockEntity(EssentiaCapabilities.STORAGE, packager, (be, side) -> side != null && be.connectsOn(side) ? be.storage(side) : null);
+        event.registerBlockEntity(AspectCapabilities.CONTAINER, packager, (be, side) -> side == null || be.connectsOn(side) ? be : null);
         // The jar items' essentia (phials fill and drain a held jar; the host registers its two jar items the same way).
         ItemLike[] jarItems = {GItems.MIRRORED_JAR.get(), GItems.STICKY_JAR_NORMAL.get(), GItems.STICKY_JAR_VOID.get(), GItems.STICKY_JAR_MIRRORED.get()};
         event.registerItem(EssentiaCapabilities.CONTAINER, (stack, ctx) -> ComponentEssentia.jar(stack), jarItems);

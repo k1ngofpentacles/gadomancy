@@ -118,3 +118,12 @@ Concilium's seven sin effects are built by its lane on this table (spec in `docs
 - Renderers: the standing mirrored jar uses the host's `JarRenderer` registered directly in `GClient.renderers`. The three sticky block entity types have NO renderer yet (the look pass): `GClient.renderers` carries the TODO, `JarOrientation` the turn.
 - Tests: `GadomancyJarTests` (batch `gadomancy_g3`).
 - Needs in-game testing: the QA checks "Sticky jars" and "Mirrored jars" (after the look pass).
+
+## G3-2: arcane dropper and arcane packager (0.7.0)
+
+- Built (`docs/design/g3-decisions.md` Q8 a): the **Arcane Dropper** (`dropper/`: the 3x3x3 box two blocks in front of the open face as an item handler on its three flat faces, ten empty slots that drop at the open face, comparator, wand-hover outline, hand-over to a crucible as its online owner) and the **Arcane Packager** (`packager/`: nine slots, leather, string, output; fabrico-only store of 8 on the top face; leather+string or 4 fabrico per package; redstone rising edge and auto-start; disguise as the host loot bag; overpressure explosion for nested packages and over 65 536 bytes; menu and screen of the original) with four package items.
+- Crucible hand-over: the host's `attemptSmelt` loop takes about half a stack per call (its index and count move together), so the dropper calls
+  again while the crucible keeps taking; a whole stack goes in as a thrown stack would (lane review fix, tested with a stack of 4).
+- Renderers are the chief's (the packager's piston and the dropper's bellows): `GClient.renderers` carries the TODO; the static models leave the piston out.
+- Tests: `GadomancyLogisticsTests` (batch `gadomancy_g32`, 21); batch `gadomancy_` 84 of 84 PASS.
+- Needs in-game testing: the QA checks Arcane Dropper, Arcane Dropper over a crucible, Arcane Packager, Arcane Packages. Notes: `docs/agents/retro/g3-2-notes.md` (workspace).

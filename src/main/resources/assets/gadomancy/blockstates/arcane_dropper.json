@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "facing=down,flipped=false": {
+      "model": "gadomancy:block/arcane_dropper_down_straight"
+    },
+    "facing=down,flipped=true": {
+      "model": "gadomancy:block/arcane_dropper_down_flipped"
+    },
+    "facing=up,flipped=false": {
+      "model": "gadomancy:block/arcane_dropper_up_straight"
+    },
+    "facing=up,flipped=true": {
+      "model": "gadomancy:block/arcane_dropper_up_flipped"
+    },
+    "facing=north,flipped=false": {
+      "model": "gadomancy:block/arcane_dropper_north_straight"
+    },
+    "facing=north,flipped=true": {
+      "model": "gadomancy:block/arcane_dropper_north_flipped"
+    },
+    "facing=south,flipped=false": {
+      "model": "gadomancy:block/arcane_dropper_south_straight"
+    },
+    "facing=south,flipped=true": {
+      "model": "gadomancy:block/arcane_dropper_south_flipped"
+    },
+    "facing=west,flipped=false": {
+      "model": "gadomancy:block/arcane_dropper_west_straight"
+    },
+    "facing=west,flipped=true": {
+      "model": "gadomancy:block/arcane_dropper_west_flipped"
+    },
+    "facing=east,flipped=false": {
+      "model": "gadomancy:block/arcane_dropper_east_straight"
+    },
+    "facing=east,flipped=true": {
+      "model": "gadomancy:block/arcane_dropper_east_flipped"
+    }
+  }
+}

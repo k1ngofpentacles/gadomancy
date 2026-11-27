@@ -1,10 +1,13 @@
 package dev.movingcastle.gadomancy;
 
+import dev.movingcastle.gadomancy.network.AchromaticPayload;
+import dev.movingcastle.gadomancy.registry.GAuraEffects;
 import dev.movingcastle.gadomancy.registry.GBlocks;
 import dev.movingcastle.gadomancy.registry.GCreativeTabs;
 import dev.movingcastle.gadomancy.registry.GDataComponents;
 import dev.movingcastle.gadomancy.registry.GEntities;
 import dev.movingcastle.gadomancy.registry.GItems;
+import dev.movingcastle.gadomancy.registry.GMobEffects;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -13,7 +16,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Gadomancy (Makeo and the Gadomancy team, LGPL) ported to NeoForge 1.21.1 on top of Thaumaturge.
- * G1 is the aura: the Aura Cores (this cycle), then the Aura Pylon and the aura effects.
+ * G1 is the aura: the Aura Cores, the Aura Pylon and the aura effects (the open table in {@code registry/GAuraEffects}).
  */
 @Mod(Gadomancy.MODID)
 public final class Gadomancy {
@@ -26,6 +29,9 @@ public final class Gadomancy {
         GItems.ITEMS.register(modBus);
         GEntities.ENTITY_TYPES.register(modBus);
         GCreativeTabs.TABS.register(modBus);
+        GMobEffects.MOB_EFFECTS.register(modBus);
+        GAuraEffects.register(modBus);
+        modBus.addListener(AchromaticPayload::register);
     }
 
     public static ResourceLocation id(String path) {

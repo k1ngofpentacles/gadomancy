@@ -1,0 +1,23 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/fabrico.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 6,
+  "row": 9,
+  "icons": [
+    "thaumaturge:textures/aspects/fabrico.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/fabrico.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

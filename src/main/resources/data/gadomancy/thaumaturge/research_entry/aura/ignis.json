@@ -1,0 +1,23 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/ignis.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 4,
+  "row": 10,
+  "icons": [
+    "thaumaturge:textures/aspects/ignis.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/ignis.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

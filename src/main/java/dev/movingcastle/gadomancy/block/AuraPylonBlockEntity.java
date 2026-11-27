@@ -149,7 +149,7 @@ public final class AuraPylonBlockEntity extends BlockEntity implements IEssentia
                 }
                 Holder<IAspect> held = Aspects.resolve(level, this.aspect);
                 if (held != null) {
-                    AuraEffectHooks.dispatch().burn(level, masterPos, held, columnMiddle(masterPos));
+                    AuraEffectHooks.dispatch().burn(level, masterPos, held, columnMiddle(masterPos), this.ticks);
                 }
             }
         }

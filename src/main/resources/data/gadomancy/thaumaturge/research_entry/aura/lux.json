@@ -1,0 +1,23 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/lux.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 6,
+  "row": 10,
+  "icons": [
+    "thaumaturge:textures/aspects/lux.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/lux.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

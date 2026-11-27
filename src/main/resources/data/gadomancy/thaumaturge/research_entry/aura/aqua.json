@@ -1,0 +1,23 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/aqua.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 5,
+  "row": 8,
+  "icons": [
+    "thaumaturge:textures/aspects/aqua.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/aqua.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

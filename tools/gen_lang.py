@@ -64,6 +64,28 @@ L[f'research.{NS}.aura_pylon.stage_1'] = join(
     "Forming: strike the peak (or a pylon beneath it) with a wand holding 150 vis of each primal. The top pylon becomes the master "
     "and the bottom one takes essentia from the jar or tube beneath it.")
 
+# ---------------------------------------------------------------- Aura effects (G1-3)
+L[f'research.{NS}.aura_effects.title'] = o('tc.research_name.GADOMANCY.AURA_EFFECTS')
+L[f'research.{NS}.aura_effects.stage_0'] = join(
+    o('tc.research_text.GADOMANCY.AURA_EFFECTS'),
+    o('gadomancy.research_page.AURA_EFFECTS.1').replace('either way', 'Either way'),
+    "Stand near a pylon while it diffuses an essentia whose aspect you know, and its effect is written down here.")
+L[f'{NS}.aura.research.unlock'] = o('gadomancy.aura.research.unlock')
+for key, name in (('luck', 'mining_luck'), ('buffGolem', 'golem_buff'), ('achromatic', 'achromatic'), ('eldritch', 'eldritch'),
+                  ('visdiscount', 'vis_affinity')):
+    L[f'effect.{NS}.{name}'] = o(f'potion.{key}')
+def effect_text(tag):
+    """The original's line(s) for an aspect: gadomancy.aura.effect.<tag>, or <tag>_0, _1... joined."""
+    if f'gadomancy.aura.effect.{tag}' in old:
+        return o(f'gadomancy.aura.effect.{tag}')
+    parts, i = [], 0
+    while f'gadomancy.aura.effect.{tag}_{i}' in old:
+        parts.append(o(f'gadomancy.aura.effect.{tag}_{i}')); i += 1
+    return ' '.join(parts)
+for e in json.load(open('tools/g1_effect_entries.json', encoding='utf-8')):
+    L[f'research.{NS}.{e["entry"]}.title'] = e['aspect'].capitalize()
+    L[f'research.{NS}.{e["entry"]}.stage_0'] = effect_text(e['original']) + '.'
+
 out = f'src/main/resources/assets/{NS}/lang/en_us.json'
 os.makedirs(os.path.dirname(out), exist_ok=True)
 json.dump(dict(sorted(L.items())), open(out, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)

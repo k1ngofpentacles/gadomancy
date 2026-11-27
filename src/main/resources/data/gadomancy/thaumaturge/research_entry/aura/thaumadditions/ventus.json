@@ -1,0 +1,29 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/thaumadditions/ventus.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 6,
+  "row": 12,
+  "icons": [
+    "thaumadditions:textures/aspects/ventus.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/thaumadditions/ventus.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumadditions"
+    }
+  ]
+}

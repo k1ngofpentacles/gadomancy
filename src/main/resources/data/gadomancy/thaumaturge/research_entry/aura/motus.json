@@ -1,0 +1,23 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/motus.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 8,
+  "row": 10,
+  "icons": [
+    "thaumaturge:textures/aspects/motus.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/motus.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

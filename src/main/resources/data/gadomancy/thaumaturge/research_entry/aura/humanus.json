@@ -1,0 +1,23 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/humanus.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 3,
+  "row": 10,
+  "icons": [
+    "thaumaturge:textures/aspects/humanus.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/humanus.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

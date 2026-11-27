@@ -1,0 +1,23 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/vinculum.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 8,
+  "row": 12,
+  "icons": [
+    "thaumaturge:textures/aspects/vinculum.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/vinculum.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

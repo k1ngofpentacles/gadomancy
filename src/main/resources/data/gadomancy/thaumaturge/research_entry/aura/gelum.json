@@ -1,0 +1,23 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/gelum.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 7,
+  "row": 9,
+  "icons": [
+    "thaumaturge:textures/aspects/gelum.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/gelum.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/praemunio.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 7,
+  "row": 11,
+  "icons": [
+    "thaumaturge:textures/aspects/praemunio.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/praemunio.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

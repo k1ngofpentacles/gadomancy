@@ -1,0 +1,23 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/mortuus.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 7,
+  "row": 10,
+  "icons": [
+    "thaumaturge:textures/aspects/mortuus.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/mortuus.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

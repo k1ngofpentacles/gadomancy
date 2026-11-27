@@ -1,0 +1,23 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/bestia.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 8,
+  "row": 8,
+  "icons": [
+    "thaumaturge:textures/aspects/bestia.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/bestia.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

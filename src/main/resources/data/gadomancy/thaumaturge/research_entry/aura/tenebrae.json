@@ -1,0 +1,23 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/tenebrae.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 4,
+  "row": 12,
+  "icons": [
+    "thaumaturge:textures/aspects/tenebrae.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/tenebrae.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

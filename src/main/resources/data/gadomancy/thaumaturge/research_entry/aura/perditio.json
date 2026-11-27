@@ -1,0 +1,23 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/perditio.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 4,
+  "row": 11,
+  "icons": [
+    "thaumaturge:textures/aspects/perditio.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/perditio.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

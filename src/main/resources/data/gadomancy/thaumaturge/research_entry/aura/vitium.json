@@ -1,0 +1,23 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/vitium.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 3,
+  "row": 13,
+  "icons": [
+    "thaumaturge:textures/aspects/vitium.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/vitium.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

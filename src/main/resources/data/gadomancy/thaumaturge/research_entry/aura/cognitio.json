@@ -1,0 +1,23 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/cognitio.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 3,
+  "row": 9,
+  "icons": [
+    "thaumaturge:textures/aspects/cognitio.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/cognitio.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

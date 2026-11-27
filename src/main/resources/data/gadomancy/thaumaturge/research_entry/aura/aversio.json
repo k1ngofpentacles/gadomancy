@@ -1,0 +1,23 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/aversio.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 7,
+  "row": 8,
+  "icons": [
+    "thaumaturge:textures/aspects/aversio.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/aversio.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/desiderium.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 4,
+  "row": 9,
+  "icons": [
+    "thaumaturge:textures/aspects/desiderium.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/desiderium.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

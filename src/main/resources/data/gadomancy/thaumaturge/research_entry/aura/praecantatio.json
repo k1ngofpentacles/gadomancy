@@ -1,0 +1,23 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/praecantatio.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 6,
+  "row": 11,
+  "icons": [
+    "thaumaturge:textures/aspects/praecantatio.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/praecantatio.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

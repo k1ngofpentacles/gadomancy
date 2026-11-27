@@ -1,0 +1,23 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/terra.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 5,
+  "row": 12,
+  "icons": [
+    "thaumaturge:textures/aspects/terra.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/terra.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

@@ -1,0 +1,167 @@
+[
+ {
+  "aspect": "aer",
+  "entry": "aura/aer",
+  "original": "aer"
+ },
+ {
+  "aspect": "alienis",
+  "entry": "aura/alienis",
+  "original": "alienis"
+ },
+ {
+  "aspect": "aqua",
+  "entry": "aura/aqua",
+  "original": "aqua"
+ },
+ {
+  "aspect": "auram",
+  "entry": "aura/auram",
+  "original": "auram"
+ },
+ {
+  "aspect": "aversio",
+  "entry": "aura/aversio",
+  "original": "telum"
+ },
+ {
+  "aspect": "bestia",
+  "entry": "aura/bestia",
+  "original": "bestia"
+ },
+ {
+  "aspect": "cognitio",
+  "entry": "aura/cognitio",
+  "original": "cognitio"
+ },
+ {
+  "aspect": "desiderium",
+  "entry": "aura/desiderium",
+  "original": "lucrum"
+ },
+ {
+  "aspect": "exanimis",
+  "entry": "aura/exanimis",
+  "original": "exanimis"
+ },
+ {
+  "aspect": "fabrico",
+  "entry": "aura/fabrico",
+  "original": "fabrico"
+ },
+ {
+  "aspect": "gelum",
+  "entry": "aura/gelum",
+  "original": "gelum"
+ },
+ {
+  "aspect": "herba",
+  "entry": "aura/herba",
+  "original": "herba"
+ },
+ {
+  "aspect": "humanus",
+  "entry": "aura/humanus",
+  "original": "humanus"
+ },
+ {
+  "aspect": "ignis",
+  "entry": "aura/ignis",
+  "original": "ignis"
+ },
+ {
+  "aspect": "instrumentum",
+  "entry": "aura/instrumentum",
+  "original": "instrumentum"
+ },
+ {
+  "aspect": "lux",
+  "entry": "aura/lux",
+  "original": "lux"
+ },
+ {
+  "aspect": "mortuus",
+  "entry": "aura/mortuus",
+  "original": "mortuus"
+ },
+ {
+  "aspect": "motus",
+  "entry": "aura/motus",
+  "original": "motus"
+ },
+ {
+  "aspect": "ordo",
+  "entry": "aura/ordo",
+  "original": "ordo"
+ },
+ {
+  "aspect": "perditio",
+  "entry": "aura/perditio",
+  "original": "perditio"
+ },
+ {
+  "aspect": "potentia",
+  "entry": "aura/potentia",
+  "original": "potentia"
+ },
+ {
+  "aspect": "praecantatio",
+  "entry": "aura/praecantatio",
+  "original": "praecantatio"
+ },
+ {
+  "aspect": "praemunio",
+  "entry": "aura/praemunio",
+  "original": "tutamen"
+ },
+ {
+  "aspect": "sensus",
+  "entry": "aura/sensus",
+  "original": "sensus"
+ },
+ {
+  "aspect": "spiritus",
+  "entry": "aura/spiritus",
+  "original": "spiritus"
+ },
+ {
+  "aspect": "tenebrae",
+  "entry": "aura/tenebrae",
+  "original": "tenebrae"
+ },
+ {
+  "aspect": "terra",
+  "entry": "aura/terra",
+  "original": "terra"
+ },
+ {
+  "aspect": "ventus",
+  "entry": "aura/thaumadditions/ventus",
+  "original": "tempestas"
+ },
+ {
+  "aspect": "victus",
+  "entry": "aura/victus",
+  "original": "victus"
+ },
+ {
+  "aspect": "vinculum",
+  "entry": "aura/vinculum",
+  "original": "vinculum"
+ },
+ {
+  "aspect": "vitium",
+  "entry": "aura/vitium",
+  "original": "vitium"
+ },
+ {
+  "aspect": "vitreus",
+  "entry": "aura/vitreus",
+  "original": "vitreus"
+ },
+ {
+  "aspect": "volatus",
+  "entry": "aura/volatus",
+  "original": "volatus"
+ }
+]

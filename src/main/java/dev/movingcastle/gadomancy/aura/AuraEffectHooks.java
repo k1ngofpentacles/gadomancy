@@ -2,9 +2,9 @@ package dev.movingcastle.gadomancy.aura;
 
 import java.util.Objects;
 
-/** Holder of the installed {@link AuraEffectDispatch} (one, replaceable; {@link AuraEffectDispatch#NONE} until G1-3). */
+/** Holder of the installed {@link AuraEffectDispatch} (one, replaceable; {@link AuraEffectHandler} by default). */
 public final class AuraEffectHooks {
-    private static volatile AuraEffectDispatch dispatch = AuraEffectDispatch.NONE;
+    private static volatile AuraEffectDispatch dispatch = AuraEffectHandler.INSTANCE;
 
     private AuraEffectHooks() {
     }

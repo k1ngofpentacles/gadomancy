@@ -1,0 +1,23 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/instrumentum.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 5,
+  "row": 10,
+  "icons": [
+    "thaumaturge:textures/aspects/instrumentum.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/instrumentum.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

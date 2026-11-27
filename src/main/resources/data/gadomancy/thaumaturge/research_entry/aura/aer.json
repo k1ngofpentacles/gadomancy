@@ -1,0 +1,23 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/aer.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 3,
+  "row": 8,
+  "icons": [
+    "thaumaturge:textures/aspects/aer.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/aer.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

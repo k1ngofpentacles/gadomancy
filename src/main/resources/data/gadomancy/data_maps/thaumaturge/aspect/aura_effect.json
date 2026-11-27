@@ -1,0 +1,306 @@
+{
+  "values": {
+    "thaumaturge:aer": {
+      "type": "gadomancy:potion",
+      "interval": 4,
+      "effect": "minecraft:speed",
+      "amplifier": 1,
+      "add": 6,
+      "cap": 7200
+    },
+    "thaumaturge:aqua": {
+      "type": "gadomancy:potion",
+      "interval": 4,
+      "effect": "minecraft:water_breathing",
+      "amplifier": 0,
+      "add": 10,
+      "cap": 12000
+    },
+    "thaumaturge:terra": {
+      "type": "gadomancy:potion",
+      "interval": 4,
+      "effect": "minecraft:resistance",
+      "amplifier": 0,
+      "add": 8,
+      "cap": 6000
+    },
+    "thaumaturge:ordo": {
+      "type": "gadomancy:potion",
+      "interval": 4,
+      "effect": "minecraft:regeneration",
+      "amplifier": 0,
+      "add": 6,
+      "cap": 3600
+    },
+    "thaumaturge:perditio": {
+      "type": "gadomancy:potion",
+      "interval": 4,
+      "effect": "minecraft:weakness",
+      "amplifier": 0,
+      "add": 8,
+      "cap": 3600
+    },
+    "thaumaturge:aversio": {
+      "type": "gadomancy:potion",
+      "interval": 4,
+      "effect": "minecraft:strength",
+      "amplifier": 2,
+      "add": 6,
+      "cap": 7200
+    },
+    "thaumaturge:praemunio": {
+      "type": "gadomancy:potion",
+      "interval": 4,
+      "effect": "minecraft:resistance",
+      "amplifier": 1,
+      "add": 6,
+      "cap": 7200
+    },
+    "thaumaturge:motus": {
+      "type": "gadomancy:potion",
+      "interval": 4,
+      "effect": "minecraft:speed",
+      "amplifier": 2,
+      "add": 6,
+      "cap": 2400
+    },
+    "thaumaturge:sensus": {
+      "type": "gadomancy:potion",
+      "interval": 2,
+      "effect": "minecraft:night_vision",
+      "amplifier": 0,
+      "add": 8,
+      "cap": 9600
+    },
+    "thaumaturge:volatus": {
+      "type": "gadomancy:potion",
+      "interval": 2,
+      "effect": "minecraft:jump_boost",
+      "amplifier": 0,
+      "add": 5,
+      "cap": 4800
+    },
+    "thaumaturge:potentia": {
+      "type": "gadomancy:potion",
+      "interval": 4,
+      "effect": "minecraft:strength",
+      "amplifier": 0,
+      "add": 6,
+      "cap": 4800
+    },
+    "thaumaturge:tenebrae": {
+      "type": "gadomancy:potion",
+      "interval": 4,
+      "effect": "minecraft:blindness",
+      "amplifier": 0,
+      "add": 6,
+      "cap": 1200
+    },
+    "thaumaturge:mortuus": {
+      "type": "gadomancy:potion",
+      "interval": 4,
+      "effect": "minecraft:wither",
+      "amplifier": 1,
+      "add": 6,
+      "cap": 3600
+    },
+    "thaumaturge:humanus": {
+      "type": "gadomancy:potion",
+      "interval": 2,
+      "effect": "minecraft:health_boost",
+      "amplifier": 1,
+      "add": 5,
+      "cap": 4800
+    },
+    "thaumaturge:instrumentum": {
+      "type": "gadomancy:potion",
+      "interval": 2,
+      "effect": "minecraft:haste",
+      "amplifier": 0,
+      "add": 7,
+      "cap": 7200
+    },
+    "thaumaturge:vinculum": {
+      "type": "gadomancy:potion",
+      "interval": 4,
+      "effect": "minecraft:slowness",
+      "amplifier": 0,
+      "add": 6,
+      "cap": 3600
+    },
+    "thaumaturge:desiderium": {
+      "type": "gadomancy:potion",
+      "interval": 4,
+      "effect": "gadomancy:mining_luck",
+      "amplifier": 1,
+      "add": 6,
+      "cap": 6000
+    },
+    "thaumaturge:victus": {
+      "type": "gadomancy:grow_babies",
+      "chance": 20
+    },
+    "thaumaturge:lux": {
+      "type": "gadomancy:deny_monster_spawns",
+      "interval": 4,
+      "range": 64.0
+    },
+    "thaumaturge:vitium": {
+      "type": "gadomancy:taint",
+      "range": 14.0,
+      "poison_chance": 20,
+      "poison_ticks": 400,
+      "blocks": 5,
+      "biome_chance": 12
+    },
+    "thaumaturge:gelum": {
+      "type": "gadomancy:freeze",
+      "interval": 2,
+      "amplifier": 1,
+      "add": 5,
+      "cap": 3600,
+      "min_blocks": 10,
+      "extra_blocks": 10
+    },
+    "thaumaturge:exanimis": {
+      "type": "gadomancy:undead",
+      "interval": 4,
+      "range": 10.0,
+      "add": 30,
+      "cap": 3600,
+      "buffs": [
+        {
+          "effect": "minecraft:strength",
+          "amplifier": 1
+        },
+        {
+          "effect": "minecraft:speed",
+          "amplifier": 0
+        },
+        {
+          "effect": "minecraft:regeneration",
+          "amplifier": 0
+        }
+      ],
+      "chance": 60,
+      "entities": [
+        "thaumaturge:brainy_zombie"
+      ],
+      "spawn_rules": true
+    },
+    "thaumaturge:auram": {
+      "type": "gadomancy:wand_charge",
+      "interval": 1,
+      "centivis": 4
+    },
+    "thaumaturge:cognitio": {
+      "type": "gadomancy:insight",
+      "interval": 40,
+      "chance": 40,
+      "warp_chance": 20,
+      "points": 1
+    },
+    "thaumaturge:fabrico": {
+      "type": "gadomancy:golem_buff",
+      "add": 10,
+      "cap": 7200
+    },
+    "thaumaturge:herba": {
+      "type": "gadomancy:tick_blocks",
+      "interval": 1,
+      "blocks": 180,
+      "tile_ticks": 10
+    },
+    "thaumaturge:ignis": {
+      "type": "gadomancy:ignite",
+      "seconds": 10
+    },
+    "thaumaturge:alienis": {
+      "type": "gadomancy:eldritch_ladder",
+      "interval": 20,
+      "chance": 4,
+      "duration": 1200,
+      "top": 4,
+      "min_health": 10.0
+    },
+    "thaumaturge:spiritus": {
+      "type": "gadomancy:spawn_mob",
+      "interval": 4,
+      "chance": 60,
+      "entities": [
+        "minecraft:skeleton",
+        "minecraft:zombie"
+      ],
+      "non_peaceful": true,
+      "gear": {
+        "hand": [
+          "minecraft:bow",
+          "minecraft:wooden_sword",
+          "minecraft:stone_sword",
+          "minecraft:iron_sword",
+          "minecraft:stone_axe",
+          "minecraft:iron_axe"
+        ],
+        "feet": [
+          "minecraft:leather_boots",
+          "minecraft:chainmail_boots",
+          "minecraft:iron_boots"
+        ],
+        "legs": [
+          "minecraft:leather_leggings",
+          "minecraft:chainmail_leggings",
+          "minecraft:iron_leggings"
+        ],
+        "chest": [
+          "minecraft:leather_chestplate",
+          "minecraft:chainmail_chestplate",
+          "minecraft:iron_chestplate"
+        ],
+        "head": [
+          "minecraft:jack_o_lantern",
+          "minecraft:carved_pumpkin"
+        ]
+      },
+      "effects": [
+        {
+          "effect": "minecraft:invisibility",
+          "amplifier": 1,
+          "duration": 630720000,
+          "ambient": true
+        }
+      ]
+    },
+    "thaumaturge:praecantatio": {
+      "type": "gadomancy:potion",
+      "interval": 4,
+      "effect": "gadomancy:vis_affinity",
+      "amplifier": 1,
+      "add": 6,
+      "cap": 6000
+    },
+    "thaumaturge:bestia": {
+      "type": "gadomancy:spawn_mob",
+      "interval": 4,
+      "chance": 60,
+      "entities": [
+        "minecraft:sheep",
+        "minecraft:cow",
+        "minecraft:chicken",
+        "minecraft:pig"
+      ]
+    },
+    "thaumaturge:vitreus": {
+      "type": "gadomancy:potion",
+      "interval": 4,
+      "effect": "gadomancy:achromatic",
+      "amplifier": 0,
+      "add": 6,
+      "cap": 6000,
+      "players_only": true
+    },
+    "#gadomancy:aura/lightning": {
+      "type": "gadomancy:lightning",
+      "chance": 10
+    }
+  }
+}

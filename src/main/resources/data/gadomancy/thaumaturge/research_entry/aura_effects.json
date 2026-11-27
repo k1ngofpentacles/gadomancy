@@ -1,0 +1,47 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura_effects.title",
+  "parents": [
+    "gadomancy:aura_pylon"
+  ],
+  "column": 1,
+  "row": 10,
+  "icons": [
+    "thaumaturge:textures/aspects/auram.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura_effects.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

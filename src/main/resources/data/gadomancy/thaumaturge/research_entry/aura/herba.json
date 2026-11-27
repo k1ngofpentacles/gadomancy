@@ -1,0 +1,23 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/herba.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 8,
+  "row": 9,
+  "icons": [
+    "thaumaturge:textures/aspects/herba.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/herba.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

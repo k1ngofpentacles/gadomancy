@@ -1,0 +1,23 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/volatus.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 5,
+  "row": 13,
+  "icons": [
+    "thaumaturge:textures/aspects/volatus.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/volatus.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

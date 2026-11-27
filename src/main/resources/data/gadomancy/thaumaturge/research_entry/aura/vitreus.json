@@ -1,0 +1,23 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/vitreus.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 4,
+  "row": 13,
+  "icons": [
+    "thaumaturge:textures/aspects/vitreus.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/vitreus.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

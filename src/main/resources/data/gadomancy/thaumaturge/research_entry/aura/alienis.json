@@ -1,0 +1,23 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/alienis.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 4,
+  "row": 8,
+  "icons": [
+    "thaumaturge:textures/aspects/alienis.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/alienis.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

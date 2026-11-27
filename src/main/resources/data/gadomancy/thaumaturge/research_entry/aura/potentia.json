@@ -1,0 +1,23 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.aura/potentia.title",
+  "parents": [
+    "gadomancy:aura_effects"
+  ],
+  "column": 5,
+  "row": 11,
+  "icons": [
+    "thaumaturge:textures/aspects/potentia.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.aura/potentia.stage_0"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

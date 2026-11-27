@@ -23,6 +23,7 @@ L[f'itemGroup.{NS}'] = o('itemGroup.gadomancy')
 L[f'item.{NS}.aura_core'] = o('item.ItemAuraCore.name')
 L[f'{NS}.auracore.blank'] = o('gadomancy.auracore.blank')
 L[f'message.{NS}.aura_core_no_vis'] = 'The cluster needs %s vis of its primal in your wand'
+L[f'message.{NS}.aura_core_no_vis_balanced'] = 'The cluster needs %s vis of each primal in your wand'
 L[f'research.{NS}.aura_core.title'] = o('tc.research_name.GADOMANCY.AURA_CORE')
 L[f'research.{NS}.aura_core.stage_0'] = join(o('tc.research_text.GADOMANCY.AURA_CORE'), fix(o('gadomancy.research_page.AURA_CORE.1')))
 L[f'research.{NS}.aura_core.stage_1'] = join(
@@ -39,9 +40,10 @@ for i, (t, art) in enumerate(SETUPS):
         f"Attuning {art} core. The cluster is drawn above; the blank Aura Core lies on the ground beside it, and your wand, held in "
         f"your hand, strikes the cluster. The wand must hold 84 vis of {t}.")
 L[f'research.{NS}.aura_core.stage_8'] = (
-    "Attuning with a balanced cluster. The original displays a cluster of all six primals with a blank Aura Core beside it and a wand "
-    "struck against it, costing 14 vis of each primal (air, fire, water, earth, order and entropy) in the wand. There is no cluster "
-    "to draw for this one.")
+    "Attuning with a balanced cluster. The cluster is drawn above (a Balanced Crystal Cluster, which comes from Thaumic Horizons); the "
+    "blank Aura Core lies on the ground beside it, and your wand strikes the cluster. The wand must hold 14 vis of each primal (air, "
+    "fire, water, earth, order and entropy). The core starts with a little of every primal, so the blocks around it decide which "
+    "primal it becomes.")
 
 # ---------------------------------------------------------------- Core Cleaning
 L[f'research.{NS}.core_cleaning.title'] = o('tc.research_name.GADOMANCY.CLEAN_AURA_CORE')

@@ -61,7 +61,7 @@ def display(cluster, cost):
     cells[4] = cluster
     return {'x_size': 3, 'y_size': 2, 'z_size': 3, 'cells': cells, 'cost': aspects(cost)}
 displays = [display(CLUSTER[t], [(TYPES[t], 84)]) for t in TYPES]
-displays.append(display('', [(p, 14) for p in PRIMALS]))
+displays.append(display('#c:balanced_crystal_clusters', [(p, 14) for p in PRIMALS]))
 for i, d in enumerate(displays):
     e['stages'][2 + i]['construct'] = d
 w(path, e)

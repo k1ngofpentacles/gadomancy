@@ -14,6 +14,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -47,6 +48,8 @@ public class AuraCoreEntity extends ItemEntity {
     private static final int CELLS = 9 * 9 * 9;
     public static final int REQUIRED_BLOCKS = (int) Math.round(Math.pow(9.0, 3.0) * 0.15);
     private static final int CLUSTER_START = 60;
+    /** Balanced cluster: 10 of each primal (original EntityAuraCore:63-74). */
+    private static final int BALANCED_START = 10;
 
     private final int[] totals = new int[6];
     private int gather;
@@ -59,13 +62,17 @@ public class AuraCoreEntity extends ItemEntity {
         super(type, level);
     }
 
-    /** {@code cluster} is the primal of the crystal cluster that was energised. */
-    public AuraCoreEntity(Level level, double x, double y, double z, ItemStack stack, BlockPos origin, ResourceKey<IAspect> cluster) {
+    /** {@code cluster} is the primal of the crystal cluster that was energised; null means a balanced cluster (10 of each primal). */
+    public AuraCoreEntity(Level level, double x, double y, double z, ItemStack stack, BlockPos origin, @Nullable ResourceKey<IAspect> cluster) {
         super(GEntities.AURA_CORE.get(), level);
         setPos(x, y, z);
         setItem(stack);
         setNeverPickUp();
         this.origin = origin;
+        if (cluster == null) {
+            java.util.Arrays.fill(totals, BALANCED_START);
+            return;
+        }
         int i = TTAspects.PRIMALS.indexOf(cluster);
         if (i >= 0) {
             totals[i] = CLUSTER_START;
@@ -74,6 +81,11 @@ public class AuraCoreEntity extends ItemEntity {
 
     public int gatherTicks() {
         return gather;
+    }
+
+    /** The gathered total of primal {@code i} (index into {@link TTAspects#PRIMALS}). */
+    public int total(int i) {
+        return totals[i];
     }
 
     public int blocksFound() {

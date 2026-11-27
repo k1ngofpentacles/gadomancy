@@ -92,3 +92,9 @@ Concilium's seven sin effects are built by its lane on this table (spec in `docs
 - Wand costs use the original arithmetic (aura/VisCost).
 - Open for the user: the original pull never passed walls (see docs/agents/retro/g1-2b-notes.md); not built.
 - Tests: batch gadomancy_g1 22 of 22. QA: gadomancy.json.
+
+## Balanced attunement (follow-up, not yet versioned)
+
+- Decided (user 2026-11-27, `docs/design/g1-balanced-cluster-decisions.md`): a wand struck on any block in `#c:balanced_crystal_clusters` with a blank core nearby pays 14 vis of each primal and starts a core with 10 of each primal (no new core type; the surroundings pick the primal). Primal case unchanged (84 vis, 60).
+- Built against the tag only: `aura/AuraCores.BALANCED_CLUSTERS`; Gadomancy ships no tag entries. It waits for the Horizons block (`thaumichorizons:balanced_crystal_cluster`, horizons lane) before it can be used in game. Research Aura Core stage 8 draws `#c:balanced_crystal_clusters` and says the cluster comes from Thaumic Horizons.
+- Tests: pack-test ships a test-only tag (amethyst cluster); `GadomancyCoreTests` balanced_cluster_attunes, balanced_cluster_needs_vis, primal_cluster_still_starts_at_60. Batch `gadomancy_` 38 of 38, RESULT PASS.

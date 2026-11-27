@@ -8,6 +8,11 @@ import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import dev.movingcastle.gadomancy.Gadomancy;
 import dev.movingcastle.gadomancy.entity.AuraCoreEntity;
 import dev.movingcastle.gadomancy.item.AuraCore;
+import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
+import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
+import java.util.HashMap;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -42,6 +47,12 @@ public final class AuraCores {
     public static final double RANGE = 10.0;
     /** Original: 84 vis of the cluster's aspect (centivis here, as the Hex's costs). */
     public static final int VIS = 84;
+    /**
+     * Balanced attunement (original WandHandler:110-111): a block in this tag (Thaumic Horizons' Balanced Crystal Cluster; this mod
+     * ships no entries) costs 14 vis of each primal and seeds the core with 10 of each.
+     */
+    public static final TagKey<Block> BALANCED_CLUSTERS = TagKey.create(Registries.BLOCK, ResourceLocation.parse("c:balanced_crystal_clusters"));
+    public static final int BALANCED_VIS = 14;
 
     private AuraCores() {
     }
@@ -55,8 +66,9 @@ public final class AuraCores {
         }
         BlockPos pos = event.getPos();
         BlockState state = level.getBlockState(pos);
-        if (!(state.getBlock() instanceof BlockCrystal crystal) || crystal.isFlux()
-                || !PlayerResearchAccess.of(player).hasCompleted(RESEARCH)) {
+        boolean balanced = state.is(BALANCED_CLUSTERS);
+        BlockCrystal crystal = state.getBlock() instanceof BlockCrystal c && !c.isFlux() ? c : null;
+        if ((!balanced && crystal == null) || !PlayerResearchAccess.of(player).hasCompleted(RESEARCH)) {
             return;
         }
         ItemEntity core = findBlank(level, pos);
@@ -65,11 +77,23 @@ public final class AuraCores {
         }
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
+        if (balanced) {
+            Map<ResourceKey<IAspect>, Integer> cost = new HashMap<>();
+            for (ResourceKey<IAspect> p : TTAspects.PRIMALS) {
+                cost.put(p, BALANCED_VIS * 100);
+            }
+            if (!VisCost.pay(wand, player, cost, false)) {
+                player.displayClientMessage(Component.translatable("message.gadomancy.aura_core_no_vis_balanced", BALANCED_VIS), true);
+                return;
+            }
+            start(level, pos, null, core);
+            return;
+        }
         if (!VisCost.pay(wand, player, Map.of(crystal.aspect(), VIS * 100), false)) {
             player.displayClientMessage(Component.translatable("message.gadomancy.aura_core_no_vis", VIS), true);
             return;
         }
-        start(level, pos, crystal, core);
+        start(level, pos, crystal.aspect(), core);
     }
 
     /** The first blank core item (not already attuning) within {@link #RANGE} blocks of the cluster. */
@@ -86,11 +110,11 @@ public final class AuraCores {
     }
 
     /** Breaks the cluster (no block damage: a burst and a sound) and swaps the core item for an {@link AuraCoreEntity}. */
-    public static AuraCoreEntity start(ServerLevel level, BlockPos pos, BlockCrystal crystal, ItemEntity core) {
+    public static AuraCoreEntity start(ServerLevel level, BlockPos pos, @Nullable ResourceKey<IAspect> clusterAspect, ItemEntity core) {
         level.sendParticles(ParticleTypes.EXPLOSION, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 1, 0, 0, 0, 0);
         level.playSound(null, pos, TTSounds.WAND.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
         level.removeBlock(pos, false);
-        AuraCoreEntity attuning = new AuraCoreEntity(level, core.getX(), core.getY(), core.getZ(), core.getItem(), pos, crystal.aspect());
+        AuraCoreEntity attuning = new AuraCoreEntity(level, core.getX(), core.getY(), core.getZ(), core.getItem(), pos, clusterAspect);
         attuning.setDeltaMovement(core.getDeltaMovement());
         level.addFreshEntity(attuning);
         core.discard();

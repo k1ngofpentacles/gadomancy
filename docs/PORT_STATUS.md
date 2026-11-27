@@ -35,8 +35,8 @@ The original shows seven alternating 3x2x3 displays (a gold-capped greatwood wan
 blocks only and takes one construct per stage, so each is its own stage (user, 2026-11-26): the cluster is drawn, the construct's cost is
 the original's (84 of the primal, or 14 of each for the seventh), and the stage text names the wand and the core. Stages with no
 requirements advance by themselves when the entry is opened (the book sends the advance request), so nothing is paid or clicked; the
-finished entry lets the reader page back through all stages. The seventh (balanced cluster, original cluster meta 6) has no host block
-and the port has no balanced attunement (6c did not port it); the stage records the original's cost and draws no block.
+finished entry lets the reader page back through all stages. The seventh (balanced cluster, original cluster meta 6) draws
+`#c:balanced_crystal_clusters` (Horizons' Balanced Crystal Cluster); see "Balanced attunement" below.
 
 ### Deviations from the original
 
@@ -52,7 +52,7 @@ QA spec `tools/qa-quests/specs/gadomancy.json` (workspace): the entry's unlock, 
 getting it back, a jar feeding the column, the block models (render-harness scene `pylon_unformed`).
 
 QA spec `tools/qa-quests/specs/gadomancy.json` (workspace): the tab appears after Infusion, the entries' places, paging the seven
-stages, Core Cleaning unlocking the washes, the seventh (balanced, cost only) attunement stage which has no block and no in-game action (answer 17; a balanced cluster gets its own design pass later), the tab background (the original is 700 px, the host assumes 1024 px).
+stages, Core Cleaning unlocking the washes, the seventh (balanced) attunement stage and its in-game strike (QA check `core_balanced`), the tab background (the original is 700 px, the host assumes 1024 px).
 
 ## G1-3: aura effects (0.4.0)
 
@@ -93,11 +93,11 @@ Concilium's seven sin effects are built by its lane on this table (spec in `docs
 - Open for the user: the original pull never passed walls (see docs/agents/retro/g1-2b-notes.md); not built.
 - Tests: batch gadomancy_g1 22 of 22. QA: gadomancy.json.
 
-## Balanced attunement (follow-up, not yet versioned)
+## Balanced attunement (0.5.0)
 
 - Decided (user 2026-11-27, `docs/design/g1-balanced-cluster-decisions.md`): a wand struck on any block in `#c:balanced_crystal_clusters` with a blank core nearby pays 14 vis of each primal and starts a core with 10 of each primal (no new core type; the surroundings pick the primal). Primal case unchanged (84 vis, 60).
-- Built against the tag only: `aura/AuraCores.BALANCED_CLUSTERS`; Gadomancy ships no tag entries. It waits for the Horizons block (`thaumichorizons:balanced_crystal_cluster`, horizons lane) before it can be used in game. Research Aura Core stage 8 draws `#c:balanced_crystal_clusters` and says the cluster comes from Thaumic Horizons.
-- Tests: pack-test ships a test-only tag (amethyst cluster); `GadomancyCoreTests` balanced_cluster_attunes, balanced_cluster_needs_vis, primal_cluster_still_starts_at_60. Batch `gadomancy_` 38 of 38, RESULT PASS.
+- Built against the tag only: `aura/AuraCores.BALANCED_CLUSTERS`; Gadomancy ships no tag entries. The block is Horizons' `thaumichorizons:balanced_crystal_cluster` (Horizons 0.11.7 and later; without Horizons the tag is empty and the stage is cost only). Research Aura Core stage 8 draws `#c:balanced_crystal_clusters` and says the cluster comes from Thaumic Horizons.
+- Tests: `GadomancyCoreTests` balanced_cluster_attunes, balanced_cluster_needs_vis, primal_cluster_still_starts_at_60, on the real Horizons block (the test-only amethyst tag is gone). Batch `gadomancy_` 46 of 46, RESULT PASS.
 
 ## G2-1: golems (0.5.0)
 

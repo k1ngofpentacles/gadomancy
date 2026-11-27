@@ -173,6 +173,27 @@ L[f'research.{NS}.arcane_packager.locked'] = 'You have not yet held a core attun
 L[f'research.{NS}.arcane_packager.stage_0'] = join(o('tc.research_text.GADOMANCY.ARCANE_PACKAGER'), fix3(o('gadomancy.research_page.ARCANE_PACKAGER.1')))
 L[f'research.{NS}.arcane_packager.stage_1'] = join(fix3(o('gadomancy.research_page.ARCANE_PACKAGER.3')), fix3(o('gadomancy.research_page.ARCANE_PACKAGER.4')))
 
+# ---------------------------------------------------------------- Alchemy Seals: the essentia golems (G3-E1)
+# New English (the original's Alchemy golem core text is Thaumcraft's and is not copied; the mechanic is credited in CREDITS.md).
+L[f'item.{NS}.seal_essentia_draw'] = 'Control Seal: Essentia Draw'
+L[f'item.{NS}.seal_essentia_fill'] = 'Control Seal: Essentia Fill'
+L[f'research.{NS}.alchemy_seals.title'] = 'Alchemy Seals'
+L[f'research.{NS}.alchemy_seals.stage_0'] = (
+    "A golem's hands were made for things you can hold, but its body can be taught to carry a measure of essentia as well. "
+    "Two seals carry the lesson: one marks where the golem draws essentia from, and the other where it pours it out. "
+    "The golem carries one aspect at a time, only with its hands empty, and a sturdier golem, or one fitted with the hauler "
+    "addon, carries more. What it carries is shown as a jar in front of it, and is lost with the golem if it is destroyed or picked up.")
+L[f'research.{NS}.alchemy_seals.stage_1'] = join(
+    "Essentia Draw goes on a jar, a reservoir, or any block that gives essentia on the face it is set on. Set on the block "
+    "below a stack of alembics, it takes from the whole stack, the topmost first. It takes as much as the golem can carry of "
+    "one aspect.",
+    "Essentia Fill goes on a jar or on any block that takes essentia on that face, such as the middle of a condenser. A sealed jar "
+    "fills every jar connected to it as well, in this order: a labelled jar of that aspect that is not full, an empty labelled jar, "
+    "a full labelled void jar, an unlabelled jar of that aspect that is not full, an empty unlabelled jar, an unlabelled void jar "
+    "holding that aspect, an empty void jar; nearest first within each.",
+    "Each seal is an infusion: a Control Seal: Empty (Draw) or a Control Seal: Store (Fill) in the middle, around it a warded jar "
+    "and three glass bottles.")
+
 out = f'src/main/resources/assets/{NS}/lang/en_us.json'
 os.makedirs(os.path.dirname(out), exist_ok=True)
 json.dump(dict(sorted(L.items())), open(out, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)

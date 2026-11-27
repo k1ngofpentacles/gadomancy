@@ -34,3 +34,8 @@ type = "required"
 versionRange = "[1.1.0,1.2)"
 ordering = "AFTER"
 side = "BOTH"
+
+# G3-E1 look: gives the host golem renderer the jar a golem carries, so the host model holds it (optional, client only;
+# without it GolemCarryRenderer draws the jar itself).
+[[mixins]]
+config = "gadomancy.client.mixins.json"

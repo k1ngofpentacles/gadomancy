@@ -2,6 +2,7 @@ package dev.movingcastle.gadomancy.registry;
 
 import dev.movingcastle.gadomancy.Gadomancy;
 import com.leclowndu93150.thaumaturge.content.essentia.jar.JarItem;
+import com.leclowndu93150.thaumaturge.content.golem.ItemSealPlacer;
 import dev.movingcastle.gadomancy.item.AuraCore;
 import dev.movingcastle.gadomancy.packager.PackageItem;
 import dev.movingcastle.gadomancy.jar.MirroredJarItem;
@@ -66,6 +67,13 @@ public final class GItems {
             () -> new PackageItem(new Item.Properties().stacksTo(16), false, true));
     public static final DeferredItem<PackageItem> DISGUISED_PACKAGE_ESSENTIA = ITEMS.register("disguised_package_essentia",
             () -> new PackageItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON), true, true));
+
+    // ---------------------------------------------------------------- G3-E1: the essentia golem seals (placers of the seals in GSeals)
+
+    public static final DeferredItem<ItemSealPlacer> SEAL_ESSENTIA_DRAW = ITEMS.register("seal_essentia_draw",
+            () -> new ItemSealPlacer(Gadomancy.id("essentia_draw"), new Item.Properties()));
+    public static final DeferredItem<ItemSealPlacer> SEAL_ESSENTIA_FILL = ITEMS.register("seal_essentia_fill",
+            () -> new ItemSealPlacer(Gadomancy.id("essentia_fill"), new Item.Properties()));
 
     /** Items kept out of the creative tab. */
     public static boolean hidden(Object item) {

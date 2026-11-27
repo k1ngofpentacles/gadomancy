@@ -39,6 +39,8 @@ public final class Gadomancy {
         GAuraEffects.register(modBus);
         modBus.addListener(AchromaticPayload::register);
         GGolems.MATERIALS.register(modBus);
+        dev.movingcastle.gadomancy.registry.GAttachments.ATTACHMENTS.register(modBus);
+        dev.movingcastle.gadomancy.registry.GSeals.SEALS.register(modBus);
         modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(GolemShieldEvents::registerAccessory));
     }
 

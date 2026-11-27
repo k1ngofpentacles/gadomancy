@@ -1,0 +1,54 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.alchemy_seals.title",
+  "parents": [
+    "thaumaturge:seal_empty",
+    "thaumaturge:infusion"
+  ],
+  "column": 4,
+  "row": -1,
+  "icons": [
+    "gadomancy:seal_essentia_draw"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.alchemy_seals.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.gadomancy.alchemy_seals.stage_1",
+      "recipes": [
+        "gadomancy:infusion/seal_essentia_draw",
+        "gadomancy:infusion/seal_essentia_fill"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 1
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

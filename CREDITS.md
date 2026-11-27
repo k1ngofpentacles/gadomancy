@@ -24,3 +24,6 @@ Original art is LGPL and is reused under that licence; adapted parts are marked 
   packager's moving piston (`ModelPackagerPiston`) is not part of the static model. The piston is drawn by `client/ArcanePackagerRenderer` from the same model boxes with Gadomancy's `models/packager_piston.png` (LGPL, unaltered) as `textures/block/packager_piston.png`; the packager's window panels are given their picture on both faces. The package items use the host's loot bag art by reference.
 - The Aura Core item, entity, attunement wand event and their text moved here from Thaumic Concilium 0.17.1 (where they were
   already adapted from Gadomancy under the LGPL).
+- G3-E1 (Alchemy Seals) takes its mechanic from Thaumcraft 4's Alchemy golem core (golems that gather essentia and fill jars); the code and text are our own, and the seals are made in the host's golem seal system. The two seal icons are drawn on Thaumaturge's blank
+  golem seal (`textures/item/seal_blank.png`, by Leclowndu93150 and contributors, used with the author's permission; altered: our arrow and
+  essentia drop are added and the picture is made a three-frame strip). The source copy is `tools/original/thaumaturge/seal_blank.png`.

@@ -41,6 +41,8 @@ public final class Gadomancy {
         GGolems.MATERIALS.register(modBus);
         dev.movingcastle.gadomancy.registry.GAttachments.ATTACHMENTS.register(modBus);
         dev.movingcastle.gadomancy.registry.GSeals.SEALS.register(modBus);
+        // G3-4: the host matrix is the claw's first (default) target; other mods append theirs at their own setup.
+        dev.movingcastle.gadomancy.api.ClawTargets.register(new dev.movingcastle.gadomancy.claw.MatrixClawTarget());
         modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(GolemShieldEvents::registerAccessory));
     }
 

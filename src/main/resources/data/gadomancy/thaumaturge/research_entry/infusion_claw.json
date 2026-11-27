@@ -1,0 +1,56 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.infusion_claw.title",
+  "parents": [
+    "thaumaturge:focus_primal",
+    "thaumaturge:base_eldritch",
+    "thaumaturge:recharge_pedestal",
+    "thaumaturge:seal_use"
+  ],
+  "column": -6,
+  "row": -7,
+  "icons": [
+    "gadomancy:infusion_claw"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.infusion_claw.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.gadomancy.infusion_claw.stage_1",
+      "recipes": [
+        "gadomancy:infusion/infusion_claw"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

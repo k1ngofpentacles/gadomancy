@@ -1,0 +1,63 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.knowledge_book.title",
+  "parents": [
+    "gadomancy:aura_core",
+    "thaumaturge:base_artifice",
+    "thaumaturge:thaumatorium"
+  ],
+  "column": -2,
+  "row": 8,
+  "icons": [
+    "gadomancy:knowledge_book"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.knowledge_book.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ],
+      "warp": 1
+    },
+    {
+      "text": "research.gadomancy.knowledge_book.stage_1",
+      "recipes": [
+        "gadomancy:arcane_workbench/knowledge_book"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 3
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

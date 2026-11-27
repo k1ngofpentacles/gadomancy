@@ -29,6 +29,8 @@ public final class GClient {
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(GEntities.AURA_CORE.get(), ItemEntityRenderer::new);
         event.registerEntityRenderer(GEntities.PYLON_CRYSTAL.get(), PylonCrystalRenderer::new);
+        // G3-4: the note a Book of Knowledge holds is a plain item entity to look at (the floating book itself is the chief's renderer).
+        event.registerEntityRenderer(GEntities.HELD_NOTE.get(), ItemEntityRenderer::new);
         // G3-1: one renderer for the four jar block entities (liquid, label, brace and lid extension turned onto the face a sticky jar
         // hangs from; the mirror pane inside an empty mirrored jar). The host registers its own renderer for its three types only.
         for (var type : GBlocks.jarEntities()) {
@@ -39,12 +41,22 @@ public final class GClient {
         event.registerBlockEntityRenderer(GBlocks.ARCANE_PACKAGER_BE.get(), ArcanePackagerRenderer::new);
         // G3-3: the void orb in the condenser's middle block.
         event.registerBlockEntityRenderer(GBlocks.ESSENTIA_CONDENSER_BE.get(), CondenserRenderer::new);
+        // G3-4: the claw's plates, wand, zaps and orb (its block model is empty), and the floating book.
+        event.registerBlockEntityRenderer(GBlocks.INFUSION_CLAW_BE.get(), ClawRenderer::new);
+        event.registerBlockEntityRenderer(GBlocks.KNOWLEDGE_BOOK_BE.get(), KnowledgeBookRenderer::new);
+    }
+
+    /** G3-4: the claw's seven plate models, drawn by {@link ClawRenderer}. */
+    @SubscribeEvent
+    public static void extraModels(net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional event) {
+        ClawRenderer.PARTS.forEach(event::register);
     }
 
     /** G3-2: the packager's screen. */
     @SubscribeEvent
     public static void screens(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) {
         event.register(dev.movingcastle.gadomancy.registry.GMenus.PACKAGER.get(), PackagerScreen::new);
+        event.register(dev.movingcastle.gadomancy.registry.GMenus.CLAW.get(), ClawScreen::new);
     }
 
     /** The mirrored jar item is drawn by code, like the host's jar items (liquid, label, and the mirror while it is empty). */
@@ -61,6 +73,18 @@ public final class GClient {
                 return this.renderer;
             }
         }, GItems.MIRRORED_JAR.get());
+        // G3-4: the Book of Knowledge item is the open book.
+        event.registerItem(new IClientItemExtensions() {
+            private BlockEntityWithoutLevelRenderer renderer;
+
+            @Override
+            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                if (this.renderer == null) {
+                    this.renderer = new KnowledgeBookItemRenderer();
+                }
+                return this.renderer;
+            }
+        }, GItems.KNOWLEDGE_BOOK.get());
     }
 
     /** The core layer takes its aspect's colour (original: getColorFromItemStack pass 0); the border stays untinted. */

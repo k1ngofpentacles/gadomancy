@@ -82,6 +82,13 @@ public final class GItems {
     public static final DeferredItem<dev.movingcastle.gadomancy.item.ElementOfDarknessItem> ELEMENT_OF_DARKNESS = ITEMS.register("element_of_darkness",
             () -> new dev.movingcastle.gadomancy.item.ElementOfDarknessItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
 
+    // ---------------------------------------------------------------- G3-4: the Infusion Claw and the Book of Knowledge
+
+    public static final DeferredItem<BlockItem> INFUSION_CLAW = ITEMS.registerSimpleBlockItem("infusion_claw", GBlocks.INFUSION_CLAW,
+            new Item.Properties());
+    public static final DeferredItem<dev.movingcastle.gadomancy.book.KnowledgeBookItem> KNOWLEDGE_BOOK = ITEMS.register("knowledge_book",
+            () -> new dev.movingcastle.gadomancy.book.KnowledgeBookItem(GBlocks.KNOWLEDGE_BOOK.get(), new Item.Properties().rarity(Rarity.UNCOMMON)));
+
     /** Items kept out of the creative tab. */
     public static boolean hidden(Object item) {
         return item == STICKY_JAR_NORMAL || item == STICKY_JAR_VOID || item == STICKY_JAR_MIRRORED

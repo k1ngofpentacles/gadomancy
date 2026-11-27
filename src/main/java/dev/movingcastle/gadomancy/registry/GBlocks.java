@@ -10,6 +10,10 @@ import dev.movingcastle.gadomancy.Gadomancy;
 import dev.movingcastle.gadomancy.condenser.CondenserPart;
 import dev.movingcastle.gadomancy.condenser.EssentiaCondenserBlock;
 import dev.movingcastle.gadomancy.condenser.EssentiaCondenserEntity;
+import dev.movingcastle.gadomancy.book.KnowledgeBookBlock;
+import dev.movingcastle.gadomancy.book.KnowledgeBookEntity;
+import dev.movingcastle.gadomancy.claw.InfusionClawBlock;
+import dev.movingcastle.gadomancy.claw.InfusionClawEntity;
 import dev.movingcastle.gadomancy.dropper.ArcaneDropperBlock;
 import dev.movingcastle.gadomancy.dropper.ArcaneDropperEntity;
 import dev.movingcastle.gadomancy.packager.ArcanePackagerBlock;
@@ -132,6 +136,20 @@ public final class GBlocks {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EssentiaCondenserEntity>> ESSENTIA_CONDENSER_BE = BLOCK_ENTITIES.register(
             "essentia_condenser", () -> BlockEntityType.Builder.of(EssentiaCondenserEntity::new, ESSENTIA_CONDENSER.get()).build(null));
 
+    // ---------------------------------------------------------------- G3-4: the Infusion Claw and the Book of Knowledge
+
+    /** Original: rock material, hardness 3.5; the host's arcane stone devices are about as hard. */
+    public static final DeferredBlock<InfusionClawBlock> INFUSION_CLAW = BLOCKS.register("infusion_claw",
+            () -> new InfusionClawBlock(stone(3.5F, 17.5F)));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<InfusionClawEntity>> INFUSION_CLAW_BE = BLOCK_ENTITIES.register(
+            "infusion_claw", () -> BlockEntityType.Builder.of(InfusionClawEntity::new, INFUSION_CLAW.get()).build(null));
+
+    /** Original: plant ("circuits") material, no hardness set, so it breaks at once; it is a small hovering book; light 8 ({@code getLightValue}). */
+    public static final DeferredBlock<KnowledgeBookBlock> KNOWLEDGE_BOOK = BLOCKS.register("knowledge_book",
+            () -> new KnowledgeBookBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(0.0F).sound(SoundType.WOOL).noOcclusion().lightLevel(s -> 8)));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<KnowledgeBookEntity>> KNOWLEDGE_BOOK_BE = BLOCK_ENTITIES.register(
+            "knowledge_book", () -> BlockEntityType.Builder.of(KnowledgeBookEntity::new, KNOWLEDGE_BOOK.get()).build(null));
+
     private GBlocks() {
     }
 
@@ -156,6 +174,8 @@ public final class GBlocks {
         EssentiaCapabilities.registerConduit(event, ESSENTIA_CONDENSER_BE.get(), (be, side) -> be);
         event.registerBlockEntity(AspectCapabilities.CONTAINER, ESSENTIA_CONDENSER_BE.get(),
                 (be, side) -> be.part() == CondenserPart.MIDDLE ? be : null);
+        // G3-4: the claw's wand slot for hoppers and pipes (any face but the bottom; the handler decides per face).
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, INFUSION_CLAW_BE.get(), (be, side) -> be.handler(side));
         // G3-2: the dropper's 3x3x3 box as an item handler on its three flat faces only; the packager's slots on the faces it names, and its
         // fabrico store on the top face only (the host's jar registrations, with the face test the host jar uses).
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ARCANE_DROPPER_BE.get(),

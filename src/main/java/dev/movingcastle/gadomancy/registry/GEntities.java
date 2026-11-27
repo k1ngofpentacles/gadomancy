@@ -23,6 +23,12 @@ public final class GEntities {
             ENTITY_TYPES.register("pylon_crystal", () -> EntityType.Builder.<PylonCrystalEntity>of(PylonCrystalEntity::new, MobCategory.MISC)
                     .sized(0.25F, 0.25F).eyeHeight(0.2125F).clientTrackingRange(6).updateInterval(20).build("pylon_crystal"));
 
+    /** The research note a Book of Knowledge holds above itself (original {@code EntityPermNoClipItem}). */
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.movingcastle.gadomancy.entity.HeldNoteEntity>> HELD_NOTE =
+            ENTITY_TYPES.register("held_note", () -> EntityType.Builder.<dev.movingcastle.gadomancy.entity.HeldNoteEntity>of(
+                    dev.movingcastle.gadomancy.entity.HeldNoteEntity::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F).eyeHeight(0.2125F).clientTrackingRange(6).updateInterval(20).build("held_note"));
+
     private GEntities() {
     }
 }

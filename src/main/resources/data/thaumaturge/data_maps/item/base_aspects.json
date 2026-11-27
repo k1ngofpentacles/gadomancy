@@ -133,6 +133,42 @@
         "aspect": "thaumaturge:alienis",
         "amount": 15
       }
+    ],
+    "gadomancy:infusion_claw": [
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 12
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 8
+      }
+    ],
+    "gadomancy:knowledge_book": [
+      {
+        "aspect": "thaumaturge:cognitio",
+        "amount": 20
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 6
+      }
     ]
   }
 }

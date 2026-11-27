@@ -1,0 +1,59 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    "STS",
+    "BOB",
+    "MGM"
+  ],
+  "key": {
+    "S": {
+      "item": "thaumaturge:scribing_tools"
+    },
+    "T": {
+      "item": "thaumaturge:thaumonomicon"
+    },
+    "B": {
+      "item": "minecraft:book"
+    },
+    "O": {
+      "type": "neoforge:components",
+      "items": "gadomancy:aura_core",
+      "components": {
+        "gadomancy:core_type": "order"
+      }
+    },
+    "M": {
+      "item": "thaumaturge:brain_box"
+    },
+    "G": {
+      "item": "thaumaturge:goggles_revealing"
+    }
+  },
+  "vis": 140,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 7
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 3
+    }
+  ],
+  "research": {
+    "entry": "gadomancy:knowledge_book",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "gadomancy:knowledge_book"
+  }
+}

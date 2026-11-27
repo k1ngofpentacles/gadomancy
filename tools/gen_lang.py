@@ -211,6 +211,24 @@ L[f'research.{NS}.alchemy_seals.stage_1'] = join(
     "Each seal is an infusion: a Control Seal: Empty (Draw) or a Control Seal: Store (Fill) in the middle, around it a warded jar "
     "and three glass bottles.")
 
+# ---------------------------------------------------------------- Infusion Claw and Book of Knowledge (G3-4)
+CLAW_DROPPED = '<BR>This device can also be used to automate production of Thaumonomicons and Crucibles'
+L[f'block.{NS}.infusion_claw'] = o('tile.BlockInfusionClaw.name')
+L[f'{NS}.info.InfusionClaw.owner'] = o('gadomancy.info.InfusionClaw.owner')
+L[f'{NS}.info.InfusionClaw.lock'] = o('gadomancy.info.InfusionClaw.lock')
+L[f'research.{NS}.infusion_claw.title'] = o('tc.research_name.GADOMANCY.INFUSIONCLAW')
+L[f'research.{NS}.infusion_claw.stage_0'] = join(o('tc.research_text.GADOMANCY.INFUSIONCLAW'), fix3(o('gadomancy.research_page.INFUSIONCLAW.1')))
+# The last sentence of page 2 (Thaumonomicons and Crucibles) is dropped (user, g3 Q5 a: the claw clicks the infusion matrix only, so the
+# sentence would promise targets this build does not have).
+page2 = fix3(o('gadomancy.research_page.INFUSIONCLAW.2'))
+assert CLAW_DROPPED in page2, 'claw page 2 changed'
+L[f'research.{NS}.infusion_claw.stage_1'] = page2[:page2.index(CLAW_DROPPED)].rstrip()
+L[f'block.{NS}.knowledge_book'] = o('tile.BlockKnowledgeBook.name')
+L[f'research.{NS}.knowledge_book.title'] = o('tc.research_name.GADOMANCY.KNOWLEDGE_BOOK')
+L[f'research.{NS}.knowledge_book.locked'] = 'You have not yet held a core attuned to order'
+L[f'research.{NS}.knowledge_book.stage_0'] = join(o('tc.research_text.GADOMANCY.KNOWLEDGE_BOOK'), fix3(o('gadomancy.research_page.KNOWLEDGE_BOOK.1')))
+L[f'research.{NS}.knowledge_book.stage_1'] = join(fix3(o('gadomancy.research_page.KNOWLEDGE_BOOK.3')), fix3(o('gadomancy.research_page.KNOWLEDGE_BOOK.4')))
+
 out = f'src/main/resources/assets/{NS}/lang/en_us.json'
 os.makedirs(os.path.dirname(out), exist_ok=True)
 json.dump(dict(sorted(L.items())), open(out, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)

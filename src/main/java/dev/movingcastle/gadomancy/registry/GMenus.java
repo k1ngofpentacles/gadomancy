@@ -16,6 +16,10 @@ public final class GMenus {
     public static final DeferredHolder<MenuType<?>, MenuType<PackagerMenu>> PACKAGER =
             MENUS.register("arcane_packager", () -> new MenuType<>(PackagerMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
+    /** G3-4: the Infusion Claw. */
+    public static final DeferredHolder<MenuType<?>, MenuType<dev.movingcastle.gadomancy.claw.ClawMenu>> CLAW =
+            MENUS.register("infusion_claw", () -> new MenuType<>(dev.movingcastle.gadomancy.claw.ClawMenu::new, FeatureFlags.DEFAULT_FLAGS));
+
     private GMenus() {
     }
 }

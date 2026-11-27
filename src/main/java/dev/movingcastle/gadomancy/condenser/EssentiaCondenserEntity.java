@@ -345,48 +345,9 @@ public final class EssentiaCondenserEntity extends BlockEntity implements IEssen
      * WEST, EAST: along the slab's axis 0..4 blocks out (the centre line included), +-5 across. Only block entities with an aspect source.
      */
     private List<BlockPos> scanSources(ServerLevel level) {
-        BlockPos origin = this.worldPosition;
-        Set<BlockPos> found = new LinkedHashSet<>();
-        Direction[] order = {Direction.DOWN, Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST};
-        for (Direction dir : order) {
-            for (int aa = -SEARCH_RANGE; aa <= SEARCH_RANGE; aa++) {
-                for (int bb = -SEARCH_RANGE; bb <= SEARCH_RANGE; bb++) {
-                    for (int cc = 0; cc < SEARCH_RANGE; cc++) {
-                        if (aa == 0 && bb == 0 && cc == 0) {
-                            continue;
-                        }
-                        int x = origin.getX();
-                        int y = origin.getY();
-                        int z = origin.getZ();
-                        if (dir.getStepY() != 0) {
-                            x += aa;
-                            y += cc * dir.getStepY();
-                            z += bb;
-                        } else if (dir.getStepX() == 0) {
-                            x += aa;
-                            y += bb;
-                            z += cc * dir.getStepZ();
-                        } else {
-                            x += cc * dir.getStepX();
-                            y += aa;
-                            z += bb;
-                        }
-                        BlockPos at = new BlockPos(x, y, z);
-                        if (!level.hasChunkAt(at)) {
-                            continue;
-                        }
-                        BlockEntity be = level.getBlockEntity(at);
-                        if (be == null || be instanceof EssentiaCondenserEntity || this.linkedMirror(be)) {
-                            continue;
-                        }
-                        if (level.getCapability(AspectCapabilities.CONTAINER, at, null) instanceof IAspectSource) {
-                            found.add(at);
-                        }
-                    }
-                }
-            }
-        }
-        return new ArrayList<>(found);
+        // the slab scan is shared with the Book of Knowledge (range 4): AspectSourceScan
+        return AspectSourceScan.scan(level, this.worldPosition, SEARCH_RANGE,
+                be -> be instanceof EssentiaCondenserEntity || this.linkedMirror(be));
     }
 
     /** The original skipped a mirror whose link is the searching tile; here, a mirror linked to any part of this column. */

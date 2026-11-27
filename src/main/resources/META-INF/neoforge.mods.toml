@@ -39,3 +39,7 @@ side = "BOTH"
 # without it GolemCarryRenderer draws the jar itself).
 [[mixins]]
 config = "gadomancy.client.mixins.json"
+
+# G3-4: the Infusion Claw lowers the host matrix's stability through an accessor (required: a moved host field stops the load).
+[[mixins]]
+config = "gadomancy.mixins.json"

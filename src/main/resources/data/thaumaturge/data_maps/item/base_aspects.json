@@ -101,6 +101,38 @@
         "aspect": "thaumaturge:motus",
         "amount": 5
       }
+    ],
+    "gadomancy:essentia_condenser": [
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 4
+      }
+    ],
+    "gadomancy:element_of_darkness": [
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 20
+      },
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 15
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 15
+      }
     ]
   }
 }

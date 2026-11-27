@@ -173,6 +173,23 @@ L[f'research.{NS}.arcane_packager.locked'] = 'You have not yet held a core attun
 L[f'research.{NS}.arcane_packager.stage_0'] = join(o('tc.research_text.GADOMANCY.ARCANE_PACKAGER'), fix3(o('gadomancy.research_page.ARCANE_PACKAGER.1')))
 L[f'research.{NS}.arcane_packager.stage_1'] = join(fix3(o('gadomancy.research_page.ARCANE_PACKAGER.3')), fix3(o('gadomancy.research_page.ARCANE_PACKAGER.4')))
 
+# ---------------------------------------------------------------- Essentia Condenser and Element of Darkness (G3-3)
+# The capacities in the original text (200 base, 3000 at most) are the user's Q3 a figures here: 800 base, 12000 at most.
+L[f'block.{NS}.essentia_condenser'] = o('tile.BlockEssentiaCompressor.name')
+L[f'item.{NS}.element_of_darkness'] = o('item.ItemElement.0.name')
+L[f'message.{NS}.condenser_no_vis'] = 'The condenser needs more vis in your wand'
+L[f'research.{NS}.essentia_condenser.title'] = o('tc.research_name.GADOMANCY.ESSENTIA_COMPRESSOR')
+L[f'research.{NS}.essentia_condenser.locked'] = 'You have not yet held a core attuned to water'
+L[f'research.{NS}.essentia_condenser.stage_0'] = join(
+    o('tc.research_text.GADOMANCY.ESSENTIA_COMPRESSOR'),
+    fix3(o('gadomancy.research_page.ESSENTIA_COMPRESSOR.1')).strip(), fix3(o('gadomancy.research_page.ESSENTIA_COMPRESSOR.2')))
+L[f'research.{NS}.essentia_condenser.stage_1'] = join(
+    fix3(o('gadomancy.research_page.ESSENTIA_COMPRESSOR.4')).replace('200 essentia', '800 essentia'),
+    fix3(o('gadomancy.research_page.ESSENTIA_COMPRESSOR.6')) +
+    " A golem with an Essentia Fill seal on one of the four sides of the middle block can pour essentia in (see Alchemy Seals).",
+    fix3(o('gadomancy.research_page.ESSENTIA_COMPRESSOR.8')),
+    fix3(o('gadomancy.research_page.ESSENTIA_COMPRESSOR.9')).replace('3000 per aspect', '12000 per aspect'))
+
 # ---------------------------------------------------------------- Alchemy Seals: the essentia golems (G3-E1)
 # New English (the original's Alchemy golem core text is Thaumcraft's and is not copied; the mechanic is credited in CREDITS.md).
 L[f'item.{NS}.seal_essentia_draw'] = 'Control Seal: Essentia Draw'

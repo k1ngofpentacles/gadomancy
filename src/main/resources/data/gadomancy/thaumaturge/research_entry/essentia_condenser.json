@@ -1,0 +1,91 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.essentia_condenser.title",
+  "parents": [
+    "gadomancy:aura_core",
+    "thaumaturge:essentia_reservoir"
+  ],
+  "column": -4,
+  "row": 7,
+  "icons": [
+    "gadomancy:essentia_condenser"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.essentia_condenser.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ],
+      "warp": 3
+    },
+    {
+      "text": "research.gadomancy.essentia_condenser.stage_1",
+      "recipes": [
+        "gadomancy:infusion/element_of_darkness",
+        "gadomancy:arcane_workbench/essentia_condenser"
+      ],
+      "construct": {
+        "x_size": 1,
+        "y_size": 3,
+        "z_size": 1,
+        "cells": [
+          "gadomancy:essentia_condenser",
+          "gadomancy:essentia_condenser",
+          "gadomancy:essentia_condenser"
+        ],
+        "cost": [
+          {
+            "aspect": "thaumaturge:aqua",
+            "amount": 140
+          },
+          {
+            "aspect": "thaumaturge:terra",
+            "amount": 80
+          },
+          {
+            "aspect": "thaumaturge:aer",
+            "amount": 150
+          },
+          {
+            "aspect": "thaumaturge:ordo",
+            "amount": 20
+          },
+          {
+            "aspect": "thaumaturge:perditio",
+            "amount": 140
+          }
+        ]
+      }
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 5
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

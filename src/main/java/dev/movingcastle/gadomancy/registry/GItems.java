@@ -75,6 +75,13 @@ public final class GItems {
     public static final DeferredItem<ItemSealPlacer> SEAL_ESSENTIA_FILL = ITEMS.register("seal_essentia_fill",
             () -> new ItemSealPlacer(Gadomancy.id("essentia_fill"), new Item.Properties()));
 
+    // ---------------------------------------------------------------- G3-3: the Essentia Condenser and the Element of Darkness
+
+    public static final DeferredItem<BlockItem> ESSENTIA_CONDENSER = ITEMS.registerSimpleBlockItem("essentia_condenser", GBlocks.ESSENTIA_CONDENSER,
+            new Item.Properties());
+    public static final DeferredItem<dev.movingcastle.gadomancy.item.ElementOfDarknessItem> ELEMENT_OF_DARKNESS = ITEMS.register("element_of_darkness",
+            () -> new dev.movingcastle.gadomancy.item.ElementOfDarknessItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+
     /** Items kept out of the creative tab. */
     public static boolean hidden(Object item) {
         return item == STICKY_JAR_NORMAL || item == STICKY_JAR_VOID || item == STICKY_JAR_MIRRORED

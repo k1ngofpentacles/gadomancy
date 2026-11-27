@@ -37,6 +37,8 @@ public final class GClient {
         // G3-2: the bellows pumping inside the dropper, and the packager's piston.
         event.registerBlockEntityRenderer(GBlocks.ARCANE_DROPPER_BE.get(), ArcaneDropperRenderer::new);
         event.registerBlockEntityRenderer(GBlocks.ARCANE_PACKAGER_BE.get(), ArcanePackagerRenderer::new);
+        // G3-3: the void orb in the condenser's middle block.
+        event.registerBlockEntityRenderer(GBlocks.ESSENTIA_CONDENSER_BE.get(), CondenserRenderer::new);
     }
 
     /** G3-2: the packager's screen. */
@@ -80,6 +82,8 @@ public final class GClient {
         }, GItems.AURA_CORE.get());
         // The Runic Golem Girdle is the host's fancy belt texture tinted toward the runic shield's blue (art rule: same item type, tint).
         event.register((stack, tint) -> RUNIC_BLUE, GItems.RUNIC_GOLEM_GIRDLE.get());
+        // Original ItemElement.getColorFromItemStack: EnumElementType.DARKNESS has render colour 0, so the icon is drawn black.
+        event.register((stack, tint) -> 0xFF000000, GItems.ELEMENT_OF_DARKNESS.get());
     }
 
     private static final int RUNIC_BLUE = 0xFF8FB4FF;

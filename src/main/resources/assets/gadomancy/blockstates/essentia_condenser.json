@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "part=none": {
+      "model": "gadomancy:block/essentia_condenser"
+    },
+    "part=bottom": {
+      "model": "gadomancy:block/essentia_condenser_bottom"
+    },
+    "part=middle": {
+      "model": "gadomancy:block/essentia_condenser_middle"
+    },
+    "part=top": {
+      "model": "gadomancy:block/essentia_condenser_top"
+    }
+  }
+}

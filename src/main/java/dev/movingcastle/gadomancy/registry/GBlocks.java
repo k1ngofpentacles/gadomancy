@@ -7,6 +7,9 @@ import com.leclowndu93150.thaumaturge.content.essentia.jar.AbstractBlockEntityJa
 import com.leclowndu93150.thaumaturge.content.essentia.storage.SingleAspectItemStorage;
 import com.leclowndu93150.thaumaturge.registry.TTSoundTypes;
 import dev.movingcastle.gadomancy.Gadomancy;
+import dev.movingcastle.gadomancy.condenser.CondenserPart;
+import dev.movingcastle.gadomancy.condenser.EssentiaCondenserBlock;
+import dev.movingcastle.gadomancy.condenser.EssentiaCondenserEntity;
 import dev.movingcastle.gadomancy.dropper.ArcaneDropperBlock;
 import dev.movingcastle.gadomancy.dropper.ArcaneDropperEntity;
 import dev.movingcastle.gadomancy.packager.ArcanePackagerBlock;
@@ -120,6 +123,15 @@ public final class GBlocks {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ArcanePackagerEntity>> ARCANE_PACKAGER_BE = BLOCK_ENTITIES.register("arcane_packager",
             () -> BlockEntityType.Builder.of(ArcanePackagerEntity::new, ARCANE_PACKAGER.get()).build(null));
 
+    // ---------------------------------------------------------------- G3-3: the Essentia Condenser
+
+    /** Original: wood material, hardness 5, resistance 20, axe; light 8 on the formed master only. */
+    public static final DeferredBlock<EssentiaCondenserBlock> ESSENTIA_CONDENSER = BLOCKS.register("essentia_condenser",
+            () -> new EssentiaCondenserBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(5.0F, 20.0F).sound(SoundType.WOOD)
+                    .noOcclusion().lightLevel(state -> state.getValue(EssentiaCondenserBlock.PART) == CondenserPart.BOTTOM ? 8 : 0)));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EssentiaCondenserEntity>> ESSENTIA_CONDENSER_BE = BLOCK_ENTITIES.register(
+            "essentia_condenser", () -> BlockEntityType.Builder.of(EssentiaCondenserEntity::new, ESSENTIA_CONDENSER.get()).build(null));
+
     private GBlocks() {
     }
 
@@ -139,6 +151,11 @@ public final class GBlocks {
             event.registerBlockEntity(EssentiaCapabilities.STORAGE, type, (be, side) -> side != null && be.connectsOn(side) ? be.storage(side) : null);
             event.registerBlockEntity(AspectCapabilities.CONTAINER, type, (be, side) -> be);
         }
+        // G3-3: the condenser's middle part answers as a conduit on its four sides (the BE decides per part and face) and as an aspect
+        // source on any side (including null) for the infusion matrix and the essentia mirrors.
+        EssentiaCapabilities.registerConduit(event, ESSENTIA_CONDENSER_BE.get(), (be, side) -> be);
+        event.registerBlockEntity(AspectCapabilities.CONTAINER, ESSENTIA_CONDENSER_BE.get(),
+                (be, side) -> be.part() == CondenserPart.MIDDLE ? be : null);
         // G3-2: the dropper's 3x3x3 box as an item handler on its three flat faces only; the packager's slots on the faces it names, and its
         // fabrico store on the top face only (the host's jar registrations, with the face test the host jar uses).
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ARCANE_DROPPER_BE.get(),

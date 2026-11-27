@@ -1,0 +1,59 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumaturge:void_seed"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:alumentum"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:alumentum"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 22
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 18
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 20
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 10
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "gadomancy:essentia_condenser",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "gadomancy:element_of_darkness"
+  }
+}

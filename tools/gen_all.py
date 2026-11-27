@@ -26,7 +26,7 @@ w(f'data/{NS}/thaumaturge/research_category/gadomancy.json', {
 })
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-NAMES = ['gen_g1_cores.py', 'gen_g1_pylon.py', 'gen_g1_effects.py', 'gen_g2_golems.py', 'gen_g2_girdle.py', 'gen_g3_jars.py', 'gen_g3_logistics.py', 'gen_g3_golems.py', 'gen_lang.py']
+NAMES = ['gen_g1_cores.py', 'gen_g1_pylon.py', 'gen_g1_effects.py', 'gen_g2_golems.py', 'gen_g2_girdle.py', 'gen_g3_jars.py', 'gen_g3_logistics.py', 'gen_g3_condenser.py', 'gen_g3_golems.py', 'gen_lang.py']
 for name in NAMES:
     print('==', name, flush=True)
     rc = subprocess.run([sys.executable, '-I', os.path.join(HERE, name)]).returncode

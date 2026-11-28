@@ -45,6 +45,16 @@ public final class GDataComponents {
             COMPONENTS.registerComponentType("growing_node", b -> b.persistent(net.minecraft.nbt.CompoundTag.CODEC)
                     .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.COMPOUND_TAG));
 
+    /** G5-1: an Ethereal Familiar's aspect (the original's {@code aspect} NBT string): only its colour and its name in the tooltip. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.resources.ResourceLocation>> FAMILIAR_ASPECT =
+            COMPONENTS.registerComponentType("familiar_aspect", b -> b.persistent(net.minecraft.resources.ResourceLocation.CODEC)
+                    .networkSynchronized(net.minecraft.resources.ResourceLocation.STREAM_CODEC));
+
+    /** G5-1: an Ethereal Familiar's augment levels (the original's {@code augments} NBT compound). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<dev.movingcastle.gadomancy.familiar.FamiliarAugments>> FAMILIAR_AUGMENTS =
+            COMPONENTS.registerComponentType("familiar_augments", b -> b.persistent(dev.movingcastle.gadomancy.familiar.FamiliarAugments.CODEC)
+                    .networkSynchronized(dev.movingcastle.gadomancy.familiar.FamiliarAugments.STREAM_CODEC));
+
     private GDataComponents() {
     }
 }

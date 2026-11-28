@@ -28,6 +28,8 @@ public final class GCreativeTabs {
                     sticky.set(GDataComponents.STICKY.get(), net.minecraft.util.Unit.INSTANCE);
                     out.accept(sticky);
                 }
+                // G5-1: the original's five familiar variants (the plain item is kept out of the list above).
+                dev.movingcastle.gadomancy.familiar.EtherealFamiliarItem.creativeVariants(params.holders()).forEach(out::accept);
                 for (AuraCore.Type type : AuraCore.Type.values()) {
                     out.accept(AuraCore.stack(type));
                 }

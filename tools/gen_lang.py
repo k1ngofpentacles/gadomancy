@@ -310,6 +310,12 @@ L[f'research.{NS}.growing_growthclue.title'] = o('tc.research_name.GADOMANCY.GRO
 L[f'research.{NS}.growing_growthclue.stage_0'] = join(o('tc.research_text.GADOMANCY.GROWING_GROWTHCLUE'), pages('GROWING_GROWTHCLUE', 2)[0])
 L[f'research.{NS}.growing_growthclue.stage_1'] = pages('GROWING_GROWTHCLUE', 2)[1]
 
+# ---------------------------------------------------------------- Ethereal Familiar (G5-1; the entries' text is G5-2)
+L[f'item.{NS}.ethereal_familiar'] = o('item.ItemEtherealFamiliar.name')
+L[f'{NS}.lore.hasAdditionalLore'] = o('gadomancy.lore.hasAdditionalLore')
+for a in ('shock', 'poison', 'fire', 'weakness', 'damage', 'speed', 'range'):
+    L[f'familiar.augment.{a}.name'] = o(f'familiar.augment.{a}.name')
+
 out = f'src/main/resources/assets/{NS}/lang/en_us.json'
 os.makedirs(os.path.dirname(out), exist_ok=True)
 json.dump(dict(sorted(L.items())), open(out, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)

@@ -47,6 +47,8 @@ public final class Gadomancy {
         // G3-4: the host matrix is the claw's first (default) target; other mods append theirs at their own setup.
         dev.movingcastle.gadomancy.api.ClawTargets.register(new dev.movingcastle.gadomancy.claw.MatrixClawTarget());
         modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(GolemShieldEvents::registerAccessory));
+        // G5-1: the Curios validator that admits the Ethereal Familiar to the necklace slot (it is deliberately not in the curios:necklace tag).
+        modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(dev.movingcastle.gadomancy.familiar.FamiliarEvents::registerValidator));
     }
 
     public static ResourceLocation id(String path) {

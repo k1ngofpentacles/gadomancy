@@ -50,6 +50,10 @@ public final class GClient {
         event.registerBlockEntityRenderer(GBlocks.ENERVATION_EMITTER_BE.get(), EmitterRenderer::new);
     }
 
+    // TODO(G5 look, the chief): the Ethereal Familiar's orbiting wisp (a Curios renderer: radius 1, two 0.5 bobs per 160-tick orbit, white halo), its item icon, and the
+    // bolt's origin on the wisp (the server bolt starts at the wearer + 1.22 up as a placeholder; colours in familiar/FamiliarBolts).
+    // Request: docs/consults/gadomancy-g5-familiar-look.md. The item model is the host's amulet_fancy texture by reference until then.
+
     /** G3-4: the claw's seven plate models, drawn by {@link ClawRenderer}. */
     @SubscribeEvent
     public static void extraModels(net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional event) {

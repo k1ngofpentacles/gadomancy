@@ -261,3 +261,21 @@ Brief `docs/agents/briefs/g4-4-gate.md`; builder notes `docs/agents/retro/g4-4-n
 - Open: the node-to-pedestal bolt's end point. The original ends it at `(m + 0.5 - rel.x, m.y + 1.5 + rel.y, m + 0.5 - rel.z)`, `rel` =
   manipulator minus pedestal (y not negated, so a pedestal below gets a bolt ending above it); ours ends at the pedestal's eye
   (provisional, the user is asked through the chief).
+
+## G5-1: the Ethereal Familiar core (0.15.0)
+
+Brief `docs/agents/briefs/g5-1.md`; builder notes `docs/agents/retro/g5-1-notes.md` (workspace). Decisions `docs/design/g5-decisions.md` (user, 2026-11-27: Q2 b, Q5 b, Q6 b).
+
+- **Item** `gadomancy:ethereal_familiar` (stack 1, EPIC): a Curios necklace; the aspect and the augment levels are the components `familiar_aspect` and `familiar_augments`; `FamiliarAugment` (seven augments, costs per level, conflicts, element precondition, `canAdd` for G5-2's recipe). Equipping needs the research `gadomancy:ethereal_familiar` (the entry itself comes with G5-2); unequipping is always allowed. The tooltip shows the aspect and the augments (Roman numerals) under Shift. The creative tab lists the original's five variants.
+- **Combat** (`FamiliarController`, the original's `FamiliarController.java:47-317`): one controller per wearer, driven from `curioTick` on the server for the wearer's first familiar only. Range cube, 32-tick cooldown, 1.0 damage and the per-level numbers as the original; the elements (knock-back, fire, poison and wither, weakness and slowness), Enervation III strikes three; vis from the wands in the main inventory (last slot down), checked before an attack and paid one hit in three, creative pays nothing, a plain familiar never pays. The placeholder bolt and zap use the host's own effect and sound; the wisp and the bolt's origin are the chief's look work.
+- **Runic shielding (Q5 b)**: excluded by data: the familiar is not in the `curios:necklace` tag (which the host's `runic_shieldable` holds) and a Curios slot validator (`data/gadomancy/curios/slots/necklace.json`, `gadomancy:familiar`) admits it to the necklace slot. No mixin. On the host-update watch list (a host change to how the tag is read, or to Curios' slot validators).
+- Curios is now a required dependency (`[9.5.1,)`).
+- Tests `GadomancyGearTests` (batch `gadomancy_gear` and `gadomancy_gear_*`), generator `tools/gen_g5_familiar.py`. Not testable headless: the tooltip (client), the look. No QA check yet (the close-out writes them).
+
+### G5-1 deviations from the original
+
+- Q2 b: a target must be in the wearer's sight (`hasLineOfSight`); the original struck through walls.
+- Q6 b: the damage is magic damage with the wearer as attacker (experience, player-kill drops, the mob's revenge target); the original had no attacker. Vanilla's `minecraft:magic` type has no knock-back, so the struck mob is not pushed by it.
+- Lane's provisional calls (marked `PROVISIONAL(G5-1 ...)` in the code, one place each): the vis comes from the wands only (the host's vis amulet holds no vis); an augmented familiar with no target in sight, or no vis to pay, tries again after 10 ticks (the original rescanned every tick; a plain familiar keeps 32); the creative variants' aspects are praecantatio, ignis, aer, mortuus, aversio (they only colour the wisp).
+- The original's cooldown counter is kept as written: the next attempt comes the tick after it reaches 0, so the period is the cooldown plus one tick.
+- The one-in-three payment is a plain roll each hit (`nextInt(3) == 0`); the controller's random can be replaced for tests.

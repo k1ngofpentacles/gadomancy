@@ -104,10 +104,17 @@ public final class GItems {
     public static final DeferredItem<dev.movingcastle.gadomancy.book.KnowledgeBookItem> KNOWLEDGE_BOOK = ITEMS.register("knowledge_book",
             () -> new dev.movingcastle.gadomancy.book.KnowledgeBookItem(GBlocks.KNOWLEDGE_BOOK.get(), new Item.Properties().rarity(Rarity.UNCOMMON)));
 
+    // ---------------------------------------------------------------- G5-1: the Ethereal Familiar
+
+    /** A Curios necklace (the original's amulet bauble); the aspect and the augments are the {@code familiar_aspect} and {@code familiar_augments} components. */
+    public static final DeferredItem<dev.movingcastle.gadomancy.familiar.EtherealFamiliarItem> ETHEREAL_FAMILIAR = ITEMS.register("ethereal_familiar",
+            () -> new dev.movingcastle.gadomancy.familiar.EtherealFamiliarItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+
     /** Items kept out of the creative tab. */
     public static boolean hidden(Object item) {
         return item == STICKY_JAR_NORMAL || item == STICKY_JAR_VOID || item == STICKY_JAR_MIRRORED
-                || item == DISGUISED_PACKAGE || item == DISGUISED_PACKAGE_ESSENTIA;
+                || item == DISGUISED_PACKAGE || item == DISGUISED_PACKAGE_ESSENTIA
+                || item == ETHEREAL_FAMILIAR; // the creative tab lists its five variants instead
     }
 
     private GItems() {

@@ -162,9 +162,20 @@ Brief `docs/agents/briefs/g4-1-emitter.md`; builder notes `docs/agents/retro/g4-
 - **Range** every 15 ticks (`cycle()`, the original line by line): power = the strongest neighbour signal (at most 15); while range <= power and power > 0 it spends 1 ordo, and below the power it grows by 1 and rests (16 - range) cycles; without power or ordo it shrinks by 1. About 100 s to full, upkeep 1 ordo per 15 ticks while powered.
 - **Zone** (`EmitterZones`, a per-level set of loaded emitters; `EmitterGuards`): the box x - range .. x + range around the block's coordinates (the original's; range 0 protects nothing). Explosions with their centre, or their direct source entity, in a zone keep their damage and break no blocks; creepers in a zone have their fuse reset every tick (`mixin/CreeperAccessor`, the required common mixin config); non-player non-boss entities cannot ender-teleport there (`EntityTeleportEvent.EnderEntity`); mob griefing is denied to non-player entities there (`EntityMobGriefingEvent`). Ender pearls (another event class), fire, fluids and players' own block breaking are untouched.
 - Recipe `W N W / P J P / G R G` (weakness or long weakness, yellow nitor, essentia tube, warded jar, greatwood planks, redstone), ordo 120 terra 120; research `gadomancy:enervation_emitter` (hidden, cell (-6,-2), complexity 2, parent `sticky_jar`). The model is converted from the original Techne model (`tools/gen_g4_emitter.py`, the shared conversion now in `tools/techne.py`) with the host's jar at scale 0.4 inside.
-- Tests `GadomancyEmitterTests` (batches `gadomancy_emitter`, `_explosion`, `_creeper`, `_events`). Not done here (chief): `client/EmitterFx` (green wisps and the particles on mobs in the field, the jar's glow).
+- Tests `GadomancyEmitterTests` (batches `gadomancy_emitter`, `_explosion`, `_creeper`, `_events`). Look (chief): `client/EmitterFx` (green wisps from the jar and on mobs in the field) and, in 0.14.1, `client/EmitterRenderer` (the ordo in the small jar, as the original's jar renderer at scale 0.4; harness scene `emitter_jar_levels`).
 - Needs in-game testing (QA check `enervation_emitter`): the ramp with a real redstone signal, a lit creeper in the field, TNT, an enderman, the comparator, the model beside the original's.
 
+### G4-1 deviations from the original (checked against the source at the G4 close-out, 2026-11-27)
+
+- Explosions in a zone are cancelled and fired again with no block interaction (the original emptied the affected-block list in its
+  detonate handler); their damage stays. Wind-charge style explosions (TRIGGER_BLOCK) are left alone.
+- The entity test uses the entity's real box. The original (`TileBlockProtector.isSpotProtected`, `addCoord(posX, posY, posZ)`) stretched
+  the box by the entity's own world coordinates, so far from the origin it matched entities nowhere near the field: a bug, fixed.
+- The creeper fuse is reset every tick (the original's rest cycles skipped one tick in 15); mob griefing is refused for every
+  `EntityMobGriefingEvent` in a zone (the original only while a living entity was updating).
+- The four prongs' two-axis tilts are rounded to one axis and 20 degrees to 22.5 (block model limits).
+- Kept as the original, though they look odd: no redstone output (only light and comparator = range); the zone box is centred on the block's
+  lower north-west corner, so it reaches `range` blocks west, down and north of the emitter and `range - 1` east, up and south.
 
 ## G4-2: Node Manipulator (0.12.0)
 
@@ -176,6 +187,22 @@ Brief `docs/agents/briefs/g4-2-manipulator.md`; builder notes `docs/agents/retro
 - Effects: one payload `ManipulatorFxPayload` to players within 32 blocks and the empty hooks in `client/ManipulatorFx` (chief). The held wand floats over the pedestal (`NodeManipulatorRenderer`).
 - Tests `GadomancyManipulatorTests` (batch `gadomancy_manip`). Generator `tools/gen_g4_manipulator.py`.
 - Needs in-game testing (QA check `node_manipulator`): forming with a real wand click, the wand in the slot, a whole run with a real node, the pillars' lean and look, unforming by breaking a pillar.
+
+### G4-2 deviations from the original (checked against the source at the G4 close-out, 2026-11-27)
+
+- Combine with exactly two base aspects: the original combined the base, then the stock using the *changed* base's first two aspects (the
+  wrong pair, or an index error when both amounts were equal). Ported as intended: the same pair in both lists.
+- After any result the stock is cut down to the base (the host's invariant; TC4 allowed a stock above its base).
+- Any removal of the manipulator unforms the set (the original's per-tick check caught missing pillars, but the manipulator itself only
+  through a player's `BreakEvent`, so an explosion left orphan pillars).
+- Forming with too little vis says so and consumes the click (as our pylon); the original returned silently.
+- The wand slot takes wands only (the original's pedestal also took vis amulets, which the manipulator ignored).
+- A free node is the host's plain node block only: a node in a silverwood log is not accepted.
+- Where TC4 would store an aspect of amount 0 the host refuses it, so an aspect count can differ by one in that edge case.
+- The result draw gives up after 5000 tries (the original had no limit; never reached by a real node).
+- The pillar top's selection box sits in its own block; `FORMED` is a block state, not a tile flag (no visible change).
+- Art: `manipulator_bot.png` is Thaumcraft 4 art and is not shipped (the base uses the host's pedestal stone); the pillars are our own mesh
+  with the adapted Gadomancy texture (user review).
 
 ## G4-3: Growing nodes (0.13.0, reworked 0.13.1)
 
@@ -193,6 +220,21 @@ Brief `docs/agents/briefs/g4-3-growing-nodes.md`; builder notes `docs/agents/ret
 - Host gaps: the host has no wisp-essence item (original gain 1.2); vis crystals and essentia crystals both stand for the original's crystal essence (1.4); a mana bean with no aspect yet (or an orb or wisp with none) is neither pulled nor eaten, where the original would eat and waste it.
 - Tests `GadomancyGrowingTests` (batch `gadomancy_grow`), `GadomancyGrowingExplosionTests` (`gadomancy_grow_boom_a`, `_b`). Needs in-game testing (QA checks `growing_node`, `growing_node_jar`): a real stream of food, predation and zaps in a world, the jar by the real ritual, the explosion's look, multiplayer sync of the marker.
 
+### G4-3 deviations from the original (checked against the source at the G4 close-out, 2026-11-27)
+
+- Research text: six sentences of the growing pages reworded to match the code (Q2 c; see above).
+- The original's save bug (last-fed aspect written and read under two keys) is fixed.
+- The vortex explosion's block removal also spares warded blocks (Q4 a), unbreakable blocks and every host node block (the original spared
+  only its node block); hardness `> 0 && <= 50` as the original.
+- Prey is a free host node block only (silverwood node logs are never prey); a prey that becomes energized or jarring is let go.
+- Zaps and the explosion's damage skip spectators and invulnerable entities, as well as creative players.
+- Food with no aspect yet (an unassigned mana bean) is left alone, not eaten and wasted; the host has no wisp-essence item; vis crystals and
+  primal crystals stand for crystal essence.
+- The vortex moves entities on the server only (clients see the motion by entity sync).
+- Added: `/gadomancy growing <pos> [clear]` (operators) for staging.
+- Host behaviour, not ours: growth made while a growing node is energized is lost when it reverts. Kept as the original: the explosion in
+  progress, the predation lock and the tick counter are not saved.
+
 ## G4-4: Gate of the Voidwalkers (0.14.0)
 
 Brief `docs/agents/briefs/g4-4-gate.md`; builder notes `docs/agents/retro/g4-4-notes.md` (workspace). Decisions `docs/design/g4-decisions.md` (user, 2026-11-27: Q6 a, Q7 a, Q8 a, Q9 a).
@@ -203,3 +245,19 @@ Brief `docs/agents/briefs/g4-4-gate.md`; builder notes `docs/agents/retro/g4-4-n
 - **Recipes and research**: infusion for the redirection focus (centre the host recharge pedestal); entry `e_portal_creator` at (-10, 0), parents `node_manipulator` and the host's `oculus`, shows the host's `pedestal_ancient` recipe. **Ancient Stones** (the original's off-by-default option) is a built-in data pack `resourcepacks/ancient_stones` (`AncientStonesPack`, off by default; enable in world creation or `/datapack enable "mod/gadomancy:resourcepacks/ancient_stones"`; a running world may need a restart for the entry).
 - Effects: `ManipulatorFxPayload` kinds `GATE_PULSE`, `GATE_BOLT_PILLAR`, `GATE_BOLT_PEDESTAL`, `GATE_EYES`, `GATE_FIZZLE` and the empty hooks in `client/ManipulatorFx` (the chief). `/gadomancy gate <pos> run` (operators) stages a 400-tick run that ends without opening a labyrinth.
 - Tests `GadomancyGateTests` (batch `gadomancy_gate`). Generator `tools/gen_g4_gate.py`. Not testable headless: the passage (GameTest cannot change dimensions), opening a real labyrinth (the test server has no Outer Lands: the fizzle branch runs), the pack being off in a new world. QA check `gate_of_the_voidwalkers`.
+
+### G4-4 deviations from the original (checked against the source at the G4 close-out, 2026-11-27)
+
+- Where the gate leads (Q6 a, Q7 a): the host's labyrinth in the Outer Lands through the host's eldritch portal, one passage per gate; the
+  original placed its own portal block (`blockAdditionalEldrichPortal`) leading to TC4's Outer Lands. No labyrinth to open (cap, no Outer Lands, labyrinths switched off in the
+  host config) = the run fizzles: eyes and node kept, vis lost.
+- The scan leaves out the eight pattern corners (in the original the corners were pillar blocks, not the scanned pedestal); the four found
+  pedestals are cached and kept while valid, so a pedestal added earlier in the scan order does not displace them.
+- A gate stalled at work tick 0-1 with an eye missing rechecks once per 20 ticks, not every tick (cost; an eye placed is noticed up to 1 s late).
+- A used gate refuses travel even after its block has gone; an unused gate whose portal was broken leaves its maze open until the host
+  retires it (the host has a maze cap; the original had none).
+- The entry's multiblock page cannot show the four pedestals (3x3x3 page): its text says so.
+- Ancient Stones (the original's off-by-default config) is a built-in data pack, off by default.
+- Open: the node-to-pedestal bolt's end point. The original ends it at `(m + 0.5 - rel.x, m.y + 1.5 + rel.y, m + 0.5 - rel.z)`, `rel` =
+  manipulator minus pedestal (y not negated, so a pedestal below gets a bolt ending above it); ours ends at the pedestal's eye
+  (provisional, the user is asked through the chief).

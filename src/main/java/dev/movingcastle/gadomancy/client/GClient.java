@@ -46,6 +46,8 @@ public final class GClient {
         event.registerBlockEntityRenderer(GBlocks.KNOWLEDGE_BOOK_BE.get(), KnowledgeBookRenderer::new);
         // G4-2: the wand floating over a formed node manipulator.
         event.registerBlockEntityRenderer(GBlocks.NODE_MANIPULATOR_BE.get(), NodeManipulatorRenderer::new);
+        // G4-1: the essentia in the emitter's small jar (the glass is in the block model).
+        event.registerBlockEntityRenderer(GBlocks.ENERVATION_EMITTER_BE.get(), EmitterRenderer::new);
     }
 
     /** G3-4: the claw's seven plate models, drawn by {@link ClawRenderer}. */

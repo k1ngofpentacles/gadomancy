@@ -311,3 +311,25 @@ Brief `docs/agents/briefs/g5-3.md` (workspace); builder notes `docs/agents/retro
 - The reveal reaches every host reveal (node render, vis relay, rifts, goggles readouts, aura HUD, Jade); the original only substituted the goggles for the node render.
 - The research parent is the host's `unlock_artifice` (the goggles recipe's gate), not a separate goggles entry.
 - Text: page 1 corrected ("any helmet") and reworded to the build (also in a Curios head slot); the original lang file is untouched.
+
+## G5-4: Armour Disguise (built on 0.15.0, not deployed)
+
+Brief `docs/agents/briefs/g5-4.md` (workspace); builder notes `docs/agents/retro/g5-4-notes.md`. Decisions Q8 a, Q9 a, Q10 a and "Disguise numbers and removal" (`docs/design/g5-decisions.md`).
+
+- **Component** `gadomancy:disguise` (`disguise/Disguise`, persistent + synced): the piece the wearer is drawn as (count 1, its own components kept), or empty = transparent.
+- **Recipe** `gadomancy:infusion/armor_disguise` (`disguise/ArmorDisguiseRecipe`, serializer `gadomancy:armor_disguise`, host plain infusion type): centre any piece worn in a humanoid armour slot (resolved as the game does: the NeoForge stack override, then `Equipable`; so other mods' armour, turtle helmet, carved pumpkin and mob heads count), 2 slime balls + 2 quicksilver + a fifth item, the disguise: an invisibility potion (plain, splash, lingering, long or custom effect) or a piece for the same slot; neither already disguised; the elytra (`Items.ELYTRA` or any `ElytraItem`) refused on both sides. Aqua 12 + praemunio 10 + praecantatio 8, instability 0. The output is the centre with the component; stats untouched. `armor_disguise_transparent` is its display-only twin (never matches) for the book's second page (the potion).
+- **Research** `armor_disguise` at (-2, 0) (the original's cell), parent `thaumaturge:infusion_enchantment`, complexity 1, hidden; both recipe pages on the last stage. Generator `tools/gen_g5_disguise.py`.
+- **Tooltip** `client/DisguiseTooltip`: green "Disguised as X" / "Transparent".
+- **Removal** `disguise/DisguiseRemoval`: a disguised item entity is tracked at join (due 40 + nextInt(60) ticks); every 10 ticks, only while something is tracked, a due item in a Purifying Fluid source block loses the component, drops the disguise piece beside it (nothing for transparent) and uses the source block up; a few bubbles before it is due.
+- **Client swap** (players only): optional client mixins `HumanoidArmorLayerMixin` (the `getItemBySlot` read of the 12-argument private `renderArmorPiece`) and `CustomHeadLayerMixin` (the one in `render`, for the pumpkin and mob heads), both a MixinExtras `WrapOperation` calling `client/DisguiseView`. On the watch list in the module `CLAUDE.md`.
+- Tests `GadomancyGearTests` `gear_disguise_*` (batches `gadomancy_gear`, `gadomancy_gear_purify_a` to `_d`). Render scene `tools/render-harness/scenes/gadomancy_g5_disguise.json`.
+
+### G5-4 deviations from the original
+
+- Q9 a: the recipe is gated on its own entry `ARMORDISGUISE` (the original checked Sticky Jar, a copy slip).
+- Instability 0, not the original's -20: the host refuses a negative instability (`InfusionCraftingTransaction.java:78-79`).
+- Q8 a: any piece worn in an armour slot, same slot for both pieces, the elytra refused (the original: anything with an armour position, the elytra not in 1.7.10).
+- The disguise piece may be any armour-slot piece, and a stored piece keeps its own components (enchantments, name, trim); the original stored the whole stack too.
+- The swap also covers the head layer (pumpkin, mob heads); the original drew its swapped array through every armour layer.
+- Text: pages 1 and 4 adapted to the build (any slot piece, no elytra, a Purifying Fluid source is used up); the original lang file is untouched.
+- Elytra detection is `Items.ELYTRA` or an `ElytraItem`; another mod's flight chestplate (its own `canElytraFly`) is not refused (the recipe has no wearer to ask).

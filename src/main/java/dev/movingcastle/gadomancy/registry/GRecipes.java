@@ -23,6 +23,10 @@ public final class GRecipes {
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<dev.movingcastle.gadomancy.sight.ThaumicSightRecipe>> THAUMIC_SIGHT =
             SERIALIZERS.register("thaumic_sight_infusion", () -> dev.movingcastle.gadomancy.sight.ThaumicSightRecipe.SERIALIZER);
 
+    /** {@code gadomancy:armor_disguise}: the Armour Disguise infusion (G5-4), in the host's plain infusion type. */
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<dev.movingcastle.gadomancy.disguise.ArmorDisguiseRecipe>> ARMOR_DISGUISE =
+            SERIALIZERS.register("armor_disguise", () -> dev.movingcastle.gadomancy.disguise.ArmorDisguiseRecipe.SERIALIZER);
+
     private GRecipes() {
     }
 }

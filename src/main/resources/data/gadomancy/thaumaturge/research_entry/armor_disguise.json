@@ -1,0 +1,49 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.armor_disguise.title",
+  "parents": [
+    "thaumaturge:infusion_enchantment"
+  ],
+  "column": -2,
+  "row": 0,
+  "icons": [
+    "minecraft:iron_chestplate"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.armor_disguise.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.gadomancy.armor_disguise.stage_1",
+      "recipes": [
+        "gadomancy:infusion/armor_disguise",
+        "gadomancy:infusion/armor_disguise_transparent"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

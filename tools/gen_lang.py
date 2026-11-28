@@ -373,6 +373,25 @@ L[f'research.{NS}.revealer.stage_0'] = join(o('tc.research_text.GADOMANCY.REVEAL
 L[f'research.{NS}.revealer.stage_1'] = ('The enchantment is placed by infusion: the helmet stands at the centre, with the Goggles of Revealing and two '
     'Salis Mundus around it. It cannot be found in the enchanting table, in loot or from a villager, and a helmet takes it only once.')
 
+# ---------------------------------------------------------------- Armour Disguise (G5-4)
+# Title, subtitle and the two tooltip lines from the original (LANG:179, 180, 196, 197); pages 1 and 4 (LANG:181, 182) adapted to what the build does: any
+# piece worn in an armour slot (also the carved pumpkin, mob heads and other mods' armour), for a piece of the same slot, never the elytra; the potion
+# makes it transparent; a Purifying Fluid source takes it off. The original lang file stays untouched.
+L[f'research.{NS}.armor_disguise.title'] = o('tc.research_name.GADOMANCY.ARMORDISGUISE')
+L[f'research.{NS}.armor_disguise.stage_0'] = join(o('tc.research_text.GADOMANCY.ARMORDISGUISE'),
+    'You have found a way to change the appearance of your armor. The effects of the original armor will remain, while the appearance of the armor '
+    'when worn will be that of the disguise.<BR>The original armor is placed on the central pedestal of the infusion, and the armor that will disguise '
+    'the original is placed on the outer ring of pedestals. It can be any piece worn in an armor slot, also a carved pumpkin, a mob head or armor of '
+    'another mod, as long as both pieces are worn in the same slot. Wings of an elytra cannot be hidden or used.<BR>However, the item that will be used '
+    'as disguise will merge into the other armor and its appearance will be the only thing left of it.')
+L[f'research.{NS}.armor_disguise.stage_1'] = (
+    'After giving it a second thought, you think if you replace the armor you want to have as new appearance with an invisibility potion, the potion '
+    'might just merge with the armor, causing it to be fully transparent when worn.<BR>Throwing the disguised armor into a source of Purifying Fluid '
+    'causes a reaction that removes the disguise effect, and uses the fluid up. The armor used as disguise will be ripped off the other armor and '
+    'reappears miraculously near the previously disguised armor.')
+L[f'{NS}.lore.disguise.item'] = o('gadomancy.lore.disguise.item')
+L[f'{NS}.lore.disguise.none'] = o('gadomancy.lore.disguise.none')
+
 out = f'src/main/resources/assets/{NS}/lang/en_us.json'
 os.makedirs(os.path.dirname(out), exist_ok=True)
 json.dump(dict(sorted(L.items())), open(out, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)

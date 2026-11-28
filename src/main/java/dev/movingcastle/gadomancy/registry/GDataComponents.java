@@ -55,6 +55,11 @@ public final class GDataComponents {
             COMPONENTS.registerComponentType("familiar_augments", b -> b.persistent(dev.movingcastle.gadomancy.familiar.FamiliarAugments.CODEC)
                     .networkSynchronized(dev.movingcastle.gadomancy.familiar.FamiliarAugments.STREAM_CODEC));
 
+    /** G5-4: an Armour Disguise on a worn piece (the original's {@code gadomancy.disguise} NBT): the piece it is drawn as, or transparent. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<dev.movingcastle.gadomancy.disguise.Disguise>> DISGUISE =
+            COMPONENTS.registerComponentType("disguise", b -> b.persistent(dev.movingcastle.gadomancy.disguise.Disguise.CODEC)
+                    .networkSynchronized(dev.movingcastle.gadomancy.disguise.Disguise.STREAM_CODEC));
+
     private GDataComponents() {
     }
 }

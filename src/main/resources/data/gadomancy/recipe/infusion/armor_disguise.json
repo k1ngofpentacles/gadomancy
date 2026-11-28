@@ -1,0 +1,42 @@
+{
+  "type": "gadomancy:armor_disguise",
+  "components": [
+    {
+      "item": "minecraft:slime_ball"
+    },
+    {
+      "item": "thaumaturge:quicksilver"
+    },
+    {
+      "item": "minecraft:slime_ball"
+    },
+    {
+      "item": "thaumaturge:quicksilver"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 8
+    }
+  ],
+  "display_centre": {
+    "item": "minecraft:iron_chestplate"
+  },
+  "display_disguise": {
+    "item": "minecraft:golden_chestplate"
+  },
+  "instability": 0,
+  "research": {
+    "entry": "gadomancy:armor_disguise",
+    "stage": 1
+  }
+}

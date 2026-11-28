@@ -270,17 +270,34 @@ Brief `docs/agents/briefs/g5-1.md`; builder notes `docs/agents/retro/g5-1-notes.
 - **Combat** (`FamiliarController`, the original's `FamiliarController.java:47-317`): one controller per wearer, driven from `curioTick` on the server for the wearer's first familiar only. Range cube, 32-tick cooldown, 1.0 damage and the per-level numbers as the original; the elements (knock-back, fire, poison and wither, weakness and slowness), Enervation III strikes three; vis from the wands in the main inventory (last slot down), checked before an attack and paid one hit in three, creative pays nothing, a plain familiar never pays. The placeholder bolt and zap use the host's own effect and sound; the wisp and the bolt's origin are the chief's look work.
 - **Runic shielding (Q5 b)**: excluded by data: the familiar is not in the `curios:necklace` tag (which the host's `runic_shieldable` holds) and a Curios slot validator (`data/gadomancy/curios/slots/necklace.json`, `gadomancy:familiar`) admits it to the necklace slot. No mixin. On the host-update watch list (a host change to how the tag is read, or to Curios' slot validators).
 - Curios is now a required dependency (`[9.5.1,)`).
-- Tests `GadomancyGearTests` (batch `gadomancy_gear` and `gadomancy_gear_*`), generator `tools/gen_g5_familiar.py`. Not testable headless: the tooltip (client), the look. No QA check yet (the close-out writes them).
+- Tests `GadomancyGearTests` (batch `gadomancy_gear` and `gadomancy_gear_*`), generator `tools/gen_g5_familiar.py`. Not testable headless: the tooltip (client), the look. QA checks `familiar_attack`, `familiar_upkeep`, `familiar_elements`, `familiar_upgrades`.
 
-### G5-1 deviations from the original
+### G5-1 deviations from the original (checked against the source at the G5 close-out, 2026-11-28)
 
-- Q2 b: a target must be in the wearer's sight (`hasLineOfSight`); the original struck through walls.
-- Q6 b: the damage is magic damage with the wearer as attacker (experience, player-kill drops, the mob's revenge target); the original had no attacker. Vanilla's `minecraft:magic` type has no knock-back, so the struck mob is not pushed by it.
-- Lane's provisional calls (marked `PROVISIONAL(G5-1 ...)` in the code, one place each): the vis comes from the wands only (the host's vis amulet holds no vis); an augmented familiar with no target in sight, or no vis to pay, tries again after 10 ticks (the original rescanned every tick; a plain familiar keeps 32); the creative variants' aspects are praecantatio, ignis, aer, mortuus, aversio (they only colour the wisp).
-- The original's cooldown counter is kept as written: the next attempt comes the tick after it reaches 0, so the period is the cooldown plus one tick.
-- The one-in-three payment is a plain roll each hit (`nextInt(3) == 0`); the controller's random can be replaced for tests.
+- Q2 b: a target must be in the wearer's sight (`hasLineOfSight`); the original struck through walls (`FamiliarController.java:300-317`
+  has no sight check).
+- Q6 b: the damage is magic damage with the wearer as attacker (experience, player-kill drops, the mob's revenge target); the original used
+  plain `DamageSource.magic`, no attacker. Vanilla's `minecraft:no_knockback` tag holds `minecraft:magic`, so the hit itself pushes nothing.
+- Q5 b, as the original by another route: the familiar cannot take runic shielding (the original was not runic armour); here it is kept out
+  of the `curios:necklace` tag and admitted to the slot by a Curios validator. Watch list: Curios slot validators, the host's
+  `runic_shieldable` tag.
+- **Aura upkeep (user, 2026-11-27):** every worn familiar, plain or augmented, draws 1 vis from the wearer's chunk aura every 200 ticks
+  (only a whole 1 vis counts, never where the host preserves the aura); a failed draw idles it (no attack, no fuel, a new draw every 20
+  ticks). The original had no upkeep, and a plain familiar was free.
+- **Fuel order (user, 2026-11-27):** an augmented attack is paid from wands in the main inventory, last slot first, then the offhand, then
+  any wand worn as a curio, each all-or-nothing with the host's crafting discount. The original took vis amulets in the bauble slots first,
+  then wands in the main inventory, last slot first (the host's vis amulet stores no vis; it refills wands).
+- **Retry (user, accepted):** an augmented familiar with no target in sight, or that cannot pay, tries again after 10 ticks (an attempt every
+  11 ticks); the original rescanned every tick. A plain familiar keeps the original's 32 ticks whether or not it hit.
+- Creative variants (only the wisp's colour): magic praecantatio, fire ignis, weather `thaumadditions:ventus` (aer without Thaumic
+  Additions), poison mortuus, weapon aversio (the host has no tempestas, venenum or telum).
+- Only the first familiar worn in any necklace slot acts; the original read bauble slot 0 only.
+- The bolt ends at the target's eyes; the original's packet sent the target's `posY` (a mob's feet).
+- The original's team-account rainbow wisp is dropped.
+- Kept as written: the cooldown counter (the next attempt comes the tick after it reaches 0, so the period is the cooldown plus one tick);
+  the one-in-three payment is a plain roll each hit; the shock push uses both entities' feet positions, its y forced upward.
 
-## G5-2: the familiar's recipes and research (built on 0.15.0, not deployed)
+## G5-2: the familiar's recipes and research (0.15.0)
 
 Brief `docs/agents/briefs/g5-2.md`; builder notes `docs/agents/retro/g5-2-notes.md` (workspace).
 
@@ -288,15 +305,21 @@ Brief `docs/agents/briefs/g5-2.md`; builder notes `docs/agents/retro/g5-2-notes.
 - **Research:** the 8 entries (Ethereal Familiar and its seven upgrades) in the original's cells; Lightning Impact moved to (3, -1) (its cell holds the Alchemy Seals entry). Damage and Sensitivity Boost stay locked until any one of the four elements is researched, through the host's unlock conditions (`familiar/FamiliarResearch`).
 - **Add-on aspects (the fallback rule):** Lightning Impact carries `thaumadditions:ventus` 2 with Thaumic Additions and aer (3 + the air note 3) without; Silverwood Golems carries `forbiddenmagic:corpus` 2 with Forbidden Magic and victus 3 without. The add-on versions are built-in data packs added only when the mod is loaded (`AddonAspectPacks`).
 
-### G5-2 deviations from the original
+### G5-2 deviations from the original (checked against the source at the G5 close-out, 2026-11-28)
 
 - Q11 a (user): each upgrade recipe takes only a familiar exactly one level below it, and levels stop at 3/3/3/3/3/2/2 (the original's lower tiers also upgraded higher familiars, and it had no cap).
 - Q3 b: upgrade crystals must hold the familiar's own aspect; the base recipe's two crystals must share one aspect (the original's wisp essence held 2 of an aspect and each recipe was copied per aspect).
 - Q4 a: the base centre is a Fancy Amulet that carries runic shielding (the original's Amulet of Runic Shielding has no host item).
 - The original's "any one of the four elements" is shown as a locked entry with a message once the base is done (the original hid the entry until one element was done); the rule itself is the same.
-- Text (Q1 a): the familiar's pages reworded to the code as built; the original lang file is untouched.
+- Text (Q1 a): the familiar's pages reworded to the code as built (any hostile mob in sight, Venom with no filter, multi-target only for
+  Enervation III, the element effects added to the damage, page 4 shown, kills counted as the wearer's); the original lang file is untouched.
+- One recipe type reads the aspect at craft time, so the port ships 20 recipes, not 20 per aspect.
+- Lightning Impact sits at (3, -1): its original cell holds the Alchemy Seals entry.
+- Add-on aspects (pack rule, x1.5 rounded up): Lightning Impact's `thaumadditions:ventus` 2 becomes aer 3 without Thaumic Additions; the
+  Silverwood Golems note's `forbiddenmagic:corpus` 2 becomes victus 3 without Forbidden Magic.
+- Not ported: the deprecated old familiar and its undo recipe (no old saves).
 
-## G5-3: Thaumic Sight (built on 0.15.0, not deployed)
+## G5-3: Thaumic Sight (0.15.0)
 
 Brief `docs/agents/briefs/g5-3.md` (workspace); builder notes `docs/agents/retro/g5-3-notes.md`. Decision Q7 a (`docs/design/g5-decisions.md`).
 
@@ -304,15 +327,20 @@ Brief `docs/agents/briefs/g5-3.md` (workspace); builder notes `docs/agents/retro
 - **Recipe** `gadomancy:infusion_enchantment/thaumic_sight` (`sight/ThaumicSightRecipe`, serializer `gadomancy:thaumic_sight_infusion`, reported in the host's enchantment infusion type): centre any head armour without it, goggles of revealing + 2 salis mundus, sensus 16 + praecantatio 8, instability 2 (TC4 4), gated on `REVEALER`. Costs and the warp roll scale with the helmet's other enchantments as the host's own enchantment infusions do.
 - **Reveal** `mixin/GogglesAccessMixin` (required, common): HEAD of the host's `GogglesAccess.isRevealing(ItemStack)` returns true for a stack carrying Thaumic Sight, so every host reveal sees it, in the head slot and in any Curios slot. On the host-update watch list.
 - **Research** `REVEALER` at (1, 3) (the original's cell), parents `thaumaturge:infusion_enchantment` and `thaumaturge:unlock_artifice` (the entry that hands out the goggles), complexity 1, hidden; icon the plain goggles (the host's icon format takes no components, so no glint).
-- Tests `GadomancyGearTests` `gear_sight_*` (batch `gadomancy_gear`).
+- Tests `GadomancyGearTests` `gear_sight_*` (batch `gadomancy_gear`). QA check `thaumic_sight`.
 
-### G5-3 deviations from the original
+### G5-3 deviations from the original (checked against the source at the G5 close-out, 2026-11-28)
 
-- The reveal reaches every host reveal (node render, vis relay, rifts, goggles readouts, aura HUD, Jade); the original only substituted the goggles for the node render.
+- The reveal reaches every host reveal (node render, vis relay, rifts, goggles readouts, aura HUD, Jade) and a helmet in a Curios head slot;
+  the original swapped goggles into the head slot only around TC4's node render and its block-highlight readouts
+  (`EventHandlerRedirect.preNodeRender`/`preBlockHighlight`, patched in by the coremod), for the armour head slot only. (The G5-3 notes
+  said "node render only"; corrected here.)
+- Q12 a (user): with other enchantments on the helmet, the host's rule (essentia x (1 + 0.33 per other enchantment), one warp roll with
+  chance others / 10, fixed instability); the original's TC4 rule was x (1 + 0.1 per level), instability + half the levels, no warp.
 - The research parent is the host's `unlock_artifice` (the goggles recipe's gate), not a separate goggles entry.
 - Text: page 1 corrected ("any helmet") and reworded to the build (also in a Curios head slot); the original lang file is untouched.
 
-## G5-4: Armour Disguise (built on 0.15.0, not deployed)
+## G5-4: Armour Disguise (0.15.0)
 
 Brief `docs/agents/briefs/g5-4.md` (workspace); builder notes `docs/agents/retro/g5-4-notes.md`. Decisions Q8 a, Q9 a, Q10 a and "Disguise numbers and removal" (`docs/design/g5-decisions.md`).
 
@@ -322,9 +350,9 @@ Brief `docs/agents/briefs/g5-4.md` (workspace); builder notes `docs/agents/retro
 - **Tooltip** `client/DisguiseTooltip`: green "Disguised as X" / "Transparent".
 - **Removal** `disguise/DisguiseRemoval`: a disguised item entity is tracked at join (due 40 + nextInt(60) ticks); every 10 ticks, only while something is tracked, a due item in a Purifying Fluid source block loses the component, drops the disguise piece beside it (nothing for transparent) and uses the source block up; a few bubbles before it is due.
 - **Client swap** (players only): optional client mixins `HumanoidArmorLayerMixin` (the `getItemBySlot` read of the 12-argument private `renderArmorPiece`) and `CustomHeadLayerMixin` (the one in `render`, for the pumpkin and mob heads), both a MixinExtras `WrapOperation` calling `client/DisguiseView`. On the watch list in the module `CLAUDE.md`.
-- Tests `GadomancyGearTests` `gear_disguise_*` (batches `gadomancy_gear`, `gadomancy_gear_purify_a` to `_d`). Render scene `tools/render-harness/scenes/gadomancy_g5_disguise.json`.
+- Tests `GadomancyGearTests` `gear_disguise_*` (batches `gadomancy_gear`, `gadomancy_gear_purify_a` to `_d`). Render scene `tools/render-harness/scenes/gadomancy_g5_disguise.json`. QA checks `armor_disguise`, `armor_disguise_removal`.
 
-### G5-4 deviations from the original
+### G5-4 deviations from the original (checked against the source at the G5 close-out, 2026-11-28)
 
 - Q9 a: the recipe is gated on its own entry `ARMORDISGUISE` (the original checked Sticky Jar, a copy slip).
 - Instability 0, not the original's -20: the host refuses a negative instability (`InfusionCraftingTransaction.java:78-79`).
@@ -333,3 +361,11 @@ Brief `docs/agents/briefs/g5-4.md` (workspace); builder notes `docs/agents/retro
 - The swap also covers the head layer (pumpkin, mob heads); the original drew its swapped array through every armour layer.
 - Text: pages 1 and 4 adapted to the build (any slot piece, no elytra, a Purifying Fluid source is used up); the original lang file is untouched.
 - Elytra detection is `Items.ELYTRA` or an `ElytraItem`; another mod's flight chestplate (its own `canElytraFly`) is not refused (the recipe has no wearer to ask).
+- The swap is two optional client mixins (`WrapOperation` on the one `getItemBySlot` read in `HumanoidArmorLayer.renderArmorPiece` and
+  `CustomHeadLayer.render`); the original swapped the player's armour array around `RenderLivingEvent.Pre`/`Post`. Same result, the real
+  stacks never touched; if a Minecraft update moves a target, the piece is drawn as itself.
+- A transparent disguise is any invisibility potion (plain, splash, lingering, long, or a custom potion with the effect), tested by its
+  effects as the original did; lingering potions are new (1.7.10 had none).
+- Removal as the original (tracked item entities only, a check every 10 ticks, due after 40 + nextInt(60) ticks, bubbles while in pickup
+  delay or not yet due, a source block only, the block becomes air, a due item in no fluid stays tracked); the tracking list is per level and
+  keyed by entity id.

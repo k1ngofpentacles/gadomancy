@@ -1,0 +1,59 @@
+{
+  "type": "gadomancy:familiar_infusion",
+  "catalyst": {
+    "type": "neoforge:components",
+    "items": "thaumaturge:amulet_fancy",
+    "components": {
+      "thaumaturge:runic_charge": 1
+    }
+  },
+  "components": [
+    "wisp",
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:nitor_yellow"
+    },
+    "wisp",
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:nitor_yellow"
+    }
+  ],
+  "wisp": {
+    "type": "neoforge:components",
+    "items": "thaumaturge:essentia_crystal",
+    "components": {
+      "thaumaturge:crystal_aspect": {
+        "aspect": "thaumaturge:praecantatio"
+      }
+    }
+  },
+  "aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 18
+    }
+  ],
+  "own_amount": 10,
+  "display_aspect": "thaumaturge:praecantatio",
+  "instability": 2,
+  "research": {
+    "entry": "gadomancy:ethereal_familiar",
+    "stage": 1
+  },
+  "result": {
+    "id": "gadomancy:ethereal_familiar",
+    "count": 1,
+    "components": {
+      "gadomancy:familiar_aspect": "thaumaturge:praecantatio"
+    }
+  }
+}

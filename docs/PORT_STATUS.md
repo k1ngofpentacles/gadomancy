@@ -279,3 +279,19 @@ Brief `docs/agents/briefs/g5-1.md`; builder notes `docs/agents/retro/g5-1-notes.
 - Lane's provisional calls (marked `PROVISIONAL(G5-1 ...)` in the code, one place each): the vis comes from the wands only (the host's vis amulet holds no vis); an augmented familiar with no target in sight, or no vis to pay, tries again after 10 ticks (the original rescanned every tick; a plain familiar keeps 32); the creative variants' aspects are praecantatio, ignis, aer, mortuus, aversio (they only colour the wisp).
 - The original's cooldown counter is kept as written: the next attempt comes the tick after it reaches 0, so the period is the cooldown plus one tick.
 - The one-in-three payment is a plain roll each hit (`nextInt(3) == 0`); the controller's random can be replaced for tests.
+
+## G5-2: the familiar's recipes and research (built on 0.15.0, not deployed)
+
+Brief `docs/agents/briefs/g5-2.md`; builder notes `docs/agents/retro/g5-2-notes.md` (workspace).
+
+- **Recipes:** one recipe type `gadomancy:familiar_infusion` (`familiar/FamiliarInfusionRecipe`, a host infusion recipe in the plain infusion type), 20 JSON recipes (the base and 19 upgrades) that read the aspect at craft time. Base: a Fancy Amulet carrying runic shielding (Q4 a) and crystals of one aspect, which becomes the familiar's. Upgrade: crystals of the familiar's own aspect (Q3 b), the level rule in one method (`FamiliarInfusionRecipe.levelRule`, Q11 a).
+- **Research:** the 8 entries (Ethereal Familiar and its seven upgrades) in the original's cells; Lightning Impact moved to (3, -1) (its cell holds the Alchemy Seals entry). Damage and Sensitivity Boost stay locked until any one of the four elements is researched, through the host's unlock conditions (`familiar/FamiliarResearch`).
+- **Add-on aspects (the fallback rule):** Lightning Impact carries `thaumadditions:ventus` 2 with Thaumic Additions and aer (3 + the air note 3) without; Silverwood Golems carries `forbiddenmagic:corpus` 2 with Forbidden Magic and victus 3 without. The add-on versions are built-in data packs added only when the mod is loaded (`AddonAspectPacks`).
+
+### G5-2 deviations from the original
+
+- Q11 a (user): each upgrade recipe takes only a familiar exactly one level below it, and levels stop at 3/3/3/3/3/2/2 (the original's lower tiers also upgraded higher familiars, and it had no cap).
+- Q3 b: upgrade crystals must hold the familiar's own aspect; the base recipe's two crystals must share one aspect (the original's wisp essence held 2 of an aspect and each recipe was copied per aspect).
+- Q4 a: the base centre is a Fancy Amulet that carries runic shielding (the original's Amulet of Runic Shielding has no host item).
+- The original's "any one of the four elements" is shown as a locked entry with a message once the base is done (the original hid the entry until one element was done); the rule itself is the same.
+- Text (Q1 a): the familiar's pages reworded to the code as built; the original lang file is untouched.

@@ -50,9 +50,9 @@ public final class GClient {
         event.registerBlockEntityRenderer(GBlocks.ENERVATION_EMITTER_BE.get(), EmitterRenderer::new);
     }
 
-    // TODO(G5 look, the chief): the Ethereal Familiar's orbiting wisp (a Curios renderer: radius 1, two 0.5 bobs per 160-tick orbit, white halo), its item icon, and the
-    // bolt's origin on the wisp (the server bolt starts at the wearer + 1.22 up as a placeholder; colours in familiar/FamiliarBolts).
-    // Request: docs/consults/gadomancy-g5-familiar-look.md. The item model is the host's amulet_fancy texture by reference until then.
+    // G5-2 look: the Ethereal Familiar's orbiting wisp is FamiliarRenderer (a Curios renderer, registered in clientSetup), its item icon is
+    // FamiliarItemRenderer (itemRenderers below). The server bolt still starts at the wearer + 1.22 up (familiar/FamiliarBolts): the wisp's
+    // place is a client-only function of time, and the bolt arrives from the server as a host effect packet, so it does not start on the wisp.
 
     /** G3-4: the claw's seven plate models, drawn by {@link ClawRenderer}. */
     @SubscribeEvent
@@ -93,6 +93,18 @@ public final class GClient {
                 return this.renderer;
             }
         }, GItems.KNOWLEDGE_BOOK.get());
+        // G5-2: the Ethereal Familiar's icon is its wisp.
+        event.registerItem(new IClientItemExtensions() {
+            private BlockEntityWithoutLevelRenderer renderer;
+
+            @Override
+            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                if (this.renderer == null) {
+                    this.renderer = new FamiliarItemRenderer();
+                }
+                return this.renderer;
+            }
+        }, GItems.ETHEREAL_FAMILIAR.get());
     }
 
     /** The core layer takes its aspect's colour (original: getColorFromItemStack pass 0); the border stays untinted. */
@@ -125,5 +137,7 @@ public final class GClient {
     public static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> ItemProperties.register(GItems.AURA_CORE.get(), Gadomancy.id("blank"),
                 (stack, level, entity, seed) -> AuraCore.type(stack).isBlank() ? 1.0F : 0.0F));
+        // G5-2: the worn familiar (Curios renderer on every rendered wearer).
+        event.enqueueWork(() -> top.theillusivec4.curios.api.client.CuriosRendererRegistry.register(GItems.ETHEREAL_FAMILIAR.get(), FamiliarRenderer::new));
     }
 }

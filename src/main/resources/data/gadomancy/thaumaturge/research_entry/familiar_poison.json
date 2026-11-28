@@ -1,0 +1,50 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.familiar_poison.title",
+  "parents": [
+    "gadomancy:ethereal_familiar"
+  ],
+  "column": 3,
+  "row": 2,
+  "icons": [
+    "gadomancy:textures/misc/fam_poison.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.familiar_poison.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.gadomancy.familiar_poison.stage_1",
+      "recipes": [
+        "gadomancy:infusion/familiar_poison_1",
+        "gadomancy:infusion/familiar_poison_2",
+        "gadomancy:infusion/familiar_poison_3"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

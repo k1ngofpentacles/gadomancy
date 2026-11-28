@@ -1,0 +1,50 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.familiar_weakness.title",
+  "parents": [
+    "gadomancy:ethereal_familiar"
+  ],
+  "column": 2,
+  "row": 0,
+  "icons": [
+    "gadomancy:textures/misc/fam_enervation.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.familiar_weakness.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.gadomancy.familiar_weakness.stage_1",
+      "recipes": [
+        "gadomancy:infusion/familiar_weakness_1",
+        "gadomancy:infusion/familiar_weakness_2",
+        "gadomancy:infusion/familiar_weakness_3"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

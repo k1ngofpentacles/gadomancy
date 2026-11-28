@@ -1,7 +1,6 @@
 package dev.movingcastle.gadomancy.familiar;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
-import com.leclowndu93150.thaumaturge.content.effect.Effects;
 import com.leclowndu93150.thaumaturge.registry.TTMobEffects;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import dev.movingcastle.gadomancy.registry.GDataComponents;
@@ -223,8 +222,8 @@ public final class FamiliarController {
         for (LivingEntity target : targets) {
             target.hurt(source, (float) damage);
             level0.playSound(null, target.getX() + 0.5, target.getY() + 0.5, target.getZ() + 0.5, TTSounds.ZAP.get(), SoundSource.PLAYERS, 0.8F, 1.0F);
-            Effects.arcBolt(level0, player.position().add(0.0, FamiliarBolts.ORIGIN_HEIGHT, 0.0)).to(target.getEyePosition())
-                    .color(kind.rgb()).width(FamiliarBolts.WIDTH).send();
+            // The client draws it from the wisp's orbit position (original PacketFamiliarBolt, 16 blocks round the wearer).
+            dev.movingcastle.gadomancy.network.FamiliarBoltPayload.send(player, (byte) kind.id, target.getEyePosition());
         }
         if (element != null) {
             applyElement(player, targets, element, level);

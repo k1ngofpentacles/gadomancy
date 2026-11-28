@@ -1,0 +1,107 @@
+{
+  "type": "gadomancy:familiar_infusion",
+  "catalyst": {
+    "type": "neoforge:components",
+    "items": "gadomancy:ethereal_familiar",
+    "components": {
+      "gadomancy:familiar_aspect": "thaumaturge:praecantatio",
+      "gadomancy:familiar_augments": {
+        "shock": 1,
+        "range": 1
+      }
+    }
+  },
+  "components": [
+    "wisp",
+    {
+      "item": "thaumaturge:nitor_yellow"
+    },
+    {
+      "item": "thaumaturge:amber"
+    },
+    {
+      "item": "thaumaturge:quicksilver"
+    },
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "item": "thaumaturge:alumentum"
+    },
+    {
+      "item": "thaumaturge:amber"
+    },
+    {
+      "item": "thaumaturge:quicksilver"
+    },
+    "wisp",
+    {
+      "item": "thaumaturge:nitor_yellow"
+    },
+    {
+      "item": "thaumaturge:amber"
+    },
+    {
+      "item": "thaumaturge:quicksilver"
+    },
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "item": "thaumaturge:alumentum"
+    },
+    {
+      "item": "thaumaturge:amber"
+    },
+    {
+      "item": "thaumaturge:quicksilver"
+    }
+  ],
+  "wisp": {
+    "type": "neoforge:components",
+    "items": "thaumaturge:essentia_crystal",
+    "components": {
+      "thaumaturge:crystal_aspect": {
+        "aspect": "thaumaturge:praecantatio"
+      }
+    }
+  },
+  "aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 36
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 34
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 28
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 40
+    }
+  ],
+  "own_amount": 42,
+  "display_aspect": "thaumaturge:praecantatio",
+  "instability": 4,
+  "research": {
+    "entry": "gadomancy:familiar_range",
+    "stage": 1
+  },
+  "result": {
+    "id": "gadomancy:ethereal_familiar",
+    "count": 1,
+    "components": {
+      "gadomancy:familiar_aspect": "thaumaturge:praecantatio",
+      "gadomancy:familiar_augments": {
+        "shock": 1,
+        "range": 2
+      }
+    }
+  },
+  "augment": "range",
+  "previous_level": 1
+}

@@ -1,0 +1,50 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.familiar_fire.title",
+  "parents": [
+    "gadomancy:ethereal_familiar"
+  ],
+  "column": 6,
+  "row": -1,
+  "icons": [
+    "gadomancy:textures/misc/fam_fire.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.familiar_fire.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.gadomancy.familiar_fire.stage_1",
+      "recipes": [
+        "gadomancy:infusion/familiar_fire_1",
+        "gadomancy:infusion/familiar_fire_2",
+        "gadomancy:infusion/familiar_fire_3"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

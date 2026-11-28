@@ -1,0 +1,50 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.familiar_shock.title",
+  "parents": [
+    "gadomancy:ethereal_familiar"
+  ],
+  "column": 3,
+  "row": -1,
+  "icons": [
+    "gadomancy:textures/misc/fam_lightning.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.familiar_shock.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.gadomancy.familiar_shock.stage_1",
+      "recipes": [
+        "gadomancy:infusion/familiar_shock_1",
+        "gadomancy:infusion/familiar_shock_2",
+        "gadomancy:infusion/familiar_shock_3"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumadditions:ventus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 3
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

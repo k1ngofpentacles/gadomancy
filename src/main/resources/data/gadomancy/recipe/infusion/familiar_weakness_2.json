@@ -1,0 +1,85 @@
+{
+  "type": "gadomancy:familiar_infusion",
+  "catalyst": {
+    "type": "neoforge:components",
+    "items": "gadomancy:ethereal_familiar",
+    "components": {
+      "gadomancy:familiar_aspect": "thaumaturge:praecantatio",
+      "gadomancy:familiar_augments": {
+        "weakness": 1
+      }
+    }
+  },
+  "components": [
+    "wisp",
+    {
+      "item": "minecraft:rotten_flesh"
+    },
+    {
+      "item": "minecraft:wither_skeleton_skull"
+    },
+    {
+      "item": "minecraft:rotten_flesh"
+    },
+    "wisp",
+    {
+      "item": "minecraft:rotten_flesh"
+    },
+    {
+      "item": "minecraft:wither_skeleton_skull"
+    },
+    {
+      "item": "minecraft:rotten_flesh"
+    }
+  ],
+  "wisp": {
+    "type": "neoforge:components",
+    "items": "thaumaturge:essentia_crystal",
+    "components": {
+      "thaumaturge:crystal_aspect": {
+        "aspect": "thaumaturge:praecantatio"
+      }
+    }
+  },
+  "aspects": [
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 28
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 26
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 28
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 48
+    },
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 14
+    }
+  ],
+  "own_amount": 30,
+  "display_aspect": "thaumaturge:praecantatio",
+  "instability": 3,
+  "research": {
+    "entry": "gadomancy:familiar_weakness",
+    "stage": 1
+  },
+  "result": {
+    "id": "gadomancy:ethereal_familiar",
+    "count": 1,
+    "components": {
+      "gadomancy:familiar_aspect": "thaumaturge:praecantatio",
+      "gadomancy:familiar_augments": {
+        "weakness": 2
+      }
+    }
+  },
+  "augment": "weakness",
+  "previous_level": 1
+}

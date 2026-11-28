@@ -1,0 +1,74 @@
+{
+  "type": "gadomancy:familiar_infusion",
+  "catalyst": {
+    "type": "neoforge:components",
+    "items": "gadomancy:ethereal_familiar",
+    "components": {
+      "gadomancy:familiar_aspect": "thaumaturge:praecantatio",
+      "gadomancy:familiar_augments": {
+        "shock": 1
+      }
+    }
+  },
+  "components": [
+    "wisp",
+    {
+      "item": "thaumaturge:amber"
+    },
+    "wisp",
+    {
+      "item": "minecraft:gunpowder"
+    },
+    "wisp",
+    {
+      "item": "thaumaturge:amber"
+    },
+    "wisp",
+    {
+      "item": "minecraft:gunpowder"
+    }
+  ],
+  "wisp": {
+    "type": "neoforge:components",
+    "items": "thaumaturge:essentia_crystal",
+    "components": {
+      "thaumaturge:crystal_aspect": {
+        "aspect": "thaumaturge:praecantatio"
+      }
+    }
+  },
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 16
+    }
+  ],
+  "own_amount": 14,
+  "display_aspect": "thaumaturge:praecantatio",
+  "instability": 2,
+  "research": {
+    "entry": "gadomancy:familiar_damage",
+    "stage": 1
+  },
+  "result": {
+    "id": "gadomancy:ethereal_familiar",
+    "count": 1,
+    "components": {
+      "gadomancy:familiar_aspect": "thaumaturge:praecantatio",
+      "gadomancy:familiar_augments": {
+        "shock": 1,
+        "damage": 1
+      }
+    }
+  },
+  "augment": "damage",
+  "previous_level": 0
+}

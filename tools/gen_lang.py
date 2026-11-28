@@ -316,6 +316,51 @@ L[f'{NS}.lore.hasAdditionalLore'] = o('gadomancy.lore.hasAdditionalLore')
 for a in ('shock', 'poison', 'fire', 'weakness', 'damage', 'speed', 'range'):
     L[f'familiar.augment.{a}.name'] = o(f'familiar.augment.{a}.name')
 
+# ---------------------------------------------------------------- Ethereal Familiar: the entries (G5-2)
+# User Q1 a (2026-11-27): titles, subtitles and page 1 from the original; the pages that describe what the familiar does are reworded to describe the
+# code as built, in the entries' voice (the original lang file stays untouched). Per-level costs are the original's, as fuel from the wearer's wands.
+L[f'research.{NS}.ethereal_familiar.title'] = o('tc.research_name.GADOMANCY.ETHEREAL_FAMILIAR')
+L[f'research.{NS}.ethereal_familiar.stage_0'] = join(o('tc.research_text.GADOMANCY.ETHEREAL_FAMILIAR'), fix(o('gadomancy.research_page.ETHEREAL_FAMILIAR.1')))
+L[f'research.{NS}.ethereal_familiar.stage_1'] = join(
+    'By infusing large amounts of magic and a few binding agents into the essentia crystals that wisps leave behind, an artificial wisp can be '
+    'created. This Ethereal "Familiar" will anchor to its wearer\'s aura and act similarly to a turret when it is worn in the necklace slot, '
+    'shooting sparks at any hostile creature it can see near its wearer, not only those that attack. What it kills counts as the wearer\'s '
+    'kill, with the experience and the drops, and a struck creature may turn on the wearer. Only the first familiar worn acts. It draws a '
+    'little vis from the aura where its wearer stands; when that aura is drained it rests. It is considerably weaker and slower than its wild '
+    'counterparts, however you feel that there are definitely methods of strengthening it.',
+    'Its plain sparks cost nothing more, but every upgrade\'s strike is paid for from the wearer\'s wands (the main inventory from the last '
+    'slot, then the offhand and wand curios), one strike in three. It should be noted that the familiar is also not strong enough to survive '
+    'any power, range or speed modifications until it has an elemental upgrade to bolster its strength.',
+    'The infusion takes a Fancy Amulet that carries runic shielding on the central pedestal, with essentia crystals that all hold one aspect: '
+    'that aspect is the familiar\'s.')
+MSG_RECIPE = ('Every level has a recipe of its own, in the order of the pages. The crystals must hold the familiar\'s own aspect, and a recipe '
+              'takes only a familiar exactly one level below it.')
+FAMILIAR_PAGES = {
+    'shock': ('SHOCK', 'A Familiar with this upgrade will have a significantly more powerful arc when attacking, dealing more damage and with a '
+              'chance of knocking its target back.', 'Consumes 0.03 Aer and 0.02 Perditio vis per strike and level.'),
+    'fire': ('FIRE', 'When upgraded with Flash Burn, a familiar\'s energy is repurposed to generate a ridiculous amount of heat on attacking, '
+             'lighting its foes on fire in addition to its damage. At the third level they are also left scorched and weak to the light of the sun.',
+             'Consumes 0.04 Ignis and 0.02 Ordo vis per strike and level.'),
+    'poison': ('POISON', 'A Familiar with this upgrade will inject a large dose of highly concentrated venom into its victims in addition to its '
+               'damage, inflicting severe poisoning on any hostile creature it strikes, and it reaches a little further. At the third level the '
+               'poison is joined by a withering.', 'Consumes additionally 0.03 Aqua and 0.04 Perditio vis per strike and level.'),
+    'weakness': ('WEAKNESS', 'This upgrade weakens the familiar\'s sparks and gives it the ability to suddenly drain large amounts of energy from '
+                 'targets. Enemies that are struck by Enervation familiars will become weak, lethargic, and very, very manageable with a plain '
+                 'old sword. At the third level it strikes three foes at once.', 'Consumes 0.03 Terra and 0.03 Perditio vis per strike and level.'),
+    'damage': ('DAMAGE', 'By concentrating more arcane energy into the wisp, its attack power is effectively increased.',
+               'Consumes 0.03 Ignis vis per strike and level.'),
+    'range': ('RANGE', 'By enhancing the wisp\'s sensitivity to external influence, you can slightly increase its range.',
+              'Consumes additionally 0.02 Aer vis and 0.01 Ordo vis per strike and level.'),
+    'speed': ('SPEED', 'Some variants of familiars can have a considerable amount of difficulty dealing with large numbers of foes at once. This '
+              'upgrade enhances an Ethereal Familiar so that it can strike faster than before, and faster again at the second level.',
+              'Consumes 0.02 Ordo and 0.01 Ignis vis per strike and level.'),
+}
+for name, (tc, text, cost) in FAMILIAR_PAGES.items():
+    L[f'research.{NS}.familiar_{name}.title'] = o(f'tc.research_name.GADOMANCY.FAMILIAR_{tc}')
+    L[f'research.{NS}.familiar_{name}.stage_0'] = join(o(f'tc.research_text.GADOMANCY.FAMILIAR_{tc}'), text + '<BR><BR>' + cost)
+    L[f'research.{NS}.familiar_{name}.stage_1'] = MSG_RECIPE
+L[f'message.{NS}.familiar_any_element'] = 'Needs one of the four elemental upgrades first: Lightning Impact, Flash Burn, Corrosive Venom or Enervation'
+
 out = f'src/main/resources/assets/{NS}/lang/en_us.json'
 os.makedirs(os.path.dirname(out), exist_ok=True)
 json.dump(dict(sorted(L.items())), open(out, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)

@@ -1,0 +1,66 @@
+{
+  "type": "gadomancy:familiar_infusion",
+  "catalyst": {
+    "type": "neoforge:components",
+    "items": "gadomancy:ethereal_familiar",
+    "components": {
+      "gadomancy:familiar_aspect": "thaumaturge:praecantatio"
+    }
+  },
+  "components": [
+    "wisp",
+    {
+      "item": "thaumaturge:alumentum"
+    },
+    "wisp",
+    {
+      "item": "thaumaturge:amber"
+    },
+    "wisp",
+    {
+      "item": "thaumaturge:alumentum"
+    },
+    "wisp",
+    {
+      "item": "thaumaturge:amber"
+    }
+  ],
+  "wisp": {
+    "type": "neoforge:components",
+    "items": "thaumaturge:essentia_crystal",
+    "components": {
+      "thaumaturge:crystal_aspect": {
+        "aspect": "thaumaturge:praecantatio"
+      }
+    }
+  },
+  "aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 14
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 20
+    }
+  ],
+  "own_amount": 16,
+  "display_aspect": "thaumaturge:praecantatio",
+  "instability": 1,
+  "research": {
+    "entry": "gadomancy:familiar_shock",
+    "stage": 1
+  },
+  "result": {
+    "id": "gadomancy:ethereal_familiar",
+    "count": 1,
+    "components": {
+      "gadomancy:familiar_aspect": "thaumaturge:praecantatio",
+      "gadomancy:familiar_augments": {
+        "shock": 1
+      }
+    }
+  },
+  "augment": "shock",
+  "previous_level": 0
+}

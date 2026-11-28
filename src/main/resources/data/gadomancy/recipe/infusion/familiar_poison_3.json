@@ -1,0 +1,105 @@
+{
+  "type": "gadomancy:familiar_infusion",
+  "catalyst": {
+    "type": "neoforge:components",
+    "items": "gadomancy:ethereal_familiar",
+    "components": {
+      "gadomancy:familiar_aspect": "thaumaturge:praecantatio",
+      "gadomancy:familiar_augments": {
+        "poison": 2
+      }
+    }
+  },
+  "components": [
+    "wisp",
+    {
+      "item": "minecraft:nether_wart"
+    },
+    {
+      "item": "minecraft:rotten_flesh"
+    },
+    {
+      "item": "minecraft:nether_wart"
+    },
+    {
+      "item": "minecraft:spider_eye"
+    },
+    {
+      "item": "minecraft:nether_wart"
+    },
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "item": "minecraft:nether_wart"
+    },
+    "wisp",
+    {
+      "item": "minecraft:nether_wart"
+    },
+    {
+      "item": "minecraft:rotten_flesh"
+    },
+    {
+      "item": "minecraft:nether_wart"
+    },
+    {
+      "item": "minecraft:spider_eye"
+    },
+    {
+      "item": "minecraft:nether_wart"
+    },
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "item": "minecraft:nether_wart"
+    }
+  ],
+  "wisp": {
+    "type": "neoforge:components",
+    "items": "thaumaturge:essentia_crystal",
+    "components": {
+      "thaumaturge:crystal_aspect": {
+        "aspect": "thaumaturge:praecantatio"
+      }
+    }
+  },
+  "aspects": [
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 38
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 22
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 48
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 36
+    }
+  ],
+  "own_amount": 36,
+  "display_aspect": "thaumaturge:praecantatio",
+  "instability": 4,
+  "research": {
+    "entry": "gadomancy:familiar_poison",
+    "stage": 1
+  },
+  "result": {
+    "id": "gadomancy:ethereal_familiar",
+    "count": 1,
+    "components": {
+      "gadomancy:familiar_aspect": "thaumaturge:praecantatio",
+      "gadomancy:familiar_augments": {
+        "poison": 3
+      }
+    }
+  },
+  "augment": "poison",
+  "previous_level": 2
+}

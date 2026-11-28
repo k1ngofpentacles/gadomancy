@@ -1,0 +1,107 @@
+{
+  "type": "gadomancy:familiar_infusion",
+  "catalyst": {
+    "type": "neoforge:components",
+    "items": "gadomancy:ethereal_familiar",
+    "components": {
+      "gadomancy:familiar_aspect": "thaumaturge:praecantatio",
+      "gadomancy:familiar_augments": {
+        "shock": 1,
+        "damage": 2
+      }
+    }
+  },
+  "components": [
+    "wisp",
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "thaumaturge:void_sword"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "thaumaturge:alumentum"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    "wisp",
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "thaumaturge:void_sword"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "thaumaturge:alumentum"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    }
+  ],
+  "wisp": {
+    "type": "neoforge:components",
+    "items": "thaumaturge:essentia_crystal",
+    "components": {
+      "thaumaturge:crystal_aspect": {
+        "aspect": "thaumaturge:praecantatio"
+      }
+    }
+  },
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 38
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 46
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 58
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 38
+    }
+  ],
+  "own_amount": 34,
+  "display_aspect": "thaumaturge:praecantatio",
+  "instability": 4,
+  "research": {
+    "entry": "gadomancy:familiar_damage",
+    "stage": 1
+  },
+  "result": {
+    "id": "gadomancy:ethereal_familiar",
+    "count": 1,
+    "components": {
+      "gadomancy:familiar_aspect": "thaumaturge:praecantatio",
+      "gadomancy:familiar_augments": {
+        "shock": 1,
+        "damage": 3
+      }
+    }
+  },
+  "augment": "damage",
+  "previous_level": 2
+}

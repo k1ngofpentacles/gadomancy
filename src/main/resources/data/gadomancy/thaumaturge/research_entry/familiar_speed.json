@@ -1,0 +1,51 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.familiar_speed.title",
+  "parents": [
+    "gadomancy:familiar_damage",
+    "gadomancy:familiar_range",
+    "thaumaturge:primordial_pearl"
+  ],
+  "column": 8,
+  "row": 5,
+  "icons": [
+    "gadomancy:textures/misc/fam_speed.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.familiar_speed.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.gadomancy.familiar_speed.stage_1",
+      "recipes": [
+        "gadomancy:infusion/familiar_speed_1",
+        "gadomancy:infusion/familiar_speed_2"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

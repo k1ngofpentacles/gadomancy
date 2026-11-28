@@ -15,6 +15,10 @@ public final class GRecipes {
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<StickyJarRecipe>> STICKY_JAR =
             SERIALIZERS.register("arcane_sticky_jar", () -> StickyJarRecipe.SERIALIZER);
 
+    /** {@code gadomancy:familiar_infusion}: the Ethereal Familiar's base and upgrade infusions (G5-2); the recipe type is the host's infusion type. */
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<dev.movingcastle.gadomancy.familiar.FamiliarInfusionRecipe>> FAMILIAR_INFUSION =
+            SERIALIZERS.register("familiar_infusion", () -> dev.movingcastle.gadomancy.familiar.FamiliarInfusionRecipe.SERIALIZER);
+
     private GRecipes() {
     }
 }

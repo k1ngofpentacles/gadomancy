@@ -1,0 +1,85 @@
+{
+  "type": "gadomancy:familiar_infusion",
+  "catalyst": {
+    "type": "neoforge:components",
+    "items": "gadomancy:ethereal_familiar",
+    "components": {
+      "gadomancy:familiar_aspect": "thaumaturge:praecantatio",
+      "gadomancy:familiar_augments": {
+        "fire": 1
+      }
+    }
+  },
+  "components": [
+    "wisp",
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:coal_block"
+    },
+    "wisp",
+    {
+      "item": "minecraft:magma_cream"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    "wisp",
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:coal_block"
+    },
+    "wisp",
+    {
+      "item": "minecraft:magma_cream"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    }
+  ],
+  "wisp": {
+    "type": "neoforge:components",
+    "items": "thaumaturge:essentia_crystal",
+    "components": {
+      "thaumaturge:crystal_aspect": {
+        "aspect": "thaumaturge:praecantatio"
+      }
+    }
+  },
+  "aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 38
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 18
+    }
+  ],
+  "own_amount": 24,
+  "display_aspect": "thaumaturge:praecantatio",
+  "instability": 2,
+  "research": {
+    "entry": "gadomancy:familiar_fire",
+    "stage": 1
+  },
+  "result": {
+    "id": "gadomancy:ethereal_familiar",
+    "count": 1,
+    "components": {
+      "gadomancy:familiar_aspect": "thaumaturge:praecantatio",
+      "gadomancy:familiar_augments": {
+        "fire": 2
+      }
+    }
+  },
+  "augment": "fire",
+  "previous_level": 1
+}

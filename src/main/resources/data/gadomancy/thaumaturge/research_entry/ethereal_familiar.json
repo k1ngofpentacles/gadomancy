@@ -1,0 +1,49 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.ethereal_familiar.title",
+  "parents": [
+    "thaumaturge:runic_shielding"
+  ],
+  "column": 5,
+  "row": 1,
+  "icons": [
+    "gadomancy:ethereal_familiar"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.ethereal_familiar.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.gadomancy.ethereal_familiar.stage_1",
+      "recipes": [
+        "gadomancy:infusion/familiar_base"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden",
+    "spiky"
+  ]
+}

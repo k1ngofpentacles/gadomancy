@@ -1,0 +1,51 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.familiar_damage.title",
+  "parents": [
+    "gadomancy:ethereal_familiar",
+    "thaumaturge:base_eldritch"
+  ],
+  "column": 8,
+  "row": 2,
+  "icons": [
+    "gadomancy:textures/misc/fam_damage.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.familiar_damage.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.gadomancy.familiar_damage.stage_1",
+      "recipes": [
+        "gadomancy:infusion/familiar_damage_1",
+        "gadomancy:infusion/familiar_damage_2",
+        "gadomancy:infusion/familiar_damage_3"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

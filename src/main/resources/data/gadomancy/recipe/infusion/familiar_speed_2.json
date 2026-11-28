@@ -1,0 +1,107 @@
+{
+  "type": "gadomancy:familiar_infusion",
+  "catalyst": {
+    "type": "neoforge:components",
+    "items": "gadomancy:ethereal_familiar",
+    "components": {
+      "gadomancy:familiar_aspect": "thaumaturge:praecantatio",
+      "gadomancy:familiar_augments": {
+        "shock": 1,
+        "speed": 1
+      }
+    }
+  },
+  "components": [
+    "wisp",
+    {
+      "item": "thaumaturge:primal_charm"
+    },
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    "wisp",
+    {
+      "item": "thaumaturge:primal_charm"
+    },
+    {
+      "item": "thaumaturge:primordial_pearl"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    "wisp",
+    {
+      "item": "thaumaturge:primal_charm"
+    },
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    "wisp",
+    {
+      "item": "thaumaturge:primal_charm"
+    },
+    {
+      "item": "thaumaturge:primordial_pearl"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
+  ],
+  "wisp": {
+    "type": "neoforge:components",
+    "items": "thaumaturge:essentia_crystal",
+    "components": {
+      "thaumaturge:crystal_aspect": {
+        "aspect": "thaumaturge:praecantatio"
+      }
+    }
+  },
+  "aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 38
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 52
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 38
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 48
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 28
+    }
+  ],
+  "own_amount": 46,
+  "display_aspect": "thaumaturge:praecantatio",
+  "instability": 4,
+  "research": {
+    "entry": "gadomancy:familiar_speed",
+    "stage": 1
+  },
+  "result": {
+    "id": "gadomancy:ethereal_familiar",
+    "count": 1,
+    "components": {
+      "gadomancy:familiar_aspect": "thaumaturge:praecantatio",
+      "gadomancy:familiar_augments": {
+        "shock": 1,
+        "speed": 2
+      }
+    }
+  },
+  "augment": "speed",
+  "previous_level": 1
+}

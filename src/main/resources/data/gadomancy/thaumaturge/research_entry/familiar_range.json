@@ -1,0 +1,49 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.familiar_range.title",
+  "parents": [
+    "gadomancy:ethereal_familiar"
+  ],
+  "column": 6,
+  "row": 4,
+  "icons": [
+    "gadomancy:textures/misc/fam_range.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.familiar_range.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.gadomancy.familiar_range.stage_1",
+      "recipes": [
+        "gadomancy:infusion/familiar_range_1",
+        "gadomancy:infusion/familiar_range_2"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

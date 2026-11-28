@@ -5,7 +5,8 @@ Run from the module root (via gen_all.py), before gen_lang.py.
 Original sources (reference/src/gadomancy-1.7.10-1.0.7.3): RegisteredRecipes.java:104-120 (silverwood infusion), :121-130 (runic shield),
 RegisteredResearches.java:75-100 (silverwood, runic shield), :120-146 (break, bodyguard). Decisions: docs/design/g2-decisions.md (Q1-Q6).
 TC4 -> Thaumaturge: motion -> motus, magic -> praecantatio, human -> humanus, senses -> sensus, tutamen -> praemunio, aura -> auram,
-tree (arbor) -> herba, flesh -> victus (Forbidden Magic's corpus is not a dependency), exchange -> permutatio, armor -> praemunio,
+tree (arbor) -> herba, flesh -> forbiddenmagic:corpus note(6) = 2 with the fallback victus ceil(2 x 1.5) = 3 when Forbidden Magic is absent (the
+add-on aspect fallback rule, 2026-11-27; the corpus file is the pack resourcepacks/addon_forbiddenmagic), exchange -> permutatio, armor -> praemunio,
 tool -> instrumentum, mechanism -> machina, weapon -> aversio, entropy -> perditio. Knowledge fragment -> curio_knowledge
 (Forbidden Magic / Concilium precedent). Infusion instability is the original's, divided by 2.5.
 Art: the frame is our own, drawn with the art kit (tools/art-style); the girdle uses the host's fancy belt texture, tinted at runtime.
@@ -41,6 +42,19 @@ w('data/thaumaturge/data_maps/item/golem_accessory.json', {
 entry('golem_silverwood', 1, -2, f'{NS}:silverwood_golem_frame', [f'{T}:mat_stud_wood'],
       [('motus', 10), ('herba', 10), ('praecantatio', 8), ('ordo', 8), ('victus', 6), ('permutatio', 5)],
       [f'{NS}:infusion/silverwood_golem_frame'], meta=['hidden'], complexity=3)
+# Flesh is forbiddenmagic:corpus (note(6) = 2) when Forbidden Magic is loaded: the main data carries the fallback victus = ceil(2 x 1.5) = 3 and
+# the pack resourcepacks/addon_forbiddenmagic (added only when that mod is loaded, AddonAspectPacks) holds the same entry with corpus.
+silver = r(f'data/{NS}/thaumaturge/research_entry/golem_silverwood.json')
+for n in silver['note_aspects']:
+    if n['aspect'] == f'{T}:victus':
+        n['amount'] = -(-note(6) * 3 // 2)
+w(f'data/{NS}/thaumaturge/research_entry/golem_silverwood.json', silver)
+for n in silver['note_aspects']:
+    if n['aspect'] == f'{T}:victus':
+        n['aspect'] = 'forbiddenmagic:corpus'
+        n['amount'] = note(6)
+w('resourcepacks/addon_forbiddenmagic/data/gadomancy/thaumaturge/research_entry/golem_silverwood.json', silver)
+w('resourcepacks/addon_forbiddenmagic/pack.mcmeta', {'pack': {'pack_format': 48, 'description': 'Gadomancy: Forbidden Magic aspects (the corpus aspect in a research entry)'}})
 
 # GOLEMRUNICSHIELD: cell (0,0), complexity 4 (the host's range is 1-3, so 3), concealed; aura 16, armor 6, magic 4, motion 8.
 entry('golem_runic_shield', 0, 0, f'{NS}:runic_golem_girdle',

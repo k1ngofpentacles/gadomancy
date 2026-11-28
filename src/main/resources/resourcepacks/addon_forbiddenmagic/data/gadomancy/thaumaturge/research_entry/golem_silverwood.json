@@ -1,0 +1,60 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.golem_silverwood.title",
+  "parents": [
+    "thaumaturge:mat_stud_wood"
+  ],
+  "column": 1,
+  "row": -2,
+  "icons": [
+    "gadomancy:silverwood_golem_frame"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.golem_silverwood.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.gadomancy.golem_silverwood.stage_1",
+      "recipes": [
+        "gadomancy:infusion/silverwood_golem_frame"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 3
+    },
+    {
+      "aspect": "forbiddenmagic:corpus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 2
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden"
+  ]
+}

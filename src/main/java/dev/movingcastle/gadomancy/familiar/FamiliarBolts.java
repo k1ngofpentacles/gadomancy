@@ -32,6 +32,16 @@ public final class FamiliarBolts {
             return (Math.round(red * 255) << 16) | (Math.round(green * 255) << 8) | Math.round(blue * 255);
         }
 
+        /** The kind for an original bolt type id (the default for any other). */
+        public static Kind byId(int id) {
+            for (Kind k : values()) {
+                if (k.id == id) {
+                    return k;
+                }
+            }
+            return DEFAULT;
+        }
+
         public static Kind of(FamiliarAugment element) {
             if (element == null) {
                 return DEFAULT;

@@ -41,6 +41,7 @@ public final class Gadomancy {
         modBus.addListener(dev.movingcastle.gadomancy.manipulator.AncientStonesPack::onAddPackFinders);
         modBus.addListener(dev.movingcastle.gadomancy.network.ManipulatorFxPayload::register);
         modBus.addListener(dev.movingcastle.gadomancy.network.GrowingNodeFxPayload::register);
+        modBus.addListener(dev.movingcastle.gadomancy.network.FamiliarBoltPayload::register);
         GGolems.MATERIALS.register(modBus);
         dev.movingcastle.gadomancy.registry.GAttachments.ATTACHMENTS.register(modBus);
         dev.movingcastle.gadomancy.registry.GSeals.SEALS.register(modBus);
@@ -49,6 +50,10 @@ public final class Gadomancy {
         modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(GolemShieldEvents::registerAccessory));
         // G5-1: the Curios validator that admits the Ethereal Familiar to the necklace slot (it is deliberately not in the curios:necklace tag).
         modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(dev.movingcastle.gadomancy.familiar.FamiliarEvents::registerValidator));
+        // G5-2: the original's "any one of the four elements" rule for Arc Amplification and Sensitivity Boost (host unlock conditions, both sides).
+        modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(dev.movingcastle.gadomancy.familiar.FamiliarResearch::register));
+        // G5-2: built-in data packs that restore the add-on aspects of two research entries when the add-on is loaded.
+        modBus.addListener(dev.movingcastle.gadomancy.AddonAspectPacks::onAddPackFinders);
     }
 
     public static ResourceLocation id(String path) {

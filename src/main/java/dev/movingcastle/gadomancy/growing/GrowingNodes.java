@@ -257,9 +257,15 @@ public final class GrowingNodes {
                 s.explosion.update(level, pos, node);
             }
         }
-        boolean changed = vortex(level, pos, node, s, EntityAspectOrb.class, GrowingNodes::orbFood);
-        changed |= vortex(level, pos, node, s, ItemEntity.class, GrowingNodes::itemFood);
-        changed |= vortex(level, pos, node, s, WispEntity.class, GrowingNodes::wispFood);
+        // one query for the three classes (same box, disjoint classes), handled in the original's order: orbs, items, wisps
+        List<Entity> found = level.getEntitiesOfClass(Entity.class, new AABB(pos).inflate(VORTEX_RANGE),
+                e -> (e instanceof EntityAspectOrb || e instanceof ItemEntity || e instanceof WispEntity) && e.isAlive() && !e.isInvulnerable());
+        boolean changed = false;
+        if (!found.isEmpty()) {
+            changed = vortex(level, pos, node, s, found, EntityAspectOrb.class, GrowingNodes::orbFood);
+            changed |= vortex(level, pos, node, s, found, ItemEntity.class, GrowingNodes::itemFood);
+            changed |= vortex(level, pos, node, s, found, WispEntity.class, GrowingNodes::wispFood);
+        }
         predation(level, pos, node, s);
         zaps(level, pos, s);
         if (changed) {
@@ -327,18 +333,16 @@ public final class GrowingNodes {
      * block of the node's centre is eaten: a depleted aspect is refilled first, otherwise the node accepts or refuses it (a refused one is eaten all the same).
      * Returns true when anything was eaten.
      */
-    private static <E extends Entity> boolean vortex(ServerLevel level, BlockPos pos, BlockEntityNode node, GrowingState s, Class<E> type,
+    private static boolean vortex(ServerLevel level, BlockPos pos, BlockEntityNode node, GrowingState s, List<Entity> all, Class<? extends Entity> type,
             Function<Entity, Eat> classify) {
-        AABB box = new AABB(pos).inflate(VORTEX_RANGE);
-        List<E> found = level.getEntitiesOfClass(type, box, e -> e.isAlive() && !e.isInvulnerable());
-        if (found.isEmpty()) {
-            return false;
-        }
         boolean ate = false;
         double cx = pos.getX() + 0.5;
         double cy = pos.getY() + 0.5;
         double cz = pos.getZ() + 0.5;
-        for (E entity : found) {
+        for (Entity entity : all) {
+            if (!type.isInstance(entity)) {
+                continue;
+            }
             Eat eat = classify.apply(entity);
             if (eat == null) {
                 continue; // no aspect yet (a host gap): neither pulled nor eaten

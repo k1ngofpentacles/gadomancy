@@ -50,6 +50,8 @@ public final class AuraPylonBlockEntity extends BlockEntity implements IEssentia
     public static final double SCAN_RADIUS = 8.0;
     /** The original's pickup delay of the held item entity. */
     public static final int HOLD_DELAY = 60;
+    /** Ticks between crystal scans while no candidate is in range (power of two; idle content costs nothing). */
+    public static final int IDLE_SCAN_PERIOD = 16;
 
     @Nullable
     private ResourceKey<IAspect> aspect;
@@ -58,6 +60,13 @@ public final class AuraPylonBlockEntity extends BlockEntity implements IEssentia
     private int ticks;
     /** Original {@code timeSinceLastItemInfo}: ticks since the held crystal entity last told the master it is there. */
     private int sinceInfo;
+    /**
+     * Idle pylons cost nothing: with no crystal held and no candidate seen by the last scan, the 17x1x17 item query runs only every
+     * {@link #IDLE_SCAN_PERIOD} ticks (staggered per position); while a candidate is in range it runs every tick, as the original. Not saved.
+     */
+    private boolean fastScan = true;
+    /** Number of crystal scans run; exists for tests. Not saved. */
+    private int scanCount;
     /** Client only: the master's orbitals (an {@code Object} so this class never names a client class). */
     public Object clientFx;
 
@@ -90,6 +99,11 @@ public final class AuraPylonBlockEntity extends BlockEntity implements IEssentia
         if (state.getValue(AuraPylonBlock.ROLE) == PylonRole.MASTER) {
             dev.movingcastle.gadomancy.client.PylonFx.tick(level, pos, be);
         }
+    }
+
+    /** How many crystal scans this master has run (for tests). */
+    public int scanCount() {
+        return this.scanCount;
     }
 
     /** Original {@code canStillHoldItem}. */
@@ -158,7 +172,11 @@ public final class AuraPylonBlockEntity extends BlockEntity implements IEssentia
             this.removeCrystal(level);
         }
         if (this.crystal.isEmpty()) {
-            this.scanForCrystal(level);
+            long h = this.worldPosition.asLong();
+            int stagger = (int) (h ^ (h >>> 32));
+            if (this.fastScan || ((this.ticks + stagger) & (IDLE_SCAN_PERIOD - 1)) == 0) {
+                this.fastScan = this.scanForCrystal(level);
+            }
         }
     }
 
@@ -170,13 +188,14 @@ public final class AuraPylonBlockEntity extends BlockEntity implements IEssentia
      * Original {@code tryVortexPossibleItems}: the nearest crystal item within 8 blocks of the column middle is pulled, then caught. The
      * original's box is x/z block corner +-0.5 inflated by 8 (centred on the corner, not the block centre) and y +-0.5 around the middle.
      */
-    private void scanForCrystal(ServerLevel level) {
+    private boolean scanForCrystal(ServerLevel level) {
+        this.scanCount++;
         BlockPos p = this.worldPosition;
         Vec3 mid = columnMiddle(p);
         AABB box = new AABB(p.getX() - 0.5, mid.y - 0.5, p.getZ() - 0.5, p.getX() + 0.5, mid.y + 0.5, p.getZ() + 0.5).inflate(SCAN_RADIUS);
         List<ItemEntity> items = level.getEntitiesOfClass(ItemEntity.class, box, AuraPylonBlockEntity::isCandidate);
         if (items.isEmpty()) {
-            return;
+            return false;
         }
         Vec3 dummy = catchPoint(p);
         ItemEntity best = null;
@@ -189,13 +208,14 @@ public final class AuraPylonBlockEntity extends BlockEntity implements IEssentia
             }
         }
         if (best == null) {
-            return;
+            return false;
         }
         if (Math.sqrt(bestDist) < 1.0) {
             this.catchCrystal(level, best);
         } else {
             this.pull(best);
         }
+        return true;
     }
 
     /** Original {@code applyMovementVectors}. */
@@ -239,6 +259,7 @@ public final class AuraPylonBlockEntity extends BlockEntity implements IEssentia
      */
     public void removeCrystal(ServerLevel level) {
         this.crystal = ItemStack.EMPTY;
+        this.fastScan = true;
         this.setColumnAspect(level, null);
         if (level.getBlockEntity(inputOf(this.worldPosition)) instanceof AuraPylonBlockEntity input) {
             input.setAmount(0);

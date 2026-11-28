@@ -11,7 +11,10 @@ displayURL = "https://github.com/k1ngofpentacles/gadomancy"
 authors = "Makeo and the Gadomancy team (original), k1ngofpentacles (port)"
 credits = "Port of Makeo's Gadomancy (LGPL), never to be monetised. Built for Thaumaturge by Leclowndu93150 and contributors; not affiliated with or endorsed by any of them."
 description = '''
-Gadomancy 1.0.7.3 ported to Thaumaturge: the Aura Cores, and in later releases the Aura Pylon and the aura effects.
+Gadomancy 1.0.7.3 ported to Thaumaturge: Aura Cores, the Aura Pylon and its aura effects, runic golem shields and essentia golems,
+sticky and mirrored jars, the arcane dropper and packager, the Essentia Condenser, the Infusion Claw, the Book of Knowledge, the
+Enervation Field Emitter, the Node Manipulator, growing nodes, the Gate of the Voidwalkers, the Ethereal Familiar, Thaumic Sight and
+Armour Disguise.
 '''
 
 [[dependencies.gadomancy]]

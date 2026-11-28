@@ -413,3 +413,13 @@ deviation from the original's shipped behaviour: each was unreachable, a stub, a
 | Mystcraft integration | **no target** | Vetoed Mystcraft links into and out of the Outer Lands; no Mystcraft on 1.21.1. Note for the planned Immersive Portals work (can a portal reach the host labyrinth?): `post-port-notes.md` section 5 |
 | Horizons golem integration | **no target** | Drew Gadomancy golem types and cores on Horizons' animated golems; our powder golems take no seals or cores and Gadomancy adds no golem types. The claw's vat target is Horizons' open item (`ClawTargets.register`, g3 Q10 a) |
 | Obsidian golem | **unreachable** | In the code, never registered in 1.0.7.3 (scope doc, cluster B) |
+
+## Launch audit fixes (0.16.2)
+
+- **B1, idle pylon scan (deviation, no gameplay effect beyond a delay):** the original scans for a crystal item every tick (`TileAuraPylon.tryVortexPossibleItems`). A formed master with no crystal now scans every 16th tick (staggered per position) and every tick only while the last scan saw a candidate, and right after a crystal is removed. A crystal drifting into range of an idle pylon starts being pulled up to 15 ticks late; from then on the timing is the original. Test: `pylon_idle_scans_slowly_and_pulls_once_a_crystal_is_near`.
+- **B4, growing node vortex:** one entity query per node per tick (orbs, items, wisps partitioned in the original order) instead of three; behaviour identical.
+- **B5:** an aura effect from the data map with range below 1 now picks no blocks, where it used to throw (`AuraEffectHandler`). Shipped bindings all have larger ranges.
+- **B6:** `DisguiseRemoval` clears its tracked item table on server stop, like the other static tables.
+- **Metadata and repo:** the `neoforge.mods.toml` description lists the whole port. `.gitignore` covers `CLAUDE.md`, `.claude/` and `__pycache__/`, and the tracked `.pyc` is untracked.
+- **Kept as the original, noted:** any player can open an owned Infusion Claw's menu, toggle its lock and swap its wand (original `BlockInfusionClaw` has no owner check; audit A1). These stay too, since fixing them would change behaviour: the active emitter's every-tick creeper fuse reset (B2: a slower reset would replay the creeper's hiss), the formed condenser's every-tick vortex (B3, as the original), and the familiar's per-tick Curios slot check (B7, a few slot reads).
+- **Needs in-game testing:** nothing new beyond the QA chapter's pylon checks (a crystal thrown near an idle pylon is pulled and caught).

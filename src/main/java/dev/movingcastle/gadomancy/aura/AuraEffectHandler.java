@@ -67,6 +67,9 @@ public final class AuraEffectHandler implements AuraEffectDispatch {
             return;
         }
         int r = (int) effect.timing().range();
+        if (r < 1) {
+            return; // a data-map entry with range below 1 has no block cube (nextInt needs a positive bound)
+        }
         Set<BlockPos> picked = new HashSet<>();
         // a duplicate pick is drawn again (the original's count++); the guard only bounds a count above the cube's size
         for (int i = 0, tries = 0; i < count && tries < count * 8 + 64; tries++) {

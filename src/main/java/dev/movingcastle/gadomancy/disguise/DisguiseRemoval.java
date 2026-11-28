@@ -21,6 +21,7 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 /**
@@ -85,6 +86,12 @@ public final class DisguiseRemoval {
         if (table.isEmpty()) {
             TRACKED.remove(level.dimension());
         }
+    }
+
+    /** The table holds entity ids of one world; a second world in the same JVM starts with none. */
+    @SubscribeEvent
+    public static void onServerStopped(ServerStoppedEvent event) {
+        TRACKED.clear();
     }
 
     /** Takes the disguise off the item, drops its piece beside it (the original's random offset), and uses the source block up. */

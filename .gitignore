@@ -5,3 +5,8 @@ out/
 .idea/
 *.iml
 libs/*.jar
+
+# never published (workspace notes, agent config, Python caches)
+CLAUDE.md
+.claude/
+__pycache__/

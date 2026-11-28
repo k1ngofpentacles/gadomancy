@@ -229,7 +229,6 @@ drop_self_loot('pylon_peak')
 w('data/minecraft/tags/block/mineable/pickaxe.json', {'replace': False, 'values': [f'{NS}:aura_pylon', f'{NS}:pylon_peak']})
 copy_from_gad({'textures/models/aura_pylon.png': 'block/aura_pylon.png',
                'textures/models/aura_pylon_base.png': 'block/aura_pylon_base.png',
-               'textures/models/aura_pylon_peak.png': 'block/aura_pylon_peak.png',
-               # G1-2b: the original's soft glow blob for wisps and orbitals (LGPL), blur on as in the original
-               'textures/fx/flow_large.png': 'fx/flow_large.png',
-               'textures/fx/flow_large.png.mcmeta': 'fx/flow_large.png.mcmeta'})
+               'textures/models/aura_pylon_peak.png': 'block/aura_pylon_peak.png'})
+# G1-2b: the wisps and orbitals draw the host's wisp glow by reference (client/PylonFx). The original's textures/fx/flow_large.png is
+# Thaumcraft 4's misc/p_large.png (All Rights Reserved) and is not copied (0.16.1).

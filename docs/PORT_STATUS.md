@@ -385,6 +385,16 @@ Built, untested in game. Optional Jade plugin (`compat/jade/GadomancyJadePlugin`
 - New: one Jade toggle per line (Jade's config; Waila had none for these). The original's other two providers (sticky jar forwarding, golem
   mod name) are covered by the host's Jade plugin and Jade itself (`docs/agents/retro/gf-facts.md` section 7). No deviation in text or conditions.
 
+## 0.16.1: the pylon glow by reference (release clean-up, 2026-11-28)
+
+The Aura Pylon's wisps and orbitals no longer draw the original's `textures/fx/flow_large.png`: it is pixel-identical to Thaumcraft 4's
+`misc/p_large.png` (All Rights Reserved), flagged by the asset audit before the first public release. They draw Thaumaturge's wisp glow
+by reference (frames 800-815 of `textures/misc/auranodes.png`, cycled one per tick from a random frame, as the host's wisp; user, 2026-11-28:
+"Host sprite by reference"). Motion, sizes and colours are unchanged; the quads are drawn 1.8 times larger because the host glow fills less of
+its cell (`PylonFx.GLOW_SCALE`). `PylonFxParticle.cells` draws a square-atlas cell. Asset audit: CHECK 0.
+
+- Deviation (look): the glow is the host's, slightly harder-edged and animated, where the original's was one soft blurred blob.
+
 ## Not ported (cluster F, decided by the user 2026-11-28)
 
 Facts with anchors: `docs/agents/retro/gf-facts.md` (workspace); decisions `docs/design/gf-decisions.md` (Q1-Q4 a). None of these is a

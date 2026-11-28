@@ -28,6 +28,11 @@ public final class PylonFxParticle extends SingleQuadParticle {
     private float size;
     /** Wisp: upward speed gained each tick (TC4: 0.04 times minus the wisp's gravity; the pylon's is -0.04). */
     private double lift = 0.0016;
+    /** Atlas mode ({@link #cells}): the sheet is a square grid of {@code grid} x {@code grid} cells, drawn from {@code cellCount} cells at {@code cellStart}. */
+    private int grid;
+    private int cellStart;
+    private int cellCount;
+    private int cellOffset;
 
     private PylonFxParticle(ClientLevel level, double x, double y, double z, ParticleSheet sheet, ParticleRenderType type, Kind kind) {
         super(level, x, y, z);
@@ -59,6 +64,18 @@ public final class PylonFxParticle extends SingleQuadParticle {
     /** Sets a wisp's upward speed gain per tick (the emitter's wisps rise more slowly than the pylon's). */
     public PylonFxParticle lift(double perTick) {
         this.lift = perTick;
+        return this;
+    }
+
+    /**
+     * Draws the sprite from a square atlas (the host's {@code auranodes.png}: {@code grid} cells a side) instead of a strip sheet, cycling
+     * {@code count} cells from {@code start} one per tick from a random offset, as the host's {@code WispRenderer} does.
+     */
+    public PylonFxParticle cells(int grid, int start, int count) {
+        this.grid = grid;
+        this.cellStart = start;
+        this.cellCount = count;
+        this.cellOffset = this.random.nextInt(count);
         return this;
     }
 
@@ -149,24 +166,29 @@ public final class PylonFxParticle extends SingleQuadParticle {
         return 0xF000F0;
     }
 
+    /** The atlas cell drawn this tick (atlas mode only). */
+    private int cell() {
+        return this.cellStart + (this.age + this.cellOffset) % this.cellCount;
+    }
+
     @Override
     protected float getU0() {
-        return this.sheet.u0(this.frame);
+        return this.grid > 0 ? (float) (this.cell() % this.grid) / this.grid : this.sheet.u0(this.frame);
     }
 
     @Override
     protected float getU1() {
-        return this.sheet.u1(this.frame);
+        return this.grid > 0 ? (float) (this.cell() % this.grid + 1) / this.grid : this.sheet.u1(this.frame);
     }
 
     @Override
     protected float getV0() {
-        return 0.0F;
+        return this.grid > 0 ? (float) (this.cell() / this.grid) / this.grid : 0.0F;
     }
 
     @Override
     protected float getV1() {
-        return 1.0F;
+        return this.grid > 0 ? (float) (this.cell() / this.grid + 1) / this.grid : 1.0F;
     }
 
     @Override

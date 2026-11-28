@@ -1,5 +1,6 @@
 package dev.movingcastle.gadomancy.client;
 
+import com.leclowndu93150.thaumaturge.TTIds;
 import com.leclowndu93150.thaumaturge.api.aspect.Aspects;
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
@@ -7,7 +8,6 @@ import com.leclowndu93150.thaumaturge.client.particle.ParticleSheet;
 import com.leclowndu93150.thaumaturge.client.particle.TTParticleLayers;
 import com.leclowndu93150.thaumaturge.client.particle.TTParticleSheets;
 import com.leclowndu93150.thaumaturge.content.particle.SparkleParticleOptions;
-import dev.movingcastle.gadomancy.Gadomancy;
 import dev.movingcastle.gadomancy.block.AuraPylonBlockEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.ParticleStatus;
@@ -24,11 +24,21 @@ import net.minecraft.world.phys.Vec3;
 /**
  * The moving visuals of a formed Aura Pylon column, spawned from the master's client tick and nowhere else (original
  * {@code RenderTileAuraPylon}, {@code TileAuraPylon.doEssentiaTrail}, {@code Orbital}, {@code UtilsFX.doSparkleEffectsAround}). The numbers are
- * the memo's ({@code docs/design/g1-2b-visuals-memo.md}). Sprites: Gadomancy's {@code flow_large.png} (wisps, orbitals), the host's
+ * the memo's ({@code docs/design/g1-2b-visuals-memo.md}). Sprites, all the host's by reference: its wisp glow frames in
+ * {@code textures/misc/auranodes.png} (wisps, orbitals; in place of the original's {@code flow_large.png}, which is Thaumcraft 4 art) and its
  * {@code vis_sparkle} sheet (the trail).
  */
 public final class PylonFx {
-    private static final ParticleSheet GLOW = TTParticleSheets.sheet(Gadomancy.id("textures/fx/flow_large.png"));
+    /** Thaumaturge's wisp glow, by reference (nothing copied): cells 800-815 of its 32 x 32 {@code auranodes.png}, as its {@code WispRenderer}. */
+    private static final ParticleSheet GLOW = TTParticleSheets.sheet(TTIds.rl("textures/misc/auranodes.png"));
+    private static final int GLOW_GRID = 32;
+    private static final int GLOW_START = 800;
+    private static final int GLOW_FRAMES = 16;
+    /**
+     * The host glow reaches half brightness at 0.375 of its cell's half width, the original's {@code flow_large} at 0.69: the quad is drawn
+     * this much larger so the glow keeps the original's size.
+     */
+    private static final float GLOW_SCALE = 1.8F;
     private static final ParticleSheet BLOB = TTParticleSheets.sheet("vis_sparkle");
 
     private static final double WISP_RANGE = 50.0;
@@ -148,8 +158,8 @@ public final class PylonFx {
             cg = r.nextFloat() * 0.1F;
             cb = r.nextFloat() * 0.1F;
         }
-        add(PylonFxParticle.wisp(cl, peak.getX() + 0.55, peak.getY() + 0.7, peak.getZ() + 0.55, vx, vz, life, 0.5F * f * s, cr, cg, cb, GLOW,
-                dark ? TTParticleLayers.translucentNoDepth(GLOW) : TTParticleLayers.additiveSoft(GLOW)));
+        add(PylonFxParticle.wisp(cl, peak.getX() + 0.55, peak.getY() + 0.7, peak.getZ() + 0.55, vx, vz, life, 0.5F * f * s * GLOW_SCALE, cr, cg, cb,
+                GLOW, dark ? TTParticleLayers.translucentNoDepth(GLOW) : TTParticleLayers.additiveSoft(GLOW)).cells(GLOW_GRID, GLOW_START, GLOW_FRAMES));
     }
 
     /** Original {@code doEssentiaTrail} ({@code FXEssentiaTrail}): from just above the input to the point over the peak. */
@@ -166,15 +176,16 @@ public final class PylonFx {
     /** One tick of an orbital: a head dot at the point and a smaller dot near it (original {@code Orbital.doRender}, per tick). */
     private static void orbital(ClientLevel cl, RandomSource r, Vec3 p, float cr, float cg, float cb) {
         var type = TTParticleLayers.translucentNoDepth(GLOW);
-        add(PylonFxParticle.dot(cl, p.x, p.y, p.z, 24, 12, 0.1F * (1.0F + r.nextFloat()), cr, cg, cb, 0.70F, GLOW, type));
+        add(PylonFxParticle.dot(cl, p.x, p.y, p.z, 24, 12, 0.1F * (1.0F + r.nextFloat()) * GLOW_SCALE, cr, cg, cb, 0.70F, GLOW, type)
+                .cells(GLOW_GRID, GLOW_START, GLOW_FRAMES));
         double ox = (r.nextDouble() * 2.0 - 1.0) * 0.2;
         double oy = (r.nextDouble() * 2.0 - 1.0) * 0.2;
         double oz = (r.nextDouble() * 2.0 - 1.0) * 0.2;
-        float unit = 0.5F * (r.nextBoolean() ? 0.1F : 0.2F) * (1.0F + r.nextFloat());
+        float unit = 0.5F * (r.nextBoolean() ? 0.1F : 0.2F) * (1.0F + r.nextFloat()) * GLOW_SCALE;
         boolean bright = r.nextBoolean();
         float k = bright ? 1.0F : 1.0F / 0.49F;
         add(PylonFxParticle.dot(cl, p.x + ox, p.y + oy, p.z + oz, 18, 9, unit, Math.min(1.0F, cr * k), Math.min(1.0F, cg * k),
-                Math.min(1.0F, cb * k), 0.333F, GLOW, type));
+                Math.min(1.0F, cb * k), 0.333F, GLOW, type).cells(GLOW_GRID, GLOW_START, GLOW_FRAMES));
     }
 
     /** The forming burst: pastel sparkles around the four column blocks (original {@code blockSparkle}, colour -9999, 10 per cell). */

@@ -1,7 +1,7 @@
 # Gadomancy (Thaumaturge port)
 
 Gadomancy 1.0.7.3 (Thaumcraft 4 addon by Makeo and the Gadomancy team, Forge 1.7.10) ported to NeoForge 1.21.1 on top of
-Thaumaturge. Mod id `gadomancy`, version 0.16.0 (**beta**: the port is complete, not yet played through).
+Thaumaturge. Mod id `gadomancy`, version 0.16.1 (**beta**: the port is complete, not yet played through).
 
 - **Aura:** the Aura Core and Core Cleaning, the Aura Pylon and Pylon Peak, and the aura effects (an open table other mods add to).
 - **Golems:** the Silverwood golem material, the Runic Golem Girdle (Golemic Shielding), the essentia golems (Alchemy Seals).

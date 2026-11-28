@@ -136,6 +136,11 @@ for n in ('sticky_jar_normal', 'sticky_jar_void', 'sticky_jar_mirrored'):
     L[f'block.{NS}.{n}'] = o('tile.BlockStickyJar.name')
 L[f'{NS}.lore.stickyjar'] = o('gadomancy.lore.stickyjar')
 L[f'{NS}.lore.remotejar'] = o('gadomancy.lore.remotejar')
+# G6-1: the Jade claw line (label; the owner name follows it) and the config toggles (Jade 15 key form: config.jade.plugin_<namespace>.<provider path>)
+L[f'{NS}.info.InfusionClaw.waila'] = o('gadomancy.info.InfusionClaw.waila')
+L['config.jade.plugin_gadomancy'] = 'Gadomancy'
+L['config.jade.plugin_gadomancy.infusion_claw'] = 'Infusion Claw owner'
+L['config.jade.plugin_gadomancy.mirrored_jar'] = 'Mirrored jar network'
 for k in ('new', 'clear', 'connected'):
     L[f'{NS}.info.RemoteJar.{k}'] = o(f'gadomancy.info.RemoteJar.{k}')
 L[f'research.{NS}.sticky_jar.title'] = o('tc.research_name.GADOMANCY.STICKYJAR')

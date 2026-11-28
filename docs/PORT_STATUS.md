@@ -369,3 +369,7 @@ Brief `docs/agents/briefs/g5-4.md` (workspace); builder notes `docs/agents/retro
 - Removal as the original (tracked item entities only, a check every 10 ticks, due after 40 + nextInt(60) ticks, bubbles while in pickup
   delay or not yet due, a source block only, the block becomes air, a due item in no fluid stays tracked); the tracking list is per level and
   keyed by entity id.
+
+## G6-1: Jade lines (0.16.0)
+
+Built, untested in game. Optional Jade plugin (`compat/jade/GadomancyJadePlugin`, `@WailaPlugin`; the only code that touches Jade; text and data helpers in Jade-free `compat/JadeLines`): the Infusion Claw body line "Owner: <name>" and the mirrored jar line "Network: <name>" (standing and sticky mirrored jars). Both data go through Jade server data (no packet of ours). One toggle each in Jade config (`gadomancy:infusion_claw`, `gadomancy:mirrored_jar`), on by default. Jade is an optional dependency (compile-only jar in `libs/`). Tests: `GadomancyJadeTests` (batch `gadomancy_jade`).

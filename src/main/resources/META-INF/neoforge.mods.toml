@@ -43,6 +43,14 @@ versionRange = "[9.5.1,)"
 ordering = "AFTER"
 side = "BOTH"
 
+# G6-1: the Jade plugin (optional; `compat/jade` is the only code that touches Jade, found by Jade's @WailaPlugin scan).
+[[dependencies.gadomancy]]
+modId = "jade"
+type = "optional"
+versionRange = "[15.10,)"
+ordering = "NONE"
+side = "BOTH"
+
 # G3-E1 look: gives the host golem renderer the jar a golem carries, so the host model holds it (optional, client only;
 # without it GolemCarryRenderer draws the jar itself).
 [[mixins]]

@@ -1,0 +1,9 @@
+{
+  "parent": "thaumaturge:block/recharge_pedestal",
+  "textures": {
+    "side": "gadomancy:block/node_manipulator_side",
+    "top": "gadomancy:block/node_manipulator_top",
+    "gem": "gadomancy:block/node_manipulator_side",
+    "particle": "gadomancy:block/node_manipulator_side"
+  }
+}

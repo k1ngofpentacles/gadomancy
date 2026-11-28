@@ -229,6 +229,30 @@ L[f'research.{NS}.knowledge_book.locked'] = 'You have not yet held a core attune
 L[f'research.{NS}.knowledge_book.stage_0'] = join(o('tc.research_text.GADOMANCY.KNOWLEDGE_BOOK'), fix3(o('gadomancy.research_page.KNOWLEDGE_BOOK.1')))
 L[f'research.{NS}.knowledge_book.stage_1'] = join(fix3(o('gadomancy.research_page.KNOWLEDGE_BOOK.3')), fix3(o('gadomancy.research_page.KNOWLEDGE_BOOK.4')))
 
+# ---------------------------------------------------------------- Enervation Field Emitter (G4-1)
+# The research is named "Enervation Field Emitter", the block "Arcane Enervation Emitter" (both the original's). The original's pages: creepers and
+# ordo gunpowder (1), the device and its slow start (3), the range and the comparator, the other mob behaviours, players unaffected (4).
+L[f'block.{NS}.enervation_emitter'] = o('tile.BlockStoneMachine.2.name')
+L[f'research.{NS}.enervation_emitter.title'] = o('tc.research_name.GADOMANCY.BLOCK_PROTECTOR')
+L[f'research.{NS}.enervation_emitter.stage_0'] = join(o('tc.research_text.GADOMANCY.BLOCK_PROTECTOR'), fix3(o('gadomancy.research_page.BLOCK_PROTECTOR.1')))
+L[f'research.{NS}.enervation_emitter.stage_1'] = join(fix3(o('gadomancy.research_page.BLOCK_PROTECTOR.3')), fix3(o('gadomancy.research_page.BLOCK_PROTECTOR.4')))
+
+# ---------------------------------------------------------------- Node Manipulator (G4-2)
+# Pages: 1 (the idea), 3 (the device and the focus), 6 (the 70 vis), as the original; the forming line is the port's (as the pylon's).
+L[f'block.{NS}.node_manipulator'] = o('tile.BlockNodeManipulator.5.name')
+L[f'block.{NS}.randomization_focus'] = o('tile.BlockStoneMachine.0.name')
+L[f'block.{NS}.manipulator_pillar'] = o('tile.BlockStoneMachine.15.name')
+L[f'block.{NS}.manipulator_pillar_top'] = o('tile.BlockStoneMachine.11.name')
+L[f'message.{NS}.manipulator_no_vis'] = 'The manipulator needs %s vis of each primal in your wand'
+L[f'research.{NS}.node_manipulator.title'] = o('tc.research_name.GADOMANCY.NODE_MANIPULATOR')
+L[f'research.{NS}.node_manipulator.stage_0'] = join(o('tc.research_text.GADOMANCY.NODE_MANIPULATOR'), fix3(o('gadomancy.research_page.NODE_MANIPULATOR.1')))
+L[f'research.{NS}.node_manipulator.stage_1'] = fix3(o('gadomancy.research_page.NODE_MANIPULATOR.3'))
+L[f'research.{NS}.node_manipulator.stage_2'] = join(
+    "Forming: set the manipulator on the ground with the randomization focus on top of it, a free node above the focus (one that is neither "
+    "energized nor being jarred), an ancient pedestal at each of the four corners of the manipulator and an ancient stone on each pedestal. "
+    "Strike the manipulator or the focus with a wand holding 100 vis of each primal, and the pedestals and stones turn into pillars.",
+    fix3(o('gadomancy.research_page.NODE_MANIPULATOR.6')))
+
 out = f'src/main/resources/assets/{NS}/lang/en_us.json'
 os.makedirs(os.path.dirname(out), exist_ok=True)
 json.dump(dict(sorted(L.items())), open(out, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)

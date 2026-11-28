@@ -5,6 +5,11 @@
     "gadomancy:pylon_peak",
     "gadomancy:arcane_dropper",
     "gadomancy:arcane_packager",
-    "gadomancy:infusion_claw"
+    "gadomancy:infusion_claw",
+    "gadomancy:enervation_emitter",
+    "gadomancy:node_manipulator",
+    "gadomancy:randomization_focus",
+    "gadomancy:manipulator_pillar",
+    "gadomancy:manipulator_pillar_top"
   ]
 }

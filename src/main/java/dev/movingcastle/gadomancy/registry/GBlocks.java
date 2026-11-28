@@ -16,6 +16,8 @@ import dev.movingcastle.gadomancy.claw.InfusionClawBlock;
 import dev.movingcastle.gadomancy.claw.InfusionClawEntity;
 import dev.movingcastle.gadomancy.dropper.ArcaneDropperBlock;
 import dev.movingcastle.gadomancy.dropper.ArcaneDropperEntity;
+import dev.movingcastle.gadomancy.emitter.EnervationEmitterBlock;
+import dev.movingcastle.gadomancy.emitter.EnervationEmitterEntity;
 import dev.movingcastle.gadomancy.packager.ArcanePackagerBlock;
 import dev.movingcastle.gadomancy.packager.ArcanePackagerEntity;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -150,6 +152,29 @@ public final class GBlocks {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<KnowledgeBookEntity>> KNOWLEDGE_BOOK_BE = BLOCK_ENTITIES.register(
             "knowledge_book", () -> BlockEntityType.Builder.of(KnowledgeBookEntity::new, KNOWLEDGE_BOOK.get()).build(null));
 
+    // ---------------------------------------------------------------- G4-1: the Enervation Field Emitter
+
+    /** Original: rock material, hardness 3, resistance 25 (the stone machine); light = the field's range ({@code getLightValue}). */
+    public static final DeferredBlock<EnervationEmitterBlock> ENERVATION_EMITTER = BLOCKS.register("enervation_emitter",
+            () -> new EnervationEmitterBlock(stone(3.0F, 25.0F).lightLevel(state -> state.getValue(EnervationEmitterBlock.RANGE))));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EnervationEmitterEntity>> ENERVATION_EMITTER_BE = BLOCK_ENTITIES.register(
+            "enervation_emitter", () -> BlockEntityType.Builder.of(EnervationEmitterEntity::new, ENERVATION_EMITTER.get()).build(null));
+
+    // ---------------------------------------------------------------- G4-2: the Node Manipulator
+
+    /** Original: the stone device and the stone machine are both rock, hardness 3, resistance 25. */
+    public static final DeferredBlock<dev.movingcastle.gadomancy.manipulator.NodeManipulatorBlock> NODE_MANIPULATOR = BLOCKS.register("node_manipulator",
+            () -> new dev.movingcastle.gadomancy.manipulator.NodeManipulatorBlock(stone(3.0F, 25.0F)));
+    public static final DeferredBlock<dev.movingcastle.gadomancy.manipulator.RandomizationFocusBlock> RANDOMIZATION_FOCUS = BLOCKS.register(
+            "randomization_focus", () -> new dev.movingcastle.gadomancy.manipulator.RandomizationFocusBlock(stone(3.0F, 25.0F)));
+    public static final DeferredBlock<dev.movingcastle.gadomancy.manipulator.ManipulatorPillarBlock> MANIPULATOR_PILLAR = BLOCKS.register(
+            "manipulator_pillar", () -> new dev.movingcastle.gadomancy.manipulator.ManipulatorPillarBlock(stone(3.0F, 25.0F)));
+    public static final DeferredBlock<dev.movingcastle.gadomancy.manipulator.ManipulatorPillarTopBlock> MANIPULATOR_PILLAR_TOP = BLOCKS.register(
+            "manipulator_pillar_top", () -> new dev.movingcastle.gadomancy.manipulator.ManipulatorPillarTopBlock(stone(3.0F, 25.0F)));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<dev.movingcastle.gadomancy.manipulator.NodeManipulatorEntity>> NODE_MANIPULATOR_BE =
+            BLOCK_ENTITIES.register("node_manipulator", () -> BlockEntityType.Builder.of(dev.movingcastle.gadomancy.manipulator.NodeManipulatorEntity::new,
+                    NODE_MANIPULATOR.get()).build(null));
+
     private GBlocks() {
     }
 
@@ -186,6 +211,13 @@ public final class GBlocks {
         EssentiaCapabilities.registerConduit(event, packager, (be, side) -> side != null && !be.connectsOn(side) ? null : be);
         event.registerBlockEntity(EssentiaCapabilities.STORAGE, packager, (be, side) -> side != null && be.connectsOn(side) ? be.storage(side) : null);
         event.registerBlockEntity(AspectCapabilities.CONTAINER, packager, (be, side) -> side == null || be.connectsOn(side) ? be : null);
+        // G4-1: the emitter takes tubes and storage on its bottom face only (connectsOn), the aspect container as the packager's.
+        BlockEntityType<EnervationEmitterEntity> emitter = ENERVATION_EMITTER_BE.get();
+        EssentiaCapabilities.registerConduit(event, emitter, (be, side) -> side != null && !be.connectsOn(side) ? null : be);
+        event.registerBlockEntity(EssentiaCapabilities.STORAGE, emitter, (be, side) -> side != null && be.connectsOn(side) ? be.storage(side) : null);
+        event.registerBlockEntity(AspectCapabilities.CONTAINER, emitter, (be, side) -> side == null || be.connectsOn(side) ? be : null);
+        // G4-2: the manipulator's wand slot for hoppers and pipes (insert only while formed; the handler decides).
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, NODE_MANIPULATOR_BE.get(), (be, side) -> be.handler(side));
         // The jar items' essentia (phials fill and drain a held jar; the host registers its two jar items the same way).
         ItemLike[] jarItems = {GItems.MIRRORED_JAR.get(), GItems.STICKY_JAR_NORMAL.get(), GItems.STICKY_JAR_VOID.get(), GItems.STICKY_JAR_MIRRORED.get()};
         event.registerItem(EssentiaCapabilities.CONTAINER, (stack, ctx) -> ComponentEssentia.jar(stack), jarItems);

@@ -68,6 +68,18 @@ public final class GItems {
     public static final DeferredItem<PackageItem> DISGUISED_PACKAGE_ESSENTIA = ITEMS.register("disguised_package_essentia",
             () -> new PackageItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON), true, true));
 
+    // ---------------------------------------------------------------- G4-1: the Enervation Field Emitter
+
+    public static final DeferredItem<BlockItem> ENERVATION_EMITTER = ITEMS.registerSimpleBlockItem("enervation_emitter", GBlocks.ENERVATION_EMITTER,
+            new Item.Properties());
+
+    // ---------------------------------------------------------------- G4-2: the Node Manipulator and the Randomization Focus (the pillars have no items)
+
+    public static final DeferredItem<BlockItem> NODE_MANIPULATOR = ITEMS.registerSimpleBlockItem("node_manipulator", GBlocks.NODE_MANIPULATOR,
+            new Item.Properties());
+    public static final DeferredItem<BlockItem> RANDOMIZATION_FOCUS = ITEMS.registerSimpleBlockItem("randomization_focus", GBlocks.RANDOMIZATION_FOCUS,
+            new Item.Properties());
+
     // ---------------------------------------------------------------- G3-E1: the essentia golem seals (placers of the seals in GSeals)
 
     public static final DeferredItem<ItemSealPlacer> SEAL_ESSENTIA_DRAW = ITEMS.register("seal_essentia_draw",

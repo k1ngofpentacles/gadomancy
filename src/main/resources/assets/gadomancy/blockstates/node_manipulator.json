@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "formed=false": {
+      "model": "gadomancy:block/node_manipulator"
+    },
+    "formed=true": {
+      "model": "gadomancy:block/node_manipulator"
+    }
+  }
+}

@@ -26,6 +26,8 @@ public final class PylonFxParticle extends SingleQuadParticle {
     /** Trail: the point it climbs to, and its running size. */
     private Vec3 target = Vec3.ZERO;
     private float size;
+    /** Wisp: upward speed gained each tick (TC4: 0.04 times minus the wisp's gravity; the pylon's is -0.04). */
+    private double lift = 0.0016;
 
     private PylonFxParticle(ClientLevel level, double x, double y, double z, ParticleSheet sheet, ParticleRenderType type, Kind kind) {
         super(level, x, y, z);
@@ -52,6 +54,12 @@ public final class PylonFxParticle extends SingleQuadParticle {
         p.setColor(r, g, b);
         p.alpha = 0.5F;
         return p;
+    }
+
+    /** Sets a wisp's upward speed gain per tick (the emitter's wisps rise more slowly than the pylon's). */
+    public PylonFxParticle lift(double perTick) {
+        this.lift = perTick;
+        return this;
     }
 
     /** A grain of the essentia trail: leaves the input with a kick, then homes on the point above the peak. */
@@ -94,7 +102,7 @@ public final class PylonFxParticle extends SingleQuadParticle {
         }
         switch (this.kind) {
             case WISP -> {
-                this.yd += 0.0016;
+                this.yd += this.lift;
                 this.move(this.xd, this.yd, this.zd);
                 this.xd *= 0.98;
                 this.yd *= 0.98;

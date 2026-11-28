@@ -1,0 +1,75 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumaturge:recharge_pedestal"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:node_stabilizer"
+    },
+    {
+      "tag": "c:balanced_crystal_clusters"
+    },
+    {
+      "item": "thaumaturge:void_seed"
+    },
+    {
+      "item": "thaumaturge:stone_ancient"
+    },
+    {
+      "item": "thaumaturge:nitor_yellow"
+    },
+    {
+      "item": "thaumaturge:primal_charm"
+    },
+    {
+      "item": "thaumaturge:paving_stone_barrier"
+    },
+    {
+      "tag": "c:balanced_crystal_clusters"
+    },
+    {
+      "item": "thaumaturge:void_seed"
+    },
+    {
+      "item": "thaumaturge:stone_ancient"
+    },
+    {
+      "item": "thaumaturge:nitor_yellow"
+    },
+    {
+      "item": "thaumaturge:primal_charm"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 42
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 22
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 38
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 28
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 14
+    }
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "gadomancy:node_manipulator",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "gadomancy:node_manipulator"
+  }
+}

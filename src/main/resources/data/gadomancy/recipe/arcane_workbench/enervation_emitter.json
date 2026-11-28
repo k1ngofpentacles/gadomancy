@@ -1,0 +1,64 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    "WNW",
+    "PJP",
+    "GRG"
+  ],
+  "key": {
+    "W": [
+      {
+        "type": "neoforge:components",
+        "items": "minecraft:potion",
+        "components": {
+          "minecraft:potion_contents": {
+            "potion": "minecraft:weakness"
+          }
+        }
+      },
+      {
+        "type": "neoforge:components",
+        "items": "minecraft:potion",
+        "components": {
+          "minecraft:potion_contents": {
+            "potion": "minecraft:long_weakness"
+          }
+        }
+      }
+    ],
+    "N": {
+      "item": "thaumaturge:nitor_yellow"
+    },
+    "P": {
+      "item": "thaumaturge:tube"
+    },
+    "J": {
+      "item": "thaumaturge:jar_normal"
+    },
+    "G": {
+      "item": "thaumaturge:plank_greatwood"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "vis": 240,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 12
+    }
+  ],
+  "research": {
+    "entry": "gadomancy:enervation_emitter",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "gadomancy:enervation_emitter"
+  }
+}

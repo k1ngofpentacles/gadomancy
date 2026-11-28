@@ -1,0 +1,11 @@
+{
+  "loader": "thaumaturge:mesh",
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "model": "gadomancy:models/mesh/manipulator_pillar.ttmesh",
+  "corner_space": true,
+  "textures": {
+    "texture": "gadomancy:block/manipulator_pillar",
+    "particle": "gadomancy:block/manipulator_pillar"
+  }
+}

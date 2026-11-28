@@ -1,0 +1,63 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumaturge:recharge_pedestal"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:primal_charm"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "tag": "c:balanced_crystal_clusters"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "thaumaturge:primal_charm"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "tag": "c:balanced_crystal_clusters"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 18
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 18
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 20
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 28
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 30
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "gadomancy:node_manipulator",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "gadomancy:randomization_focus"
+  }
+}

@@ -1,6 +1,8 @@
 package dev.movingcastle.gadomancy.api;
 
+import dev.movingcastle.gadomancy.claw.InfusionClawEntity;
 import java.util.List;
+import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -37,6 +39,16 @@ public final class ClawTargets {
             }
         }
         return null;
+    }
+
+    /**
+     * The owner of the Infusion Claw working on the target at {@code targetPos} (the claw sits directly above it), or null when no claw is
+     * there or it has no owner. A target's {@link ClawTarget#click} may use it to credit the job to the owner; the fake player's own UUID
+     * is not the owner's.
+     */
+    @Nullable
+    public static UUID clawOwner(Level level, BlockPos targetPos) {
+        return level.getBlockEntity(targetPos.above()) instanceof InfusionClawEntity claw ? claw.ownerId() : null;
     }
 
     /** For tests: removes a target registered earlier. */

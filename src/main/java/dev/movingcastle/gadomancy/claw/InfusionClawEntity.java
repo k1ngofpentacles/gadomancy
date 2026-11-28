@@ -87,6 +87,7 @@ public final class InfusionClawEntity extends AbstractSyncedBlockEntity implemen
         return this.ownerId != null;
     }
 
+    /** Other mods: use {@code ClawTargets.clawOwner}. Keep this public signature: Horizons 0.11.9 calls it directly. */
     @Nullable
     public UUID ownerId() {
         return this.ownerId;

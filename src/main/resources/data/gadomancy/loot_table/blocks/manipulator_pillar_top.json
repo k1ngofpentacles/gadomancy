@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "gadomancy:blocks/manipulator_pillar_top",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "thaumaturge:stone_ancient"
+        }
+      ]
+    }
+  ]
+}

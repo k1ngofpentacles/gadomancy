@@ -1,0 +1,56 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.enervation_emitter.title",
+  "parents": [
+    "gadomancy:sticky_jar"
+  ],
+  "column": -6,
+  "row": -2,
+  "icons": [
+    "gadomancy:enervation_emitter"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.enervation_emitter.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.gadomancy.enervation_emitter.stage_1",
+      "recipes": [
+        "gadomancy:arcane_workbench/enervation_emitter"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 3
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

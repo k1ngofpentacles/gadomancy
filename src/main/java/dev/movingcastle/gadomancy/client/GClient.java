@@ -44,6 +44,8 @@ public final class GClient {
         // G3-4: the claw's plates, wand, zaps and orb (its block model is empty), and the floating book.
         event.registerBlockEntityRenderer(GBlocks.INFUSION_CLAW_BE.get(), ClawRenderer::new);
         event.registerBlockEntityRenderer(GBlocks.KNOWLEDGE_BOOK_BE.get(), KnowledgeBookRenderer::new);
+        // G4-2: the wand floating over a formed node manipulator.
+        event.registerBlockEntityRenderer(GBlocks.NODE_MANIPULATOR_BE.get(), NodeManipulatorRenderer::new);
     }
 
     /** G3-4: the claw's seven plate models, drawn by {@link ClawRenderer}. */

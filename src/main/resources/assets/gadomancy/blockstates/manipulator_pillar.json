@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "gadomancy:block/manipulator_pillar"
+    },
+    "facing=east": {
+      "model": "gadomancy:block/manipulator_pillar_mirrored",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "gadomancy:block/manipulator_pillar",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "gadomancy:block/manipulator_pillar_mirrored",
+      "y": 270
+    }
+  }
+}

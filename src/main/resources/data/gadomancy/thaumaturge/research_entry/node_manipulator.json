@@ -1,0 +1,137 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.node_manipulator.title",
+  "parents": [
+    "thaumaturge:base_eldritch",
+    "thaumaturge:node_stabilizer",
+    "thaumaturge:paving_stones",
+    "thaumaturge:recharge_pedestal"
+  ],
+  "column": -9,
+  "row": -4,
+  "icons": [
+    "gadomancy:node_manipulator"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.node_manipulator.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ],
+      "warp": 4
+    },
+    {
+      "text": "research.gadomancy.node_manipulator.stage_1",
+      "recipes": [
+        "gadomancy:infusion/node_manipulator",
+        "gadomancy:infusion/randomization_focus"
+      ]
+    },
+    {
+      "text": "research.gadomancy.node_manipulator.stage_2",
+      "construct": {
+        "x_size": 3,
+        "y_size": 3,
+        "z_size": 3,
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          "thaumaturge:node",
+          "",
+          "",
+          "",
+          "",
+          "thaumaturge:stone_ancient",
+          "",
+          "thaumaturge:stone_ancient",
+          "",
+          "gadomancy:randomization_focus",
+          "",
+          "thaumaturge:stone_ancient",
+          "",
+          "thaumaturge:stone_ancient",
+          "thaumaturge:pedestal_ancient",
+          "",
+          "thaumaturge:pedestal_ancient",
+          "",
+          "gadomancy:node_manipulator",
+          "",
+          "thaumaturge:pedestal_ancient",
+          "",
+          "thaumaturge:pedestal_ancient"
+        ],
+        "cost": [
+          {
+            "aspect": "thaumaturge:aer",
+            "amount": 100
+          },
+          {
+            "aspect": "thaumaturge:terra",
+            "amount": 100
+          },
+          {
+            "aspect": "thaumaturge:ignis",
+            "amount": 100
+          },
+          {
+            "aspect": "thaumaturge:aqua",
+            "amount": 100
+          },
+          {
+            "aspect": "thaumaturge:ordo",
+            "amount": 100
+          },
+          {
+            "aspect": "thaumaturge:perditio",
+            "amount": 100
+          }
+        ]
+      }
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

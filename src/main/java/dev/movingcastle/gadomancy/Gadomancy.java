@@ -39,6 +39,7 @@ public final class Gadomancy {
         GAuraEffects.register(modBus);
         modBus.addListener(AchromaticPayload::register);
         modBus.addListener(dev.movingcastle.gadomancy.network.ManipulatorFxPayload::register);
+        modBus.addListener(dev.movingcastle.gadomancy.network.GrowingNodeFxPayload::register);
         GGolems.MATERIALS.register(modBus);
         dev.movingcastle.gadomancy.registry.GAttachments.ATTACHMENTS.register(modBus);
         dev.movingcastle.gadomancy.registry.GSeals.SEALS.register(modBus);

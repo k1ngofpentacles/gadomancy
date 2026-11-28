@@ -37,6 +37,14 @@ public final class GDataComponents {
             COMPONENTS.registerComponentType("package_contents", b -> b.persistent(dev.movingcastle.gadomancy.packager.PackageContents.CODEC)
                     .networkSynchronized(dev.movingcastle.gadomancy.packager.PackageContents.STREAM_CODEC));
 
+    /**
+     * G4-3: a growing node's saved state ({@code GrowingState.toTag()}) on a host node jar item. The host's ritual makes a jar of a growing node as of any
+     * node; {@code GrowingNodes} puts the state on the jar's block entity, on the dropped item (beside the host's {@code NODE_DATA}) and back.
+     */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.nbt.CompoundTag>> GROWING_NODE =
+            COMPONENTS.registerComponentType("growing_node", b -> b.persistent(net.minecraft.nbt.CompoundTag.CODEC)
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.COMPOUND_TAG));
+
     private GDataComponents() {
     }
 }

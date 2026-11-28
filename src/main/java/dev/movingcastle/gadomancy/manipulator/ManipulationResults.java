@@ -9,6 +9,8 @@ import com.leclowndu93150.thaumaturge.api.nodes.NodeModifier;
 import com.leclowndu93150.thaumaturge.api.nodes.NodeType;
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityNode;
 import com.leclowndu93150.thaumaturge.content.aura.node.NodeData;
+import dev.movingcastle.gadomancy.growing.GrowingNodes;
+import dev.movingcastle.gadomancy.growing.GrowingResearch;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -56,11 +58,8 @@ public final class ManipulationResults {
     public static final Result DECREASE_MODIFIER = new Result("decrease_modifier", 5, Kind.NEGATIVE, n -> n.getNodeModifier() != NodeModifier.FADING,
             ManipulationResults::decreaseModifier);
     public static final Result SWITCH_TYPE = new Result("switch_type", 2, Kind.NEUTRAL, n -> true, ManipulationResults::switchType);
-    /**
-     * TODO(G4-3): makes the node a growing node. The original's {@code affect} only does anything on its extended node tile (our growing nodes are G4-3);
-     * for any other node it returns false, which re-rolls. Until G4-3 this is that: it keeps its weight and never applies.
-     */
-    public static final Result APPLY_GROWING = new Result("apply_growing", 1, Kind.POSITIVE, n -> true, (level, random, node) -> false);
+    /** G4-3: makes the node a growing node (original {@code resultApplyGrowing}); see {@link #applyGrowing} for what it returns. */
+    public static final Result APPLY_GROWING = new Result("apply_growing", 1, Kind.POSITIVE, n -> true, ManipulationResults::applyGrowing);
     public static final Result GAIN_PRIMAL = new Result("gain_primal", 3, Kind.POSITIVE, n -> true, ManipulationResults::gainPrimal);
 
     public static final List<Result> ALL = List.of(BREAK_COMPOUNDS, COMBINE_ASPECTS, INCREASE_MODIFIER, DECREASE_MODIFIER, SWITCH_TYPE, APPLY_GROWING,
@@ -300,7 +299,10 @@ public final class ManipulationResults {
         NodeType newType = node.getNodeType();
         int roll = random.nextInt(40);
         if (roll > 38) {
-            newType = NodeType.HUNGRY; // TODO(G4-3): not when the node is already a growing node (the original keeps those from turning hungry)
+            // the original keeps a growing node from turning hungry: the type stays, so nothing changes and the draw re-rolls
+            if (!GrowingNodes.isGrowing(node)) {
+                newType = NodeType.HUNGRY;
+            }
         } else if (roll > 37) {
             newType = NodeType.TAINTED;
         } else if (roll > 34) {
@@ -318,6 +320,26 @@ public final class ManipulationResults {
             node.nodeChange();
         }
         return changed;
+    }
+
+    /**
+     * Original {@code resultApplyGrowing.affect}, line by line: a node that is not growing becomes growing and the players within 12 are given the
+     * {@code growing} entry, <b>and the result then reports false</b> (the original returns {@code isGrowingAlready}), so the draw goes on and a second result
+     * is applied to the same node; a node that already is growing reports true and nothing changes. (A growing node whose type is HUNGRY counts as not
+     * growing: the original resets it and grants again.)
+     */
+    private static boolean applyGrowing(ServerLevel level, RandomSource random, BlockEntityNode node) {
+        boolean growingAlready = GrowingNodes.isGrowing(node);
+        if (growingAlready && node.getNodeType() == NodeType.HUNGRY) {
+            growingAlready = false;
+        }
+        if (!growingAlready) {
+            if (!GrowingNodes.isGrowing(node)) {
+                GrowingNodes.makeGrowing(level, node);
+            }
+            GrowingResearch.witness(level, node.getBlockPos(), GrowingResearch.GROWING, GrowingResearch.R_GROWING);
+        }
+        return growingAlready;
     }
 
     // ------------------------------------------------------------------ combining (original NodeManipulatorResultHandler)
@@ -352,16 +374,16 @@ public final class ManipulationResults {
      * Writes both lists. The stock is cut down to the base first: the original's combine takes the lower amount of the <i>stock</i> from the stock and of the
      * <i>base</i> from the base, so a stock could end above its base (TC4 allowed it), and the host's invariant is that a stock never exceeds its base.
      */
-    private static void write(BlockEntityNode node, Mut base, Mut stock) {
+    public static void write(BlockEntityNode node, Mut base, Mut stock) {
         stock.clampTo(base);
         node.applyNodeData(new NodeData(node.getNodeType(), Optional.ofNullable(node.getNodeModifier()), stock.toList(), base.toList()));
     }
 
     /** A TC4-style mutable aspect list (insertion ordered) over the host's immutable one. */
-    static final class Mut {
+    public static final class Mut {
         private final Map<Holder<IAspect>, Integer> map = new LinkedHashMap<>();
 
-        static Mut of(AspectList list) {
+        public static Mut of(AspectList list) {
             Mut m = new Mut();
             for (AspectInstance entry : list.entries()) {
                 m.map.merge(entry.aspect(), entry.amount(), Integer::sum);
@@ -369,19 +391,19 @@ public final class ManipulationResults {
             return m;
         }
 
-        List<Holder<IAspect>> aspects() {
+        public List<Holder<IAspect>> aspects() {
             return new ArrayList<>(map.keySet());
         }
 
-        int size() {
+        public int size() {
             return map.size();
         }
 
-        int amount(Holder<IAspect> aspect) {
+        public int amount(Holder<IAspect> aspect) {
             return map.getOrDefault(aspect, 0);
         }
 
-        int visSize() {
+        public int visSize() {
             int sum = 0;
             for (int v : map.values()) {
                 sum += v;
@@ -389,14 +411,14 @@ public final class ManipulationResults {
             return sum;
         }
 
-        void add(Holder<IAspect> aspect, int amount) {
+        public void add(Holder<IAspect> aspect, int amount) {
             if (amount > 0) {
                 map.merge(aspect, amount, Integer::sum);
             }
         }
 
         /** TC4 {@code remove(aspect, amount)}: an entry at or below 0 is dropped. */
-        void remove(Holder<IAspect> aspect, int amount) {
+        public void remove(Holder<IAspect> aspect, int amount) {
             Integer have = map.get(aspect);
             if (have == null) {
                 return;
@@ -409,17 +431,17 @@ public final class ManipulationResults {
             }
         }
 
-        void removeAll(Holder<IAspect> aspect) {
+        public void removeAll(Holder<IAspect> aspect) {
             map.remove(aspect);
         }
 
         /** Cuts every amount down to the other list's amount of the same aspect (an aspect the other lacks goes). */
-        void clampTo(Mut cap) {
+        public void clampTo(Mut cap) {
             map.entrySet().removeIf(e -> cap.amount(e.getKey()) <= 0);
             map.replaceAll((k, v) -> Math.min(v, cap.amount(k)));
         }
 
-        AspectList toList() {
+        public AspectList toList() {
             AspectList list = AspectList.EMPTY;
             for (Map.Entry<Holder<IAspect>, Integer> e : map.entrySet()) {
                 list = list.add(e.getKey(), e.getValue());

@@ -1,0 +1,30 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.growing.title",
+  "parents": [
+    "gadomancy:node_manipulator"
+  ],
+  "column": -8,
+  "row": -1,
+  "icons": [
+    "thaumaturge:creative_node_placer"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.growing.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 2,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

@@ -253,6 +253,44 @@ L[f'research.{NS}.node_manipulator.stage_2'] = join(
     "Strike the manipulator or the focus with a wand holding 100 vis of each primal, and the pedestals and stones turn into pillars.",
     fix3(o('gadomancy.research_page.NODE_MANIPULATOR.6')))
 
+# ---------------------------------------------------------------- Growing nodes (G4-3)
+# The original's pages (a fix3 spelling pass). Four are given when witnessed (research/GrowingResearch), the clue is bought. Text deviation (user, g4 Q2 c):
+# the code is the original's, and the few sentences that do not describe it (the Ethereal Essence item the host lacks, "only accepts pure aspects", "doesn't
+# react") are reworded in the pages' own voice by GROW_TEXT below; old and new wording in docs/agents/retro/g4-3-notes.md "Text after Q2 (c)".
+# What the code does: orbs, wisps, mana beans, vis crystals and primal crystals of any aspect are eaten; orbs (0.7) and wisps (0.8) sate the node least per
+# feed, beans and crystals most (1.4), primals x1.4; a refused feed is eaten for nothing.
+GROW_TEXT = {
+    'GROWING_GROWTH.1': [("such as Wisps or Ethereal Essence.", "such as Wisps or Aspect Orbs.")],
+    'GROWING_GROWTH.2': [("like Mana Beans, Ethereal Essence, or Crystallized Essentia may work too",
+                          "like Mana Beans, Vis Crystals, or the crystals of the primal aspects may work too")],
+    'GROWING_GROWTHCLUE.1': [("It only accepts pure aspects though.", "It favors pure aspects though."),
+                             ("Ethereal Essence, Crystallized Essence, and Mana beans are weak forms of materialized Vis.",
+                              "Mana Beans, Vis Crystals, and primal crystals are weak forms of materialized Vis."),
+                             ("The node doesn't react to them very much...",
+                              "They sate the node quickly, and before long it swallows them without growing at all...")],
+    'GROWING_GROWTHCLUE.2': [("Despite the fact that the node will consume ethereal essence,",
+                              "Despite the fact that the node will consume such solid Vis,")],
+}
+def grow_page(tc, i):
+    t = fix3(o(f'gadomancy.research_page.{tc}.{i}'))
+    for a, b in GROW_TEXT.get(f'{tc}.{i}', ()):
+        assert a in t, f'{tc}.{i}: {a!r} not in the original page'
+        t = t.replace(a, b)
+    return t
+L[f'{NS}.nodes.growing'] = o('gadomancy.nodes.GROWING')
+L[f'research.{NS}.growing.locked'] = 'This is learned by watching a growing node, not by study'
+for key, tc in (('growing', 'GROWING'), ('growing_aggression', 'GROWING_AGGRESSION'), ('growing_growth', 'GROWING_GROWTH'),
+                ('growing_attack', 'GROWING_ATTACK')):
+    L[f'research.{NS}.{key}.title'] = o(f'tc.research_name.GADOMANCY.{tc}')
+pages = lambda tc, n: [grow_page(tc, i) for i in range(1, n + 1)]
+L[f'research.{NS}.growing.stage_0'] = join(o('tc.research_text.GADOMANCY.GROWING'), *pages('GROWING', 2))
+L[f'research.{NS}.growing_aggression.stage_0'] = join(o('tc.research_text.GADOMANCY.GROWING_AGGRESSION'), *pages('GROWING_AGGRESSION', 1))
+L[f'research.{NS}.growing_growth.stage_0'] = join(o('tc.research_text.GADOMANCY.GROWING_GROWTH'), *pages('GROWING_GROWTH', 2))
+L[f'research.{NS}.growing_attack.stage_0'] = join(o('tc.research_text.GADOMANCY.GROWING_ATTACK'), *pages('GROWING_ATTACK', 1))
+L[f'research.{NS}.growing_growthclue.title'] = o('tc.research_name.GADOMANCY.GROWING_GROWTHCLUE')
+L[f'research.{NS}.growing_growthclue.stage_0'] = join(o('tc.research_text.GADOMANCY.GROWING_GROWTHCLUE'), pages('GROWING_GROWTHCLUE', 2)[0])
+L[f'research.{NS}.growing_growthclue.stage_1'] = pages('GROWING_GROWTHCLUE', 2)[1]
+
 out = f'src/main/resources/assets/{NS}/lang/en_us.json'
 os.makedirs(os.path.dirname(out), exist_ok=True)
 json.dump(dict(sorted(L.items())), open(out, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)

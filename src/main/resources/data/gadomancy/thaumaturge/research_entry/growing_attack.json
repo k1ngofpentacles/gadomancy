@@ -1,0 +1,29 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.growing_attack.title",
+  "parents": [
+    "gadomancy:growing"
+  ],
+  "column": -6,
+  "row": 1,
+  "icons": [
+    "gadomancy:textures/misc/r_node_dark.png"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.growing_attack.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

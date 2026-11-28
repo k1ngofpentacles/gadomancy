@@ -2,7 +2,19 @@ package dev.movingcastle.gadomancy.manipulator;
 
 import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
+import com.leclowndu93150.thaumaturge.api.labyrinth.LabyrinthHelper;
+import com.leclowndu93150.thaumaturge.api.labyrinth.LabyrinthView;
+import com.leclowndu93150.thaumaturge.config.ThaumaturgeServerConfig;
 import com.leclowndu93150.thaumaturge.content.aura.node.BlockEntityNode;
+import com.leclowndu93150.thaumaturge.content.eldritch.EldritchPlacement;
+import com.leclowndu93150.thaumaturge.content.eldritch.portal.PortalLink;
+import com.leclowndu93150.thaumaturge.content.infusion.BlockEntityPedestal;
+import com.leclowndu93150.thaumaturge.registry.TTBlockEntities;
+import com.leclowndu93150.thaumaturge.registry.TTBlocks;
+import java.util.Optional;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import com.leclowndu93150.thaumaturge.content.blockentity.AbstractSyncedBlockEntity;
 import com.leclowndu93150.thaumaturge.content.wands.ItemWand;
 import com.leclowndu93150.thaumaturge.content.wands.WandVisHelper;
@@ -46,6 +58,15 @@ public final class NodeManipulatorEntity extends AbstractSyncedBlockEntity {
     private int workTick;
     private ItemStack wand = ItemStack.EMPTY;
     private ManipulatorMode mode = ManipulatorMode.NODE_MANIPULATOR;
+    /** The gate's pedestal buffers (the original's {@code bufferedCCPedestals}, one per kind of scan so that each keeps its cache); never saved. */
+    private final PedestalScan anyScan = new PedestalScan();
+    private final PedestalScan eyeScan = new PedestalScan();
+    /** A stalled gate (eyes missing at run tick 0 or 1) rechecks its eyes once per this many ticks (lane review: cost). */
+    public static final int STALL_RESCAN_EVERY = 20;
+    /** Ticks left before a stalled gate rechecks; not saved. */
+    private int stallWait;
+    /** G4-4 staging ({@code /gadomancy gate <pos> run}): the run ends without opening a labyrinth. Saved with the run. */
+    private boolean staged;
 
     public NodeManipulatorEntity(BlockPos pos, BlockState state) {
         super(GBlocks.NODE_MANIPULATOR_BE.get(), pos, state);
@@ -106,15 +127,95 @@ public final class NodeManipulatorEntity extends AbstractSyncedBlockEntity {
         if (!this.isFormed()) {
             return;
         }
-        if (!ManipulatorPattern.formedPresent(level, this.worldPosition)) {
+        // the gate's pattern includes four pedestals found by the scan (original checkMultiblock: complete pattern && checkEldritchEyes(false))
+        if (!ManipulatorPattern.formedPresent(level, this.worldPosition, this.mode)
+                || this.mode.needsPedestals() && !this.anyScan.check(level, this.worldPosition, false)) {
             this.unform(level, true);
             return;
         }
         if (!this.working) {
             this.aspectChecks(level);
+        } else if (this.mode == ManipulatorMode.E_PORTAL_CREATOR) {
+            this.gateTick(level);
         } else {
             this.manipulationTick(level);
         }
+    }
+
+    /**
+     * Original {@code multiblockTick}, {@code E_PORTAL_CREATOR} while working: every tick the four pedestals must hold eyes. Without them, a run past its
+     * first tick is cancelled (work, tick and flag cleared; the drained vis is lost); at tick 0 or 1 nothing happens this tick (the original's stall).
+     */
+    private void gateTick(ServerLevel level) {
+        // lane review (workspace rule: no per-tick work for idle content): a stalled gate rescans its 4,624 positions once a second, not every tick
+        if (this.workTick <= 1 && this.stallWait > 0) {
+            this.stallWait--;
+            return;
+        }
+        if (!this.eyeScan.check(level, this.worldPosition, true)) {
+            if (this.workTick > 1) {
+                this.clearWork();
+                this.setChanged();
+            } else {
+                this.stallWait = STALL_RESCAN_EVERY - 1;
+            }
+            return;
+        }
+        this.stallWait = 0;
+        this.workTick++;
+        if (this.workTick < this.mode.runTicks) {
+            this.gateEffects(level);
+        } else {
+            this.finishRun(level);
+        }
+    }
+
+    /** The packets of {@code eldritchPortalCreationTick}: every 16th tick a pulse, every 8th a pedestal pulse, then the two kinds of bolts. */
+    private void gateEffects(ServerLevel level) {
+        BlockPos at = this.worldPosition;
+        if ((this.workTick & 15) == 0) {
+            ManipulatorFxPayload.send(level, at, ManipulatorFxPayload.GATE_PULSE, 0);
+        }
+        if ((this.workTick & 7) == 0) {
+            int index = this.workTick >> 3 & 3;
+            if (index < this.eyeScan.found().size()) {
+                ManipulatorFxPayload.send(level, this.eyeScan.found().get(index), ManipulatorFxPayload.GATE_PULSE, 0);
+            }
+        }
+        if (level.getRandom().nextBoolean()) {
+            ManipulatorFxPayload.send(level, at, ManipulatorFxPayload.GATE_BOLT_PILLAR, level.getRandom().nextInt(4));
+        }
+        if (level.getRandom().nextInt(4) == 0) {
+            int index = level.getRandom().nextInt(4);
+            // the original's zero offset when the buffer has no such pedestal: the bolt ends at the manipulator
+            BlockPos pedestal = index < this.eyeScan.found().size() ? this.eyeScan.found().get(index) : at;
+            ManipulatorFxPayload.send(level, at, ManipulatorFxPayload.GATE_BOLT_PEDESTAL, 0, pedestal);
+        }
+    }
+
+    /** The found pedestals of the last scan (tests and the scene). */
+    public java.util.List<BlockPos> pedestals() {
+        return this.eyeScan.found();
+    }
+
+    /**
+     * Staging for the scene and the QA kit ({@code /gadomancy gate <pos> run}): starts the gate's run at once, the work at the start level, and marks it so
+     * that its end opens no labyrinth (no portal, no eyes consumed, the node stays). False unless this is a formed gate that is not already running.
+     */
+    public boolean stageRun() {
+        if (!this.isFormed() || this.mode != ManipulatorMode.E_PORTAL_CREATOR || this.working) {
+            return false;
+        }
+        java.util.Arrays.fill(this.work, this.mode.workStart);
+        this.workTick = 0;
+        this.working = true;
+        this.staged = true;
+        this.setChanged();
+        return true;
+    }
+
+    public boolean isStaged() {
+        return this.staged;
     }
 
     /** Original {@code doAspectChecks}: drain one step from the wand, or, when nothing can be drained, see whether the work may start. */
@@ -164,7 +265,7 @@ public final class NodeManipulatorEntity extends AbstractSyncedBlockEntity {
     /** Original {@code manipulationTick}: 299 ticks of animation packets, then the result. */
     private void manipulationTick(ServerLevel level) {
         this.workTick++;
-        if (this.workTick < RUN_TICKS) {
+        if (this.workTick < this.mode.runTicks) {
             if (this.workTick % PULSE_EVERY == 0) {
                 ManipulatorFxPayload.send(level, this.worldPosition, ManipulatorFxPayload.PULSE, 0);
             }
@@ -181,6 +282,10 @@ public final class NodeManipulatorEntity extends AbstractSyncedBlockEntity {
      * and, with a free node above the focus, results are drawn until one applies. Without a node the vis is lost.
      */
     public void finishRun(ServerLevel level) {
+        if (this.mode == ManipulatorMode.E_PORTAL_CREATOR) {
+            this.schedulePortalCreation(level);
+            return;
+        }
         float overSized = this.overSize(this.mode.workStart);
         this.workTick = 0;
         this.working = false;
@@ -194,6 +299,54 @@ public final class NodeManipulatorEntity extends AbstractSyncedBlockEntity {
             node.setChanged();
         }
         this.setChanged();
+    }
+
+    /**
+     * Original {@code schedulePortalCreation}: work cleared; with the node above the focus still a node, the host labyrinth is opened first (user, g4 Q6 a).
+     * If it cannot be (the Outer Lands missing, the host's cap, the labyrinth switched off), the run fizzles: eyes and node stay, the vis is lost, and
+     * players within 16 blocks are told. Otherwise the four eyes are consumed, the node goes, the host's eldritch portal takes its place linked into the
+     * new maze, and the gate is recorded ({@link GatePortals}). The pattern misses the node on the next tick and the manipulator unforms.
+     */
+    private void schedulePortalCreation(ServerLevel level) {
+        boolean wasStaged = this.staged;
+        this.clearWork();
+        this.staged = false;
+        BlockPos nodePos = ManipulatorPattern.node(this.worldPosition);
+        if (!(level.getBlockEntity(nodePos) instanceof BlockEntityNode)) {
+            this.setChanged();
+            return;
+        }
+        if (wasStaged) { // staging: the run is the point; no labyrinth, no eyes, the node stays
+            this.setChanged();
+            return;
+        }
+        Optional<LabyrinthView> view = ThaumaturgeServerConfig.LABYRINTH.enabled.get()
+                ? LabyrinthHelper.open(level.getServer(), GlobalPos.of(level.dimension(), nodePos), Optional.empty()) : Optional.empty();
+        if (view.isEmpty()) {
+            this.fizzle(level);
+            this.setChanged();
+            return;
+        }
+        for (BlockPos pedestal : new java.util.ArrayList<>(this.eyeScan.found())) {
+            if (level.getBlockEntity(pedestal) instanceof BlockEntityPedestal be) {
+                be.setItem(ItemStack.EMPTY);
+                ManipulatorFxPayload.send(level, pedestal, ManipulatorFxPayload.GATE_EYES, 0);
+            }
+        }
+        level.removeBlock(nodePos, false);
+        EldritchPlacement.place(level, nodePos, TTBlocks.ELDRITCH_PORTAL.get().defaultBlockState(), TTBlockEntities.ELDRITCH_PORTAL.get())
+                .ifPresent(portal -> portal.setLink(PortalLink.intoLabyrinth(view.get().id())));
+        GatePortals.get(level.getServer()).record(level.dimension(), nodePos, view.get().id());
+        this.setChanged();
+    }
+
+    private void fizzle(ServerLevel level) {
+        ManipulatorFxPayload.send(level, this.worldPosition, ManipulatorFxPayload.GATE_FIZZLE, 0);
+        for (ServerPlayer player : level.players()) {
+            if (player.distanceToSqr(this.worldPosition.getX() + 0.5, this.worldPosition.getY() + 0.5, this.worldPosition.getZ() + 0.5) <= 16.0 * 16.0) {
+                player.displayClientMessage(Component.translatable("message.gadomancy.gate_fizzle"), true);
+            }
+        }
     }
 
     /** The quality number of a run: {@code (int)(overSized / areaRange * 100)} with the original's {@code areaRange} of 50 (0 to 100). */
@@ -217,9 +370,17 @@ public final class NodeManipulatorEntity extends AbstractSyncedBlockEntity {
      * No checks and no payment (the click handler has done both).
      */
     public void form(ServerLevel level) {
+        this.form(level, ManipulatorMode.NODE_MANIPULATOR);
+    }
+
+    /** The same for a mode (the gate's pedestals are not swapped: the scan finds them where they stand). */
+    public void form(ServerLevel level, ManipulatorMode mode) {
         ManipulatorPattern.swapToFormed(level, this.worldPosition);
-        this.mode = ManipulatorMode.NODE_MANIPULATOR;
+        this.mode = mode;
         this.clearWork();
+        this.anyScan.clear();
+        this.eyeScan.clear();
+        this.staged = false;
         BlockState state = this.getBlockState();
         level.setBlock(this.worldPosition, state.setValue(NodeManipulatorBlock.FORMED, true), 3);
         for (int i = 0; i < 4; i++) {
@@ -235,6 +396,9 @@ public final class NodeManipulatorEntity extends AbstractSyncedBlockEntity {
     public void unform(ServerLevel level, boolean keepBlock) {
         ManipulatorPattern.swapToStandIns(level, this.worldPosition);
         this.clearWork();
+        this.staged = false;
+        this.anyScan.clear();
+        this.eyeScan.clear();
         this.dropWand(level);
         if (keepBlock && level.getBlockState(this.worldPosition).is(GBlocks.NODE_MANIPULATOR.get())) {
             level.setBlock(this.worldPosition, level.getBlockState(this.worldPosition).setValue(NodeManipulatorBlock.FORMED, false), 3);
@@ -246,6 +410,7 @@ public final class NodeManipulatorEntity extends AbstractSyncedBlockEntity {
         java.util.Arrays.fill(this.work, 0);
         this.workTick = 0;
         this.working = false;
+        this.staged = false;
     }
 
     /** Drops the wand beside the pedestal (original {@code dropWand}). */
@@ -269,6 +434,7 @@ public final class NodeManipulatorEntity extends AbstractSyncedBlockEntity {
         tag.putBoolean("Working", this.working);
         tag.putInt("WorkTick", this.workTick);
         tag.putInt("Mode", this.mode.ordinal());
+        tag.putBoolean("Staged", this.staged);
     }
 
     @Override
@@ -284,6 +450,9 @@ public final class NodeManipulatorEntity extends AbstractSyncedBlockEntity {
         ManipulatorMode[] modes = ManipulatorMode.values();
         int m = tag.getInt("Mode");
         this.mode = m >= 0 && m < modes.length ? modes[m] : ManipulatorMode.NODE_MANIPULATOR;
+        this.staged = tag.getBoolean("Staged");
+        this.anyScan.clear();
+        this.eyeScan.clear();
     }
 
     /** Clients only need the wand (it floats above the pedestal); the run's numbers are the server's. */

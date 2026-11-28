@@ -23,7 +23,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * so there is no block entity). It sets only on a node manipulator (the original's {@code canPlaceBlockOnSide}), breaks and drops when the manipulator under
  * it goes ({@code onNeighborBlockChange}), and forwards a right click to the manipulator below, where the wand slot and the forming are.
  */
-public final class RandomizationFocusBlock extends Block {
+public class RandomizationFocusBlock extends Block {
     public static final MapCodec<RandomizationFocusBlock> CODEC = simpleCodec(RandomizationFocusBlock::new);
     /** Original bounds (0.1875, 0, 0.1875) to (0.8125, 0.375, 0.8125). */
     private static final VoxelShape SHAPE = Block.box(3, 0, 3, 13, 6, 13);

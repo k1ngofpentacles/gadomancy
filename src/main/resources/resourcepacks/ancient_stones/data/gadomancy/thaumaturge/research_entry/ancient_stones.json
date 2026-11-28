@@ -1,0 +1,54 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.ancient_stones.title",
+  "parents": [
+    "thaumaturge:oculus"
+  ],
+  "column": -12,
+  "row": 1,
+  "icons": [
+    "thaumaturge:stone_ancient",
+    "thaumaturge:pedestal_ancient"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.ancient_stones.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.gadomancy.ancient_stones.stage_1",
+      "recipes": [
+        "gadomancy:arcane_workbench/ancient_stone",
+        "gadomancy:crucible/ancient_pedestal"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 3
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden"
+  ]
+}

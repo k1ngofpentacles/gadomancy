@@ -10,6 +10,7 @@
     "gadomancy:node_manipulator",
     "gadomancy:randomization_focus",
     "gadomancy:manipulator_pillar",
-    "gadomancy:manipulator_pillar_top"
+    "gadomancy:manipulator_pillar_top",
+    "gadomancy:redirection_focus"
   ]
 }

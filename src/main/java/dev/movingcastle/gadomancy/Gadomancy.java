@@ -38,6 +38,7 @@ public final class Gadomancy {
         GMobEffects.MOB_EFFECTS.register(modBus);
         GAuraEffects.register(modBus);
         modBus.addListener(AchromaticPayload::register);
+        modBus.addListener(dev.movingcastle.gadomancy.manipulator.AncientStonesPack::onAddPackFinders);
         modBus.addListener(dev.movingcastle.gadomancy.network.ManipulatorFxPayload::register);
         modBus.addListener(dev.movingcastle.gadomancy.network.GrowingNodeFxPayload::register);
         GGolems.MATERIALS.register(modBus);

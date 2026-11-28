@@ -85,7 +85,12 @@ public final class ManipulatorPattern {
 
     /** The pattern before forming: the focus, a free node, ancient pedestals at the corners and ancient stone above them. The manipulator itself is not tested. */
     public static boolean unformedPresent(Level level, BlockPos manipulator) {
-        if (!level.getBlockState(focus(manipulator)).is(GBlocks.RANDOMIZATION_FOCUS.get()) || freeNode(level, node(manipulator)) == null) {
+        return unformedPresent(level, manipulator, ManipulatorMode.NODE_MANIPULATOR);
+    }
+
+    /** The same for a mode: its focus block above the manipulator. The gate's four pedestals are not part of this check ({@link PedestalScan}). */
+    public static boolean unformedPresent(Level level, BlockPos manipulator, ManipulatorMode mode) {
+        if (!level.getBlockState(focus(manipulator)).is(mode.focusBlock()) || freeNode(level, node(manipulator)) == null) {
             return false;
         }
         for (int i = 0; i < 4; i++) {
@@ -99,7 +104,12 @@ public final class ManipulatorPattern {
 
     /** The pattern while formed: the same, with our pillar and pillar top at the corners. Run every tick by a formed manipulator. */
     public static boolean formedPresent(Level level, BlockPos manipulator) {
-        if (!level.getBlockState(focus(manipulator)).is(GBlocks.RANDOMIZATION_FOCUS.get()) || freeNode(level, node(manipulator)) == null) {
+        return formedPresent(level, manipulator, ManipulatorMode.NODE_MANIPULATOR);
+    }
+
+    /** The same for a mode (the gate's pedestals are checked by the entity through its {@link PedestalScan}). */
+    public static boolean formedPresent(Level level, BlockPos manipulator, ManipulatorMode mode) {
+        if (!level.getBlockState(focus(manipulator)).is(mode.focusBlock()) || freeNode(level, node(manipulator)) == null) {
             return false;
         }
         for (int i = 0; i < 4; i++) {

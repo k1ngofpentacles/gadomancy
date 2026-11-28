@@ -76,7 +76,7 @@ public final class ManipulatorForming {
     @Nullable
     public static BlockPos manipulatorFor(ServerLevel level, BlockPos clicked) {
         BlockState state = level.getBlockState(clicked);
-        BlockPos pos = state.is(GBlocks.RANDOMIZATION_FOCUS.get()) ? clicked.below() : clicked;
+        BlockPos pos = state.is(GBlocks.RANDOMIZATION_FOCUS.get()) || state.is(GBlocks.REDIRECTION_FOCUS.get()) ? clicked.below() : clicked;
         BlockState manipulator = level.getBlockState(pos);
         return manipulator.is(GBlocks.NODE_MANIPULATOR.get()) && !manipulator.getValue(NodeManipulatorBlock.FORMED) ? pos : null;
     }
@@ -86,19 +86,22 @@ public final class ManipulatorForming {
      * pack test.
      */
     public static Result tryForm(ServerLevel level, ServerPlayer player, ItemStack wand, BlockPos manipulator) {
-        if (!ManipulatorPattern.unformedPresent(level, manipulator) || !(level.getBlockEntity(manipulator) instanceof NodeManipulatorEntity be)) {
+        // the focus on top decides the mode; the gate's pattern counts only with four ancient pedestals found by the scan (no eyes needed to form)
+        ManipulatorMode mode = ManipulatorMode.ofFocus(level.getBlockState(ManipulatorPattern.focus(manipulator)).getBlock());
+        if (mode == null || !ManipulatorPattern.unformedPresent(level, manipulator, mode)
+                || mode.needsPedestals() && PedestalScan.scan(level, manipulator, false).size() < PedestalScan.NEEDED
+                || !(level.getBlockEntity(manipulator) instanceof NodeManipulatorEntity be)) {
             return Result.NOT_APPLICABLE;
         }
-        if (!PlayerResearchAccess.of(player).hasCompleted(RESEARCH)) {
+        if (!PlayerResearchAccess.of(player).hasCompleted(mode.research)) {
             return Result.NO_RESEARCH;
         }
-        ManipulatorMode mode = ManipulatorMode.NODE_MANIPULATOR;
         Map<ResourceKey<IAspect>, Integer> cost = cost(mode);
         if (!VisCost.pay(wand, player, cost, true) || !VisCost.pay(wand, player, cost, false)) {
             player.displayClientMessage(Component.translatable("message.gadomancy.manipulator_no_vis", mode.formVis), true);
             return Result.NO_VIS;
         }
-        be.form(level);
+        be.form(level, mode);
         return Result.FORMED;
     }
 }

@@ -1,0 +1,63 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumaturge:recharge_pedestal"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:eldritch_eye"
+    },
+    {
+      "item": "thaumaturge:crystal_perditio"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "thaumaturge:crystal_perditio"
+    },
+    {
+      "item": "thaumaturge:eldritch_eye"
+    },
+    {
+      "item": "thaumaturge:crystal_perditio"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "thaumaturge:crystal_perditio"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 22
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 38
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 30
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 28
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 38
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "gadomancy:e_portal_creator",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "gadomancy:redirection_focus"
+  }
+}

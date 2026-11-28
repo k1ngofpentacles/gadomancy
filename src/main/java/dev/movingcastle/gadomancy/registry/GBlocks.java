@@ -167,6 +167,9 @@ public final class GBlocks {
             () -> new dev.movingcastle.gadomancy.manipulator.NodeManipulatorBlock(stone(3.0F, 25.0F)));
     public static final DeferredBlock<dev.movingcastle.gadomancy.manipulator.RandomizationFocusBlock> RANDOMIZATION_FOCUS = BLOCKS.register(
             "randomization_focus", () -> new dev.movingcastle.gadomancy.manipulator.RandomizationFocusBlock(stone(3.0F, 25.0F)));
+    /** G4-4: the gate's focus (stone machine meta 3). */
+    public static final DeferredBlock<dev.movingcastle.gadomancy.manipulator.RedirectionFocusBlock> REDIRECTION_FOCUS = BLOCKS.register(
+            "redirection_focus", () -> new dev.movingcastle.gadomancy.manipulator.RedirectionFocusBlock(stone(3.0F, 25.0F)));
     public static final DeferredBlock<dev.movingcastle.gadomancy.manipulator.ManipulatorPillarBlock> MANIPULATOR_PILLAR = BLOCKS.register(
             "manipulator_pillar", () -> new dev.movingcastle.gadomancy.manipulator.ManipulatorPillarBlock(stone(3.0F, 25.0F)));
     public static final DeferredBlock<dev.movingcastle.gadomancy.manipulator.ManipulatorPillarTopBlock> MANIPULATOR_PILLAR_TOP = BLOCKS.register(

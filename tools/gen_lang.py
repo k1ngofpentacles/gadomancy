@@ -253,6 +253,25 @@ L[f'research.{NS}.node_manipulator.stage_2'] = join(
     "Strike the manipulator or the focus with a wand holding 100 vis of each primal, and the pedestals and stones turn into pillars.",
     fix3(o('gadomancy.research_page.NODE_MANIPULATOR.6')))
 
+# ---------------------------------------------------------------- Gate of the Voidwalkers (G4-4)
+# Pages 1 (the abyss), 3 and 4 (the road, the focus), 6 (how to build it), 8 (the one passage) are the original's. Page 8's "return via the same portal will be
+# impossible" holds: the way back is the host's own return portal in the conquered maze. The forming line is the port's, and the page-6 wording
+# "a staff/wand containing at least 120 vis" is kept (it is the run's start level).
+L[f'block.{NS}.redirection_focus'] = o('tile.BlockStoneMachine.3.name')
+L[f'message.{NS}.gate_fizzle'] = 'The gate shudders and falls still: too many ways already stand open'
+L[f'research.{NS}.e_portal_creator.title'] = o('tc.research_name.GADOMANCY.E_PORTAL_CREATOR')
+L[f'research.{NS}.e_portal_creator.stage_0'] = join(o('tc.research_text.GADOMANCY.E_PORTAL_CREATOR'), fix3(o('gadomancy.research_page.E_PORTAL_CREATOR.1')))
+L[f'research.{NS}.e_portal_creator.stage_1'] = join(fix3(o('gadomancy.research_page.E_PORTAL_CREATOR.3')), fix3(o('gadomancy.research_page.E_PORTAL_CREATOR.4')))
+L[f'research.{NS}.e_portal_creator.stage_2'] = join(
+    "Forming: build the node manipulator as for the node manipulator, with the redirection focus in place of the randomization focus, and put four "
+    "ancient pedestals anywhere within 8 blocks of the manipulator, from 5 blocks below to 10 above, not two in the same column. Strike the "
+    "manipulator or the focus with a wand holding 150 vis of each primal. The pedestals are not drawn in the pattern.",
+    fix3(o('gadomancy.research_page.E_PORTAL_CREATOR.6')), fix3(o('gadomancy.research_page.E_PORTAL_CREATOR.8')))
+L[f'research.{NS}.ancient_stones.title'] = o('tc.research_name.GADOMANCY.ANCIENT_STONES')
+L[f'research.{NS}.ancient_stones.stage_0'] = join(o('tc.research_text.GADOMANCY.ANCIENT_STONES'), fix3(o('gadomancy.research_page.ANCIENT_STONES.1')))
+L[f'research.{NS}.ancient_stones.stage_1'] = ("Eight arcane stones around an eldritch eye, at the arcane workbench, make four ancient stones; arcane bricks in the "
+                                               "cauldron make an ancient pedestal.")
+
 # ---------------------------------------------------------------- Growing nodes (G4-3)
 # The original's pages (a fix3 spelling pass). Four are given when witnessed (research/GrowingResearch), the clue is bought. Text deviation (user, g4 Q2 c):
 # the code is the original's, and the few sentences that do not describe it (the Ethereal Essence item the host lacks, "only accepts pure aspects", "doesn't

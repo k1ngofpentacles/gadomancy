@@ -1,0 +1,28 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 12
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:stone_arcane_brick"
+  },
+  "research": {
+    "entry": "gadomancy:ancient_stones",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumaturge:pedestal_ancient"
+  }
+}

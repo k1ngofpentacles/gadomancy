@@ -80,6 +80,9 @@ public final class GItems {
     public static final DeferredItem<BlockItem> RANDOMIZATION_FOCUS = ITEMS.registerSimpleBlockItem("randomization_focus", GBlocks.RANDOMIZATION_FOCUS,
             new Item.Properties());
 
+    public static final DeferredItem<BlockItem> REDIRECTION_FOCUS = ITEMS.registerSimpleBlockItem("redirection_focus", GBlocks.REDIRECTION_FOCUS,
+            new Item.Properties());
+
     // ---------------------------------------------------------------- G3-E1: the essentia golem seals (placers of the seals in GSeals)
 
     public static final DeferredItem<ItemSealPlacer> SEAL_ESSENTIA_DRAW = ITEMS.register("seal_essentia_draw",

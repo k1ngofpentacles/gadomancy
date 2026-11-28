@@ -17,6 +17,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
@@ -130,12 +131,16 @@ public final class ManipulatorFx {
 
     /** Original {@code doRuneEffects}: twenty runes within half a block of the block's centre, 30 to 39 ticks, rising at one of three speeds. */
     private static void runes(Level level, BlockPos pos) {
+        runes(level, pos, RUNES);
+    }
+
+    private static void runes(Level level, BlockPos pos, int[] colors) {
         if (!(level instanceof ClientLevel)) {
             return;
         }
         RandomSource r = level.random;
         for (int i = 0; i < 20; i++) {
-            int c = RUNES[r.nextInt(RUNES.length)];
+            int c = colors[r.nextInt(colors.length)];
             float gravity = -0.01F - (r.nextBoolean() ? (r.nextBoolean() ? 0.02F : 0.01F) : 0.0F);
             ClientEffects.blockRunes(level, pos.getX() + offset(r), pos.getY() + offset(r), pos.getZ() + offset(r), (c >> 16 & 255) / 255.0F,
                     (c >> 8 & 255) / 255.0F, (c & 255) / 255.0F, r.nextInt(10) + 30, gravity);
@@ -155,6 +160,74 @@ public final class ManipulatorFx {
         return r.nextFloat() * (r.nextBoolean() ? 1.0F : -1.0F) / 2.0F;
     }
 
+    // ------------------------------------------------------------------ G4-4: the gate (the chief's look work)
+
+    /** The original's {@code RUNE_COLORS_BLUE} ({@code doRuneEffects} with colour flag 1). */
+    private static final int[] GATE_RUNES = {0x060956, 0x012578, 0x0C1556, 0x0100FF, 0x01018C};
+    /** TC4 bolt type 2: (0.1, 0.1, 0.6), additive. */
+    private static final int GATE_BOLT_COLOR = 0x1A1A99;
+
+    /** A pulse at {@code pos}, the manipulator or one of the gate's pedestals: twenty blue runes. Original {@code PacketStartAnimation} 3, flag 1. */
+    public static void gatePulse(Level level, BlockPos pos) {
+        runes(level, pos, GATE_RUNES);
+    }
+
+    /** A bolt from the node of the gate at {@code manipulator} to the tip of pillar {@code pillarIndex} (the same ends as {@link #bolt}). */
+    public static void gateBoltPillar(Level level, BlockPos manipulator, int pillarIndex) {
+        if (!(level instanceof ClientLevel) || pillarIndex < 0 || pillarIndex > 3) {
+            return;
+        }
+        Vec3 node = nodeOf(manipulator);
+        double dx = pillarIndex == 0 || pillarIndex == 3 ? 0.7 : -0.7;
+        double dz = pillarIndex <= 1 ? 0.7 : -0.7;
+        BeamManager.addBolt(new BoltInstance(node, node.add(dx, -0.6, dz), GATE_BOLT_COLOR, BOLT_WIDTH, null));
+    }
+
+    /**
+     * A bolt from the node of the gate at {@code manipulator} to the eye on the pedestal at {@code pedestal}, 1.5 above the pedestal's floor.
+     * The original's end height was {@code manipulator.y + 1.5 + (manipulator.y - pedestal.y)}: the same point for a pedestal level with the
+     * manipulator, mirrored the wrong way for one above or below it. Ported as intended (provisional: the user is asked).
+     */
+    public static void gateBoltPedestal(Level level, BlockPos manipulator, BlockPos pedestal) {
+        if (!(level instanceof ClientLevel)) {
+            return;
+        }
+        Vec3 eye = new Vec3(pedestal.getX() + 0.5, pedestal.getY() + 1.5, pedestal.getZ() + 0.5);
+        BeamManager.addBolt(new BoltInstance(nodeOf(manipulator), eye, GATE_BOLT_COLOR, BOLT_WIDTH, null));
+    }
+
+    /** The eye on the pedestal at {@code pedestal} was consumed: original {@code PacketStartAnimation} 4, the sparkles of {@link #result}. */
+    public static void gateEyes(Level level, BlockPos pedestal) {
+        result(level, pedestal);
+    }
+
+    /**
+     * The run ended with no labyrinth to open (ours, G4 Q6 a): the node coughs. A dozen puffs of smoke thrown outward and a few dim blue
+     * sparkles falling from it, once.
+     */
+    public static void gateFizzle(Level level, BlockPos manipulator) {
+        if (!(level instanceof ClientLevel)) {
+            return;
+        }
+        RandomSource r = level.random;
+        Vec3 node = nodeOf(manipulator);
+        for (int i = 0; i < 12; i++) {
+            double vx = (r.nextDouble() - 0.5) * 0.12;
+            double vz = (r.nextDouble() - 0.5) * 0.12;
+            level.addParticle(ParticleTypes.SMOKE, node.x + vx * 2.0, node.y + (r.nextDouble() - 0.5) * 0.3, node.z + vz * 2.0, vx,
+                    0.02 + r.nextDouble() * 0.04, vz);
+        }
+        for (int i = 0; i < 6; i++) {
+            ClientEffects.drawSimpleSparkle(level, r, node.x + (r.nextDouble() - 0.5) * 0.6, node.y + (r.nextDouble() - 0.5) * 0.6,
+                    node.z + (r.nextDouble() - 0.5) * 0.6, 0.0, 0.0, 0.0, 0.4F + r.nextFloat() * 0.2F, 0.1F, 0.1F, 0.6F, r.nextInt(6), 1.0F, 0.05F, 4);
+        }
+    }
+
+    /** The node's centre, two blocks over the manipulator. */
+    private static Vec3 nodeOf(BlockPos manipulator) {
+        return new Vec3(manipulator.getX() + 0.5, manipulator.getY() + 2.5, manipulator.getZ() + 0.5);
+    }
+
     /** Client side of {@link ManipulatorFxPayload}. */
     public static void handle(ManipulatorFxPayload payload) {
         Level level = Minecraft.getInstance().level;
@@ -171,6 +244,11 @@ public final class ManipulatorFx {
             case ManipulatorFxPayload.BOLT -> bolt(level, payload.pos(), payload.arg());
             case ManipulatorFxPayload.RESULT -> result(level, payload.pos());
             case ManipulatorFxPayload.FORMED -> formed(level, payload.pos());
+            case ManipulatorFxPayload.GATE_PULSE -> gatePulse(level, payload.pos());
+            case ManipulatorFxPayload.GATE_BOLT_PILLAR -> gateBoltPillar(level, payload.pos(), payload.arg());
+            case ManipulatorFxPayload.GATE_BOLT_PEDESTAL -> gateBoltPedestal(level, payload.pos(), payload.other());
+            case ManipulatorFxPayload.GATE_EYES -> gateEyes(level, payload.pos());
+            case ManipulatorFxPayload.GATE_FIZZLE -> gateFizzle(level, payload.pos());
             default -> {
             }
         }

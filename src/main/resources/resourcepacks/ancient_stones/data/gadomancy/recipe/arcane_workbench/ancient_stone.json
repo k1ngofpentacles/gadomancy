@@ -1,0 +1,35 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    "SSS",
+    "SES",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "thaumaturge:stone_arcane"
+    },
+    "E": {
+      "item": "thaumaturge:eldritch_eye"
+    }
+  },
+  "vis": 24,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 1
+    }
+  ],
+  "research": {
+    "entry": "gadomancy:ancient_stones",
+    "stage": 1
+  },
+  "result": {
+    "count": 4,
+    "id": "thaumaturge:stone_ancient"
+  }
+}

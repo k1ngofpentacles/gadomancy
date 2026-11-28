@@ -2,6 +2,9 @@
 
 Source: Gadomancy 1.0.7.3 (1.7.10, LGPL, Makeo and the Gadomancy team). Design: `docs/design/g1-design.md` (workspace).
 
+**The port is complete (2026-11-28):** G1-G5 and G6-1 (0.16.0). What was not ported, and why, is under "Not ported" at the end.
+Untested in game: everything from 0.5.0 on (QA chapter `qa_gadomancy`).
+
 ## G1-1: skeleton and the Aura Core move (0.1.0)
 
 | Area | Status | Notes |
@@ -373,3 +376,30 @@ Brief `docs/agents/briefs/g5-4.md` (workspace); builder notes `docs/agents/retro
 ## G6-1: Jade lines (0.16.0)
 
 Built, untested in game. Optional Jade plugin (`compat/jade/GadomancyJadePlugin`, `@WailaPlugin`; the only code that touches Jade; text and data helpers in Jade-free `compat/JadeLines`): the Infusion Claw body line "Owner: <name>" and the mirrored jar line "Network: <name>" (standing and sticky mirrored jars). Both data go through Jade server data (no packet of ours). One toggle each in Jade config (`gadomancy:infusion_claw`, `gadomancy:mirrored_jar`), on by default. Jade is an optional dependency (compile-only jar in `libs/`). Tests: `GadomancyJadeTests` (batch `gadomancy_jade`).
+
+### G6-1 fidelity (checked against the original's `integration/waila/` at the cluster F close-out, 2026-11-28)
+
+- Same lang keys and text as the original (`gadomancy.info.InfusionClaw.waila` "§7Owner:" + " " + name; `gadomancy.lore.remotejar` "§7Network: %s"
+  with the two-word `generateName`), same conditions (claw: an owner is set; jar: a network id is set). The original registered the jar line on
+  the remote jar block and its sticky provider forwarded to it, so the sticky mirrored jar showed it too: ours registers on `GadoJarBlock` (both).
+- New: one Jade toggle per line (Jade's config; Waila had none for these). The original's other two providers (sticky jar forwarding, golem
+  mod name) are covered by the host's Jade plugin and Jade itself (`docs/agents/retro/gf-facts.md` section 7). No deviation in text or conditions.
+
+## Not ported (cluster F, decided by the user 2026-11-28)
+
+Facts with anchors: `docs/agents/retro/gf-facts.md` (workspace); decisions `docs/design/gf-decisions.md` (Q1-Q4 a). None of these is a
+deviation from the original's shipped behaviour: each was unreachable, a stub, a save migration or without a target on 1.21.1.
+
+| Item (original) | Reason | Notes |
+|---|---|---|
+| Transformation focus ("[WIP] Wand Focus: Transformation") | **stub** | Registered but hidden; no recipe, no research; empty use tick. Unused client code shows the intent (the player takes on a golem's body); no caller, packets unregistered, no server side. Q1 a. Intent recorded for after the port: `docs/design/post-port-notes.md` section 3 |
+| Elements of Light and Fire ("[WIP]") | **stub** (names only) | Two lang lines; no enum value, effect, texture, recipe or research. Q1 a. The Element of Darkness is ported (G3-3) |
+| AI Shutdown ("Ai Shutdown (WIP)", stone machine meta 5) | **unreachable** | No tile created, not in the tab, recipe and research fields never assigned, renderer unbound; the tile's logic (perditio-fed AI freeze in a 7x3x7 box) was written. Q2 a. Idea handed to the chief for the efficiency and ecology/husbandry work: `post-port-notes.md` section 4 |
+| Old familiar ("Ethereal Familiar (Deprecated)") | **save migration** | Gave an earlier release's ingredients back when crafted. No 1.7.10 save reaches 1.21.1; no migrations before launch. Q4 a. The current familiar is ported (G5) |
+| Creative node (`nodePlacer`) | **no target** (host has it) | Debug tool; the host's Creative Node Placer and pick-block on a node cover it. Q4 a |
+| Fake mod icon, fake golem placer / shield | **display only** | Creative-tab and research icons; our tab and the Golemic Shielding entry have their own icons |
+| Fake loot bag | ported | The packager's disguised output (G3-2) |
+| Waila integration | ported as Jade (G6-1) | Claw owner and mirrored jar network lines; the other two providers are covered by the host's Jade plugin. Q3 a |
+| Mystcraft integration | **no target** | Vetoed Mystcraft links into and out of the Outer Lands; no Mystcraft on 1.21.1. Note for the planned Immersive Portals work (can a portal reach the host labyrinth?): `post-port-notes.md` section 5 |
+| Horizons golem integration | **no target** | Drew Gadomancy golem types and cores on Horizons' animated golems; our powder golems take no seals or cores and Gadomancy adds no golem types. The claw's vat target is Horizons' open item (`ClawTargets.register`, g3 Q10 a) |
+| Obsidian golem | **unreachable** | In the code, never registered in 1.0.7.3 (scope doc, cluster B) |

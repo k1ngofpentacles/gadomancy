@@ -295,3 +295,19 @@ Brief `docs/agents/briefs/g5-2.md`; builder notes `docs/agents/retro/g5-2-notes.
 - Q4 a: the base centre is a Fancy Amulet that carries runic shielding (the original's Amulet of Runic Shielding has no host item).
 - The original's "any one of the four elements" is shown as a locked entry with a message once the base is done (the original hid the entry until one element was done); the rule itself is the same.
 - Text (Q1 a): the familiar's pages reworded to the code as built; the original lang file is untouched.
+
+## G5-3: Thaumic Sight (built on 0.15.0, not deployed)
+
+Brief `docs/agents/briefs/g5-3.md` (workspace); builder notes `docs/agents/retro/g5-3-notes.md`. Decision Q7 a (`docs/design/g5-decisions.md`).
+
+- **Enchantment** `gadomancy:thaumic_sight`: a data enchantment (`data/gadomancy/enchantment/thaumic_sight.json`, generator `tools/gen_g5_sight.py`): head armour, level 1, weight 1, cost 15 to 65, anvil cost 8, no effects, in no vanilla enchantment tag (not from the table, loot, villagers or mob equipment).
+- **Recipe** `gadomancy:infusion_enchantment/thaumic_sight` (`sight/ThaumicSightRecipe`, serializer `gadomancy:thaumic_sight_infusion`, reported in the host's enchantment infusion type): centre any head armour without it, goggles of revealing + 2 salis mundus, sensus 16 + praecantatio 8, instability 2 (TC4 4), gated on `REVEALER`. Costs and the warp roll scale with the helmet's other enchantments as the host's own enchantment infusions do.
+- **Reveal** `mixin/GogglesAccessMixin` (required, common): HEAD of the host's `GogglesAccess.isRevealing(ItemStack)` returns true for a stack carrying Thaumic Sight, so every host reveal sees it, in the head slot and in any Curios slot. On the host-update watch list.
+- **Research** `REVEALER` at (1, 3) (the original's cell), parents `thaumaturge:infusion_enchantment` and `thaumaturge:unlock_artifice` (the entry that hands out the goggles), complexity 1, hidden; icon the plain goggles (the host's icon format takes no components, so no glint).
+- Tests `GadomancyGearTests` `gear_sight_*` (batch `gadomancy_gear`).
+
+### G5-3 deviations from the original
+
+- The reveal reaches every host reveal (node render, vis relay, rifts, goggles readouts, aura HUD, Jade); the original only substituted the goggles for the node render.
+- The research parent is the host's `unlock_artifice` (the goggles recipe's gate), not a separate goggles entry.
+- Text: page 1 corrected ("any helmet") and reworded to the build (also in a Curios head slot); the original lang file is untouched.

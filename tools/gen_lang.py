@@ -361,6 +361,18 @@ for name, (tc, text, cost) in FAMILIAR_PAGES.items():
     L[f'research.{NS}.familiar_{name}.stage_1'] = MSG_RECIPE
 L[f'message.{NS}.familiar_any_element'] = 'Needs one of the four elemental upgrades first: Lightning Impact, Flash Burn, Corrosive Venom or Enervation'
 
+# ---------------------------------------------------------------- Thaumic Sight (G5-3)
+# Title, subtitle and the name of the enchantment from the original; page 1 adapted to what the build does (any head armour, also one worn in a Curios
+# head slot; the original text's "ant helmet" typo corrected). The original lang file stays untouched.
+L[f'enchantment.{NS}.thaumic_sight'] = o('gadomancy.enchantment.revealer')
+L[f'research.{NS}.revealer.title'] = o('tc.research_name.GADOMANCY.REVEALER')
+L[f'research.{NS}.revealer.stage_0'] = join(o('tc.research_text.GADOMANCY.REVEALER'),
+    'After extensively studying the Goggles of Revealing, you have devised an enchantment that can give any helmet the same properties.<BR>'
+    'This enchantment lets the wearer of any head armour, also one worn in a head curio slot, see what the goggles show: aura nodes and the amounts '
+    'of essentia in jars. It does not give the vis discount of the goggles though.')
+L[f'research.{NS}.revealer.stage_1'] = ('The enchantment is placed by infusion: the helmet stands at the centre, with the Goggles of Revealing and two '
+    'Salis Mundus around it. It cannot be found in the enchanting table, in loot or from a villager, and a helmet takes it only once.')
+
 out = f'src/main/resources/assets/{NS}/lang/en_us.json'
 os.makedirs(os.path.dirname(out), exist_ok=True)
 json.dump(dict(sorted(L.items())), open(out, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)

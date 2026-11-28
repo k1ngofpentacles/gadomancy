@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "dev.movingcastle.gadomancy.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["CreeperAccessor", "ExplosionAccessor","InfusionMatrixAccessor"],
+  "mixins": ["CreeperAccessor", "ExplosionAccessor","InfusionMatrixAccessor", "GogglesAccessMixin"],
   "injectors": { "defaultRequire": 1 }
 }

@@ -19,6 +19,10 @@ public final class GRecipes {
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<dev.movingcastle.gadomancy.familiar.FamiliarInfusionRecipe>> FAMILIAR_INFUSION =
             SERIALIZERS.register("familiar_infusion", () -> dev.movingcastle.gadomancy.familiar.FamiliarInfusionRecipe.SERIALIZER);
 
+    /** {@code gadomancy:thaumic_sight_infusion}: the Thaumic Sight infusion enchantment (G5-3), reported in the host's infusion-enchantment type. */
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<dev.movingcastle.gadomancy.sight.ThaumicSightRecipe>> THAUMIC_SIGHT =
+            SERIALIZERS.register("thaumic_sight_infusion", () -> dev.movingcastle.gadomancy.sight.ThaumicSightRecipe.SERIALIZER);
+
     private GRecipes() {
     }
 }

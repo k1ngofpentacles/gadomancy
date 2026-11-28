@@ -1,0 +1,45 @@
+{
+  "category": "gadomancy:gadomancy",
+  "name": "research.gadomancy.revealer.title",
+  "parents": [
+    "thaumaturge:infusion_enchantment",
+    "thaumaturge:unlock_artifice"
+  ],
+  "column": 1,
+  "row": 3,
+  "icons": [
+    "thaumaturge:goggles_revealing"
+  ],
+  "stages": [
+    {
+      "text": "research.gadomancy.revealer.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "gadomancy:gadomancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.gadomancy.revealer.stage_1",
+      "recipes": [
+        "gadomancy:infusion_enchantment/thaumic_sight"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

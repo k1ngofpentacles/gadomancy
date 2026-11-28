@@ -1,0 +1,32 @@
+{
+  "type": "gadomancy:thaumic_sight_infusion",
+  "components": [
+    {
+      "item": "thaumaturge:goggles_revealing"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 8
+    }
+  ],
+  "display_catalyst": {
+    "item": "minecraft:iron_helmet"
+  },
+  "instability": 2,
+  "research": {
+    "entry": "gadomancy:revealer",
+    "stage": 1
+  }
+}

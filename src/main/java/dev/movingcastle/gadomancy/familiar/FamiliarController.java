@@ -262,7 +262,7 @@ public final class FamiliarController {
                 for (LivingEntity target : targets) {
                     target.addEffect(new MobEffectInstance(MobEffects.POISON, 20 * 30, amplifier));
                     if (level == 3) {
-                        target.addEffect(new MobEffectInstance(MobEffects.WITHER, 20 * 60 * 2, 3));
+                        target.addEffect(new MobEffectInstance(MobEffects.HUNGER, 20 * 60 * 2, 3));
                     }
                 }
             }

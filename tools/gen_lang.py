@@ -348,7 +348,7 @@ FAMILIAR_PAGES = {
              'Consumes 0.04 Ignis and 0.02 Ordo vis per strike and level.'),
     'poison': ('POISON', 'A Familiar with this upgrade will inject a large dose of highly concentrated venom into its victims in addition to its '
                'damage, inflicting severe poisoning on any hostile creature it strikes, and it reaches a little further. At the third level the '
-               'poison is joined by a withering.', 'Consumes additionally 0.03 Aqua and 0.04 Perditio vis per strike and level.'),
+               'poison is joined by a ravenous hunger.', 'Consumes additionally 0.03 Aqua and 0.04 Perditio vis per strike and level.'),
     'weakness': ('WEAKNESS', 'This upgrade weakens the familiar\'s sparks and gives it the ability to suddenly drain large amounts of energy from '
                  'targets. Enemies that are struck by Enervation familiars will become weak, lethargic, and very, very manageable with a plain '
                  'old sword. At the third level it strikes three foes at once.', 'Consumes 0.03 Terra and 0.03 Perditio vis per strike and level.'),

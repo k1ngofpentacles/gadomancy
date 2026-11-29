@@ -270,7 +270,7 @@ Brief `docs/agents/briefs/g4-4-gate.md`; builder notes `docs/agents/retro/g4-4-n
 Brief `docs/agents/briefs/g5-1.md`; builder notes `docs/agents/retro/g5-1-notes.md` (workspace). Decisions `docs/design/g5-decisions.md` (user, 2026-11-27: Q2 b, Q5 b, Q6 b).
 
 - **Item** `gadomancy:ethereal_familiar` (stack 1, EPIC): a Curios necklace; the aspect and the augment levels are the components `familiar_aspect` and `familiar_augments`; `FamiliarAugment` (seven augments, costs per level, conflicts, element precondition, `canAdd` for G5-2's recipe). Equipping needs the research `gadomancy:ethereal_familiar` (the entry itself comes with G5-2); unequipping is always allowed. The tooltip shows the aspect and the augments (Roman numerals) under Shift. The creative tab lists the original's five variants.
-- **Combat** (`FamiliarController`, the original's `FamiliarController.java:47-317`): one controller per wearer, driven from `curioTick` on the server for the wearer's first familiar only. Range cube, 32-tick cooldown, 1.0 damage and the per-level numbers as the original; the elements (knock-back, fire, poison and wither, weakness and slowness), Enervation III strikes three; vis from the wands in the main inventory (last slot down), checked before an attack and paid one hit in three, creative pays nothing, a plain familiar never pays. The placeholder bolt and zap use the host's own effect and sound; the wisp and the bolt's origin are the chief's look work.
+- **Combat** (`FamiliarController`, the original's `FamiliarController.java:47-317`): one controller per wearer, driven from `curioTick` on the server for the wearer's first familiar only. Range cube, 32-tick cooldown, 1.0 damage and the per-level numbers as the original; the elements (knock-back, fire, poison and hunger (Wither until 0.16.3, fixed after the Oculifelis port audit), weakness and slowness), Enervation III strikes three; vis from the wands in the main inventory (last slot down), checked before an attack and paid one hit in three, creative pays nothing, a plain familiar never pays. The placeholder bolt and zap use the host's own effect and sound; the wisp and the bolt's origin are the chief's look work.
 - **Runic shielding (Q5 b)**: excluded by data: the familiar is not in the `curios:necklace` tag (which the host's `runic_shieldable` holds) and a Curios slot validator (`data/gadomancy/curios/slots/necklace.json`, `gadomancy:familiar`) admits it to the necklace slot. No mixin. On the host-update watch list (a host change to how the tag is read, or to Curios' slot validators).
 - Curios is now a required dependency (`[9.5.1,)`).
 - Tests `GadomancyGearTests` (batch `gadomancy_gear` and `gadomancy_gear_*`), generator `tools/gen_g5_familiar.py`. Not testable headless: the tooltip (client), the look. QA checks `familiar_attack`, `familiar_upkeep`, `familiar_elements`, `familiar_upgrades`.
@@ -423,6 +423,18 @@ deviation from the original's shipped behaviour: each was unreachable, a stub, a
 - **Metadata and repo:** the `neoforge.mods.toml` description lists the whole port. `.gitignore` covers `CLAUDE.md`, `.claude/` and `__pycache__/`, and the tracked `.pyc` is untracked.
 - **Kept as the original, noted:** any player can open an owned Infusion Claw's menu, toggle its lock and swap its wand (original `BlockInfusionClaw` has no owner check; audit A1). These stay too, since fixing them would change behaviour: the active emitter's every-tick creeper fuse reset (B2: a slower reset would replay the creeper's hiss), the formed condenser's every-tick vortex (B3, as the original), and the familiar's per-tick Curios slot check (B7, a few slot reads).
 - **Needs in-game testing:** nothing new beyond the QA chapter's pylon checks (a crystal thrown near an idle pylon is pulled and caught).
+
+## Familiar poison fix (0.16.3, 2026-11-28)
+
+- **Corrosive Venom III applied the wrong second effect (fidelity fix, found by the Oculifelis port audit,
+  `docs/audits/oculifelis-comparison.md` in the workspace):** level 3 now adds **Hunger IV** (amplifier 3, 2 minutes), as the original
+  (`FamiliarController.java:194`, `Potion.field_76438_s` = hunger in MCP 1.7.10). 0.15.0 to 0.16.2 applied Wither IV, a large balance
+  difference. The research page's "joined by a withering" (our own added sentence; the original's page does not mention level 3) now
+  reads "joined by a ravenous hunger". Test `gear_element_effects` asserts Hunger at level 3 and no Wither at any level.
+- **Re-checked against the original, all match:** shock knock-back (`normalize / 2 x 0.8 x level`, upward only, on a coin flip), fire
+  (`14 x 2^level` seconds; level 3 Sun Scorned III for 1 minute, the host's `SUN_SCORNED` for Thaumcraft's `potionSunScornedID`), poison
+  (`field_76436_u` Poison 30 s, amplifier 1 from level 2), weakness (`field_76437_t` Weakness + `field_76421_d` Slowness 30 s, amplifier 1
+  at level 3).
 
 ## Audio pass (launch sweep step 3, 2026-11-28; no code change)
 

@@ -7,6 +7,8 @@ issueTrackerURL = "https://github.com/k1ngofpentacles/gadomancy/issues"
 modId = "gadomancy"
 version = "${file.jarVersion}"
 displayName = "Gadomancy"
+# Adds the GADOMANCY_SACRED item rarity (the original's gold "Sacred").
+enumExtensions = "META-INF/enumextensions.json"
 displayURL = "https://github.com/k1ngofpentacles/gadomancy"
 authors = "Makeo and the Gadomancy team (original), k1ngofpentacles (port)"
 credits = "Port of Makeo's Gadomancy (LGPL), never to be monetised. Built for Thaumaturge by Leclowndu93150 and contributors; not affiliated with or endorsed by any of them."

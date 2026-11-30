@@ -18,11 +18,11 @@ public final class GItems {
 
     /** Moved from Concilium's phase 6c; the type is the {@code core_type} component, blank when absent. */
     public static final DeferredItem<AuraCore> AURA_CORE = ITEMS.register("aura_core",
-            () -> new AuraCore(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)
+            () -> new AuraCore(new Item.Properties().stacksTo(1).rarity(GRarity.SACRED.getValue())
                     .component(GDataComponents.CORE_TYPE.get(), AuraCore.Type.BLANK)));
 
     public static final DeferredItem<BlockItem> AURA_PYLON = ITEMS.registerSimpleBlockItem("aura_pylon", GBlocks.AURA_PYLON,
-            new Item.Properties().rarity(Rarity.RARE));
+            new Item.Properties().rarity(GRarity.SACRED.getValue()));
     public static final DeferredItem<BlockItem> PYLON_PEAK = ITEMS.registerSimpleBlockItem("pylon_peak", GBlocks.PYLON_PEAK,
             new Item.Properties().rarity(Rarity.RARE));
 
@@ -93,7 +93,7 @@ public final class GItems {
     // ---------------------------------------------------------------- G3-3: the Essentia Condenser and the Element of Darkness
 
     public static final DeferredItem<BlockItem> ESSENTIA_CONDENSER = ITEMS.registerSimpleBlockItem("essentia_condenser", GBlocks.ESSENTIA_CONDENSER,
-            new Item.Properties());
+            new Item.Properties().rarity(GRarity.SACRED.getValue()));
     public static final DeferredItem<dev.movingcastle.gadomancy.item.ElementOfDarknessItem> ELEMENT_OF_DARKNESS = ITEMS.register("element_of_darkness",
             () -> new dev.movingcastle.gadomancy.item.ElementOfDarknessItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
 
@@ -102,13 +102,13 @@ public final class GItems {
     public static final DeferredItem<BlockItem> INFUSION_CLAW = ITEMS.registerSimpleBlockItem("infusion_claw", GBlocks.INFUSION_CLAW,
             new Item.Properties());
     public static final DeferredItem<dev.movingcastle.gadomancy.book.KnowledgeBookItem> KNOWLEDGE_BOOK = ITEMS.register("knowledge_book",
-            () -> new dev.movingcastle.gadomancy.book.KnowledgeBookItem(GBlocks.KNOWLEDGE_BOOK.get(), new Item.Properties().rarity(Rarity.UNCOMMON)));
+            () -> new dev.movingcastle.gadomancy.book.KnowledgeBookItem(GBlocks.KNOWLEDGE_BOOK.get(), new Item.Properties().rarity(GRarity.SACRED.getValue())));
 
     // ---------------------------------------------------------------- G5-1: the Ethereal Familiar
 
     /** A Curios necklace (the original's amulet bauble); the aspect and the augments are the {@code familiar_aspect} and {@code familiar_augments} components. */
     public static final DeferredItem<dev.movingcastle.gadomancy.familiar.EtherealFamiliarItem> ETHEREAL_FAMILIAR = ITEMS.register("ethereal_familiar",
-            () -> new dev.movingcastle.gadomancy.familiar.EtherealFamiliarItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+            () -> new dev.movingcastle.gadomancy.familiar.EtherealFamiliarItem(new Item.Properties().stacksTo(1).rarity(GRarity.SACRED.getValue())));
 
     /** Items kept out of the creative tab. */
     public static boolean hidden(Object item) {

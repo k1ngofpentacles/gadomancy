@@ -150,15 +150,30 @@ public final class ArmorDisguiseRecipe implements InfusionJobRecipe {
 
     @Override
     public Ingredient catalyst() {
-        return displayCentre;
+        DisguisePicks.Pick pick = displayPick();
+        return pick == null ? displayCentre : single(pick.centre());
     }
 
     /** The four components and the display disguise (the book draws five pedestals). */
     @Override
     public List<Ingredient> components() {
         List<Ingredient> out = new ArrayList<>(parts);
-        out.add(displayDisguise);
+        DisguisePicks.Pick pick = displayPick();
+        out.add(pick == null ? displayDisguise : single(pick.disguise()));
         return out;
+    }
+
+    /**
+     * The book page's pick of this second (original {@code InfusionVisualDisguiseArmor}): only on the client render thread, the same pick for
+     * catalyst, fifth component and result within a second; null everywhere else (the fixed example below).
+     */
+    @Nullable
+    private DisguisePicks.Pick displayPick() {
+        return DisguisePicks.display(Disguise.isInvisibilityPotion(first(displayDisguise)));
+    }
+
+    private static Ingredient single(ItemStack stack) {
+        return net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(false, stack);
     }
 
     @Override
@@ -174,6 +189,12 @@ public final class ArmorDisguiseRecipe implements InfusionJobRecipe {
     /** The display result: the display centre carrying the display disguise (transparent for a potion). */
     @Override
     public ItemStack resultItem() {
+        DisguisePicks.Pick pick = displayPick();
+        if (pick != null) {
+            ItemStack shown = pick.centre().copy();
+            shown.set(GDataComponents.DISGUISE.get(), Disguise.from(pick.disguise()));
+            return shown;
+        }
         ItemStack centre = first(displayCentre);
         ItemStack disguise = first(displayDisguise);
         if (!centre.isEmpty() && !disguise.isEmpty()) {

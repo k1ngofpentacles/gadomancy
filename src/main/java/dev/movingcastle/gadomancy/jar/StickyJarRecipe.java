@@ -10,6 +10,7 @@ import com.leclowndu93150.thaumaturge.content.recipe.workbench.ArcaneShapedRecip
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dev.movingcastle.gadomancy.DisplayHooks;
 import dev.movingcastle.gadomancy.registry.GDataComponents;
 import java.util.Optional;
 import net.minecraft.core.HolderLookup;
@@ -60,6 +61,32 @@ public final class StickyJarRecipe extends ArcaneShapedCraftingRecipe {
     @Override
     public RecipeSerializer<StickyJarRecipe> getSerializer() {
         return SERIALIZER;
+    }
+
+    /**
+     * The book page's output (original {@code RecipeVisualStickyJar}, Gadomancy 1.7.10, LGPL, credit Makeo and the Gadomancy team): the sticky
+     * twin of the jar the grid shows this second. The host's page draws the jar cell with {@code pickRotating(cycle, counter)} = item
+     * {@code floorMod(counter + wallSecond, size)}; the jar is grid cell 0, counter 0. Pure so a test can call it.
+     */
+    public static ItemStack displayOutput(java.util.List<ItemStack> jars, long second) {
+        ItemStack out = jars.get((int) Math.floorMod(second, (long) jars.size())).copyWithCount(1);
+        out.set(GDataComponents.STICKY.get(), Unit.INSTANCE);
+        return out;
+    }
+
+    /** Only on the client render thread, and only while the jar cell has a rotation; every other caller (crafting, the server) gets the fixed result. */
+    @Override
+    public ItemStack getResultItem(HolderLookup.Provider registries) {
+        if (DisplayHooks.onRenderThread()) {
+            var ingredients = getIngredients();
+            if (!ingredients.isEmpty()) {
+                java.util.List<ItemStack> jars = java.util.List.of(ingredients.get(0).getItems());
+                if (!jars.isEmpty()) {
+                    return displayOutput(jars, System.currentTimeMillis() / 1000L);
+                }
+            }
+        }
+        return super.getResultItem(registries);
     }
 
     @Override

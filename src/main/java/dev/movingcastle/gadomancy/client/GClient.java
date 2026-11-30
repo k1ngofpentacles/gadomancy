@@ -137,6 +137,11 @@ public final class GClient {
     public static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> ItemProperties.register(GItems.AURA_CORE.get(), Gadomancy.id("blank"),
                 (stack, level, entity, seed) -> AuraCore.type(stack).isBlank() ? 1.0F : 0.0F));
+        // GP4: the two book-display recipes answer a display value on the render thread only; the armour pages' pick comes from DisguiseDisplay.
+        event.enqueueWork(() -> {
+            dev.movingcastle.gadomancy.DisplayHooks.setRenderThreadTest(com.mojang.blaze3d.systems.RenderSystem::isOnRenderThread);
+            DisguiseDisplay.register();
+        });
         // G5-2: the worn familiar (Curios renderer on every rendered wearer).
         event.enqueueWork(() -> top.theillusivec4.curios.api.client.CuriosRendererRegistry.register(GItems.ETHEREAL_FAMILIAR.get(), FamiliarRenderer::new));
     }

@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/world/item/Rarity",
+      "name": "GADOMANCY_SACRED",
+      "constructor": "(ILjava/lang/String;Ljava/util/function/UnaryOperator;)V",
+      "parameters": {
+        "class": "dev/movingcastle/gadomancy/registry/GRarity",
+        "field": "SACRED"
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 Source: Gadomancy 1.0.7.3 (1.7.10, LGPL, Makeo and the Gadomancy team). Design: `docs/design/g1-design.md` (workspace).
 
-**The port is complete (2026-11-28):** G1-G5 and G6-1 (0.16.0). What was not ported, and why, is under "Not ported" at the end.
+**The port is complete (2026-11-28):** G1-G5 and G6-1 (0.16.0); GP4 (0.17.0, 2026-11-30) closed the last small gaps. What was not ported, and why, is under "Not ported" at the end.
 Untested in game: everything from 0.5.0 on (QA chapter `qa_gadomancy`).
 
 ## G1-1: skeleton and the Aura Core move (0.1.0)
@@ -442,3 +442,13 @@ deviation from the original's shipped behaviour: each was unreachable, a stub, a
 - **Bodyguard golem teleport (n/a): truly unported.** The original plays `mob.endermen.portal` in `BodyguardGolemCore` when the golem teleports to its owner; the Bodyguard core is not built (G2 Q6, user: information-only entry).
 - **Ours-only sounds (n/a): no original moment.** Aura core resonate (`AuraCoreEntity`), node manipulator pickups (`NodeManipulatorBlock`), essentia draw pickup (`EssentiaDrawBehavior`), runic shield (`RunicGolemShield`) are our additions on vanilla or host events; the original's `GolemUpgradeRunicShield` plays nothing.
 - **QA:** the Gate check (`gate_of_the_voidwalkers`) now expects the portal's moan as it opens and about every 12 seconds (no new check: no new feature).
+
+## GP4: port-finish gaps (0.17.0, 2026-11-30)
+
+Scope: the user's P4 "port them all 1:1" (workspace `docs/design/port-finish-decisions.md`); decisions `docs/design/gp4-decisions.md` (Q1-Q3 a); facts `docs/agents/retro/gp4-facts-a.md`, `-b.md`; builder notes `gp4-claw-notes.md`, `gp4-visual-notes.md`, `gp4-small-notes.md`.
+
+- **Claw factories** (original `RegisteredBlocks.java:165-171`; reverses G3 Q5 a): `claw/SalisClawTarget`, registered after the matrix. A vanilla bookshelf or an empty cauldron under the claw is turned into a Thaumonomicon (dropped) or a crucible by the host's salis mundus dust-trigger recipe, run with a fresh salis stack that is never spent; no vis, comparator 0, no instability (the original's default `ClickBehavior`); gated on the owner's research as the host gates it (`gotdream`, `unlock_alchemy`). Mechanism deviation (the host has no wand trigger for these blocks): salis mundus's transformation in place of TC4's wand trigger, Q1 a. The claw page's last sentence is back (`tools/gen_lang.py` `CLAW_DROPPED`). Tests `claw_turns_a_bookshelf_into_a_thaumonomicon`, `claw_turns_an_empty_cauldron_into_a_crucible`, `claw_does_nothing_without_the_owners_research`.
+- **Visual recipes** (original `RecipeVisualStickyJar`, `InfusionVisualDisguiseArmor`): display only, on the render thread only (`DisplayHooks`, set in `GClient.clientSetup`); matching and crafting unchanged. Sticky page: the output is the sticky twin of the jar the page shows that second (`StickyJarRecipe.getResultItem`). Disguise pages: `disguise/DisguisePicks` (pure) + `client/DisguiseDisplay` (armour list built once, research filter = the original's `canSee` through the host's recipe gates, one pick per second); the transparent page cycles the four invisibility potions. Display deviations: the pick loop is bounded (64 tries, then the fixed example; the original could loop for ever); the armour list is default stacks of every armour item (the original took creative-tab variants); other client readers of the sticky recipe's `getResultItem` (JEI) also see the rotating twin. Tests in `GadomancyDisplayPickTests` (4).
+- **Sacred rarity** (original `RegisteredItems.java:39`, Q2 a): `registry/GRarity.SACRED` through NeoForge's enum extension (`META-INF/enumextensions.json`, `GADOMANCY_SACRED`), gold, on the Aura Core, Aura Pylon, Essentia Condenser, Book of Knowledge and Ethereal Familiar. **Watch:** the `Rarity` extension constructor `(int, String, UnaryOperator<Style>)` on every NeoForge update.
+- **Research** (Q3 a): Bodyguard core gains the host parents `elemental_tools` and `boots_traveller` (original ELEMENTALSWORD, BOOTSTRAVELLER). The original's other pseudo and virtual nodes already map to host parents or to the nearest host entries; no copy entries (the host has no stub entry). Test `sacred_rarity_and_bodyguard_parents`.
+- **Fake loot bag:** already ported as the packager's disguised output (G3-2); the cluster F record conflict was a stale note.

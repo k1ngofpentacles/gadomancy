@@ -223,11 +223,11 @@ L[f'{NS}.info.InfusionClaw.owner'] = o('gadomancy.info.InfusionClaw.owner')
 L[f'{NS}.info.InfusionClaw.lock'] = o('gadomancy.info.InfusionClaw.lock')
 L[f'research.{NS}.infusion_claw.title'] = o('tc.research_name.GADOMANCY.INFUSIONCLAW')
 L[f'research.{NS}.infusion_claw.stage_0'] = join(o('tc.research_text.GADOMANCY.INFUSIONCLAW'), fix3(o('gadomancy.research_page.INFUSIONCLAW.1')))
-# The last sentence of page 2 (Thaumonomicons and Crucibles) is dropped (user, g3 Q5 a: the claw clicks the infusion matrix only, so the
-# sentence would promise targets this build does not have).
+# The last sentence of page 2 (Thaumonomicons and Crucibles) is back (user, gp4 Q1 a: the claw's click turns a bookshelf and an empty
+# cauldron into a Thaumonomicon and a crucible again, free; g3 Q5 a had dropped it).
 page2 = fix3(o('gadomancy.research_page.INFUSIONCLAW.2'))
 assert CLAW_DROPPED in page2, 'claw page 2 changed'
-L[f'research.{NS}.infusion_claw.stage_1'] = page2[:page2.index(CLAW_DROPPED)].rstrip()
+L[f'research.{NS}.infusion_claw.stage_1'] = page2
 L[f'block.{NS}.knowledge_book'] = o('tile.BlockKnowledgeBook.name')
 L[f'research.{NS}.knowledge_book.title'] = o('tc.research_name.GADOMANCY.KNOWLEDGE_BOOK')
 L[f'research.{NS}.knowledge_book.locked'] = 'You have not yet held a core attuned to order'

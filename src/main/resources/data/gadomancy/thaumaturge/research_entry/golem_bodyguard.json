@@ -3,7 +3,9 @@
   "name": "research.gadomancy.golem_bodyguard.title",
   "parents": [
     "thaumaturge:seal_guard",
-    "thaumaturge:golem_direct"
+    "thaumaturge:golem_direct",
+    "thaumaturge:elemental_tools",
+    "thaumaturge:boots_traveller"
   ],
   "column": 5,
   "row": -3,

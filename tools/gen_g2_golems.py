@@ -64,7 +64,7 @@ entry('golem_runic_shield', 0, 0, f'{NS}:runic_golem_girdle',
 
 # GOLEMCOREBODYGUARD: cell (5,-3), complexity 2, concealed; tool 8, order 8, mechanism 10, armor 8, weapon 8. Information only (Q6):
 # the host's golem bell follow mode with the fighter addon does the work; no item, no recipe.
-entry('golem_bodyguard', 5, -3, f'{T}:seal_guard', [f'{T}:seal_guard', f'{T}:golem_direct'],
+entry('golem_bodyguard', 5, -3, f'{T}:seal_guard', [f'{T}:seal_guard', f'{T}:golem_direct', f'{T}:elemental_tools', f'{T}:boots_traveller'],
       [('instrumentum', 8), ('ordo', 8), ('machina', 10), ('praemunio', 8), ('aversio', 8)],
       meta=['hidden'], complexity=2)
 

@@ -452,3 +452,9 @@ Scope: the user's P4 "port them all 1:1" (workspace `docs/design/port-finish-dec
 - **Sacred rarity** (original `RegisteredItems.java:39`, Q2 a): `registry/GRarity.SACRED` through NeoForge's enum extension (`META-INF/enumextensions.json`, `GADOMANCY_SACRED`), gold, on the Aura Core, Aura Pylon, Essentia Condenser, Book of Knowledge and Ethereal Familiar. **Watch:** the `Rarity` extension constructor `(int, String, UnaryOperator<Style>)` on every NeoForge update.
 - **Research** (Q3 a): Bodyguard core gains the host parents `elemental_tools` and `boots_traveller` (original ELEMENTALSWORD, BOOTSTRAVELLER). The original's other pseudo and virtual nodes already map to host parents or to the nearest host entries; no copy entries (the host has no stub entry). Test `sacred_rarity_and_bodyguard_parents`.
 - **Fake loot bag:** already ported as the packager's disguised output (G3-2); the cluster F record conflict was a stale note.
+
+## 0.17.1 research background (2026-11-30)
+
+- **Bug:** the host draws every tab background with `blitLegacyBackground` (256 GUI px per copy, wrapping); our non-seamless `researchback.png` showed as a quilt of repeated, cut copies.
+- **Cause:** the host assumes a seamless tile; the original art is one image.
+- **Fix, as the original** (TC4 `GuiResearchBrowser.genResearchBackground` 264-270, user choice): `client/ResearchBackdrop` (pure maths) and `mixin/client/GadomancyResearchBackgroundMixin` (optional client mixin: HEAD of `renderBackgroundLayers` stores the pan state, HEAD of the static `blitLegacyBackground` draws one clamped window and cancels, only for the `gadomancy` namespace). The pan range maps over the whole texture; the host and overlay tabs are untouched. Test `research_background_shows_one_copy`.

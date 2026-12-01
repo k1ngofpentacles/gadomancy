@@ -459,3 +459,12 @@ Scope: the user's P4 "port them all 1:1" (workspace `docs/design/port-finish-dec
 - **Cause:** the host assumes a seamless tile; the original art is one image.
 - **0.17.2:** the background is now drawn by Castle Lib (`castlelib` [0.2.0,), data file `assets/gadomancy/castlelib/research_backgrounds.json`); the module's own mixin and `ResearchBackdrop` are gone, and so are their host watch items (Castle Lib owns the hook). Test `research_background_registered_with_castlelib`. The next paragraph describes 0.17.1 as built.
 - **Fix, as the original** (TC4 `GuiResearchBrowser.genResearchBackground` 264-270, user choice): `client/ResearchBackdrop` (pure maths) and `mixin/client/GadomancyResearchBackgroundMixin` (optional client mixin: HEAD of `renderBackgroundLayers` stores the pan state, HEAD of the static `blitLegacyBackground` draws one clamped window and cancels, only for the `gadomancy` namespace). The pan range maps over the whole texture; the host and overlay tabs are untouched. Test `research_background_shows_one_copy`.
+
+## 0.17.3 research text pass (2026-12-01, no code change)
+
+Text only, in `tools/gen_lang.py` (the user's rules of 2026-12-01: entries describe the current mechanics; new and rewritten text passes the style lint, `tools/text-style/`, in the original author's voice; carried-over sentences untouched).
+- **Growing Behavior** page 1: "only attracts things containing pure aspects" now says what the node eats, the aspects themselves, primal or compound (the user's g4 Q2 c reading made plain; text deviation, like the rest of GROW_TEXT).
+- **Golem Core: Bodyguard** page 1: the two sentences describing the core (not built, G2 Q6) are cut after the first sentence; one sentence of ours points to the Golemancer's Bell. The title stays the original's.
+- **Golemic Shielding** stage 2: one sentence names what the shield lets through (drowning, wither, starvation, the void: G2 Q5).
+- **Lux** ("Stops monster spawning in the area") left: still true; the per-dimension rule (G1-3 Q2) only drops the original's same-coordinates leak into other dimensions.
+- Style: British spellings, digits one to twelve, "mod"/"curios"/"offhand", UI openers ("Right-click", "Sneak", "Click"), "Forming:" labels, semicolons and over-long sentences rewritten in ours (alchemy seals, aura core, pylon, dropper, sticky and mirrored jars, manipulator, gate, familiar, Thaumic Sight, Armor Disguise, Core Cleaning). Lint 10 FAIL / 24 WARN -> 0 FAIL / 10 WARN.

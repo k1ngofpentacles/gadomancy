@@ -28,28 +28,29 @@ L[f'research.{NS}.aura_core.title'] = o('tc.research_name.GADOMANCY.AURA_CORE')
 L[f'research.{NS}.aura_core.stage_0'] = join(o('tc.research_text.GADOMANCY.AURA_CORE'), fix(o('gadomancy.research_page.AURA_CORE.1')))
 L[f'research.{NS}.aura_core.stage_1'] = join(
     fix(o('gadomancy.research_page.AURA_CORE.3')),
-    "Here: the wand pays 84 vis of the cluster's primal and the cluster is consumed (without breaking blocks around it). The core "
+    "Here the wand pays 84 vis of the cluster's primal, and the cluster is consumed without breaking the blocks around it. The core "
     "then gathers for twenty-five seconds, reading the aspects of every block in the nine-by-nine cube around it, so surround it "
-    "with the element you want: at least 109 blocks with aspects are needed, and the winner is drawn by weight from the primals "
+    "with the element you want. At least 109 blocks with aspects are needed, and the winner is drawn by weight from the primals "
     "above the average. Too bare a place and the core comes back blank.")
 # Page 4 of the original is seven alternating multiblock displays (blank core, cluster and wand); the host book draws blocks only,
 # so each is a stage of its own with the cluster drawn and the wand and core named here (user, 2026-11-26).
 SETUPS = [('air', 'an air'), ('fire', 'a fire'), ('water', 'a water'), ('earth', 'an earth'), ('order', 'an order'), ('entropy', 'an entropy')]
 for i, (t, art) in enumerate(SETUPS):
     L[f'research.{NS}.aura_core.stage_{2 + i}'] = (
-        f"Attuning {art} core. The cluster is drawn above; the blank Aura Core lies on the ground beside it, and your wand, held in "
+        f"Attuning {art} core. The cluster is drawn above, and the blank Aura Core lies on the ground beside it while your wand, held in "
         f"your hand, strikes the cluster. The wand must hold 84 vis of {t}.")
 L[f'research.{NS}.aura_core.stage_8'] = (
-    "Attuning with a balanced cluster. The cluster is drawn above (a Balanced Crystal Cluster, which comes from Thaumic Horizons); the "
-    "blank Aura Core lies on the ground beside it, and your wand strikes the cluster. The wand must hold 14 vis of each primal (air, "
-    "fire, water, earth, order and entropy). The core starts with a little of every primal, so the blocks around it decide which "
-    "primal it becomes.")
+    "Attuning with a balanced cluster. The cluster drawn above is a Balanced Crystal Cluster, known from the studies of Thaumic Horizons, "
+    "and the blank Aura Core lies on the ground beside it while your wand strikes the cluster. The wand must hold 14 vis of each primal, "
+    "of air, fire, water, earth, order and entropy alike. The core starts with a little of every primal, so the blocks around it decide "
+    "which primal it becomes.")
 
 # ---------------------------------------------------------------- Core Cleaning
 L[f'research.{NS}.core_cleaning.title'] = o('tc.research_name.GADOMANCY.CLEAN_AURA_CORE')
 L[f'research.{NS}.core_cleaning.stage_0'] = join(o('tc.research_text.GADOMANCY.CLEAN_AURA_CORE'), fix(o('gadomancy.research_page.CLEAN_AURA_CORE.1')))
 L[f'research.{NS}.core_cleaning.stage_1'] = (
-    "A crucible holding 12 praecantatio, 12 aqua and 18 victus washes any attuned core back to blank.")
+    "A crucible holding twelve praecantatio, twelve aqua and eighteen victus washes any attuned core back to blank. Whatever primal "
+    "it had gathered is lost, and the core may then be attuned anew.")
 
 # ---------------------------------------------------------------- Aura Pylon (G1-2a)
 def fix2(t):
@@ -63,7 +64,7 @@ L[f'research.{NS}.aura_pylon.locked'] = 'You have not yet held a core attuned to
 L[f'research.{NS}.aura_pylon.stage_0'] = join(o('tc.research_text.GADOMANCY.AURA_PYLON'), fix2(o('gadomancy.research_page.AURA_PYLON.1')))
 L[f'research.{NS}.aura_pylon.stage_1'] = join(
     fix2(o('gadomancy.research_page.AURA_PYLON.4')),
-    "Forming: strike the peak (or a pylon beneath it) with a wand holding 150 vis of each primal. The top pylon becomes the master "
+    "To form the column, strike the peak, or a pylon beneath it, with a wand holding 150 vis of each primal. The top pylon becomes the master "
     "and the bottom one takes essentia from the jar or tube beneath it.")
 
 # ---------------------------------------------------------------- Aura effects (G1-3)
@@ -71,7 +72,7 @@ L[f'research.{NS}.aura_effects.title'] = o('tc.research_name.GADOMANCY.AURA_EFFE
 L[f'research.{NS}.aura_effects.stage_0'] = join(
     o('tc.research_text.GADOMANCY.AURA_EFFECTS'),
     o('gadomancy.research_page.AURA_EFFECTS.1').replace('either way', 'Either way'),
-    "Stand near a pylon while it diffuses an essentia whose aspect you know, and its effect is written down here.")
+    "Whenever you stand near a pylon while it diffuses an essentia whose aspect you know, its effect is written down here.")
 L[f'{NS}.aura.research.unlock'] = o('gadomancy.aura.research.unlock')
 for key, name in (('luck', 'mining_luck'), ('buffGolem', 'golem_buff'), ('achromatic', 'achromatic'), ('eldritch', 'eldritch'),
                   ('visdiscount', 'vis_affinity')):
@@ -115,14 +116,20 @@ L[f'research.{NS}.golem_runic_shield.stage_0'] = join(
     o('tc.research_text.GADOMANCY.GOLEMRUNICSHIELD'), fix(o('gadomancy.research_page.GOLEMRUNICSHIELD.1')),
     "The Runic Golem Girdle is worn like other golem accessories: use it on a golem, and it is returned when the golem is picked up.")
 L[f'research.{NS}.golem_runic_shield.stage_1'] = (
-    "A Fancy Belt, two Salis Mundus and the right aspects make a Runic Golem Girdle.")
-# GOLEMCOREBODYGUARD: the original's text, then how the host does it (user Q6: no item).
+    "A Fancy Belt, two Salis Mundus and the right aspects make a Runic Golem Girdle. You have found that the barrier does not "
+    "hold back drowning, withering, starving or a fall out of the world.")
+# GOLEMCOREBODYGUARD: the original's first sentence (the next two describe the core the port does not build), then how the host
+# does it (user Q6: no item; text step 2026-12-01: stage_0 no longer promises the core).
+BODYGUARD_P1 = fix(o('gadomancy.research_page.GOLEMCOREBODYGUARD.1'))
+BODYGUARD_CORE = ' Adding a few modifications to a Golem Core: Guard easily remedies this issue.'
+assert BODYGUARD_CORE in BODYGUARD_P1, 'the original bodyguard page changed'
 L[f'research.{NS}.golem_bodyguard.title'] = o('tc.research_name.GADOMANCY.GOLEMCOREBODYGUARD')
 L[f'research.{NS}.golem_bodyguard.stage_0'] = join(
-    o('tc.research_text.GADOMANCY.GOLEMCOREBODYGUARD'), fix(o('gadomancy.research_page.GOLEMCOREBODYGUARD.1')))
+    o('tc.research_text.GADOMANCY.GOLEMCOREBODYGUARD'),
+    BODYGUARD_P1.split(BODYGUARD_CORE)[0] + " A few lessons with the Golemancer's Bell easily remedy this issue, and no new core is needed.")
 L[f'research.{NS}.golem_bodyguard.stage_1'] = (
-    "No new core is needed here. Click a golem with the Golemancer's Bell and it follows you like a tamed wolf. Given an "
-    "Aggression Module (the fighter addon), it also attacks whatever hurts you and whatever you attack.")
+    "A golem touched with the Golemancer's Bell will be smart enough to follow you around in a manner similar to that of a tamed "
+    "wolf. Given an Aggression Module, the fighter's addon, it also attacks whatever hurts you and whatever you attack.")
 # GOLEMCOREBREAK: the original's first sentence, then the host's seal (decision 2: no item).
 L[f'research.{NS}.golem_break.title'] = o('tc.research_name.GADOMANCY.GOLEMCOREBREAK')
 L[f'research.{NS}.golem_break.stage_0'] = join(
@@ -146,15 +153,15 @@ for k in ('new', 'clear', 'connected'):
 L[f'research.{NS}.sticky_jar.title'] = o('tc.research_name.GADOMANCY.STICKYJAR')
 L[f'research.{NS}.sticky_jar.stage_0'] = join(o('tc.research_text.GADOMANCY.STICKYJAR'), fix(o('gadomancy.research_page.STICKYJAR.1')))
 L[f'research.{NS}.sticky_jar.stage_1'] = (
-    "Craft it in the arcane workbench: a warded jar, a void jar or a mirrored jar with a slimeball in the slot directly below it. "
-    "Placed against any face, it hangs there with its base on that face; essentia tubes join its lid, the side away from the surface. "
+    "It is made in the arcane workbench from a warded jar, a void jar or a mirrored jar with a slimeball in the slot directly below it. "
+    "Placed against any face, it hangs there with its base on that face. Essentia tubes join its lid, the side away from the surface. "
     "Its contents, label and brace go with it when it is broken, and the adhesive stays.")
 L[f'research.{NS}.mirrored_jar.title'] = o('tc.research_name.GADOMANCY.REMOTEJAR')
 L[f'research.{NS}.mirrored_jar.stage_0'] = join(o('tc.research_text.GADOMANCY.REMOTEJAR'), fix(o('gadomancy.research_page.REMOTEJAR.1')))
 L[f'research.{NS}.mirrored_jar.stage_1'] = join(
     fix(o('gadomancy.research_page.REMOTEJAR.2')),
-    "Right-click a placed mirrored jar with a mirrored jar to copy its network onto the item; place the item to join. "
-    "Sneak and use the item in the air to clear it.")
+    "A mirrored jar used on a placed one takes that jar's network, and joins it when it is placed in turn. "
+    "Used in the air while you crouch, it forgets the network again.")
 
 # ---------------------------------------------------------------- Arcane Dropper, Arcane Packager and the packages (G3-2)
 def fix3(t):
@@ -170,7 +177,7 @@ L[f'research.{NS}.arcane_dropper.title'] = o('tc.research_name.GADOMANCY.ARCANED
 # the original's joke subtitle (research_text) is kept
 L[f'research.{NS}.arcane_dropper.stage_0'] = join(o('tc.research_text.GADOMANCY.ARCANEDROPPER'), fix3(o('gadomancy.research_page.ARCANEDROPPER.1')))
 L[f'research.{NS}.arcane_dropper.stage_1'] = (
-    "Place it against a block: it opens away from the face you click, and the three flat sides take hoppers and pipes, which see the items "
+    "Placed against a block, it opens away from the face you click. Its three flat sides take hoppers and pipes, which see the items "
     "lying in the box as slots, and ten empty slots that drop what they are given at the open face. A comparator reads how full the box is. "
     "Dropped over a crucible, an item goes in as if its owner (whoever placed the dropper, while online) had thrown it.")
 L[f'research.{NS}.arcane_packager.title'] = o('tc.research_name.GADOMANCY.ARCANE_PACKAGER')
@@ -210,9 +217,9 @@ L[f'research.{NS}.alchemy_seals.stage_1'] = join(
     "below a stack of alembics, it takes from the whole stack, the topmost first. It takes as much as the golem can carry of "
     "one aspect.",
     "Essentia Fill goes on a jar or on any block that takes essentia on that face, such as the middle of a condenser. A sealed jar "
-    "fills every jar connected to it as well, in this order: a labelled jar of that aspect that is not full, an empty labelled jar, "
-    "a full labelled void jar, an unlabelled jar of that aspect that is not full, an empty unlabelled jar, an unlabelled void jar "
-    "holding that aspect, an empty void jar; nearest first within each.",
+    "fills every jar connected to it as well. It first seeks a labeled jar of that aspect that is not full, then an empty labeled "
+    "jar, then a full labeled void jar. After those come an unlabeled jar of that aspect that is not full, an empty unlabeled jar, "
+    "an unlabeled void jar holding that aspect, and last an empty void jar. Of each kind the nearest is filled first.",
     "Each seal is an infusion: a Control Seal: Empty (Draw) or a Control Seal: Store (Fill) in the middle, around it a warded jar "
     "and three glass bottles.")
 
@@ -253,9 +260,9 @@ L[f'research.{NS}.node_manipulator.title'] = o('tc.research_name.GADOMANCY.NODE_
 L[f'research.{NS}.node_manipulator.stage_0'] = join(o('tc.research_text.GADOMANCY.NODE_MANIPULATOR'), fix3(o('gadomancy.research_page.NODE_MANIPULATOR.1')))
 L[f'research.{NS}.node_manipulator.stage_1'] = fix3(o('gadomancy.research_page.NODE_MANIPULATOR.3'))
 L[f'research.{NS}.node_manipulator.stage_2'] = join(
-    "Forming: set the manipulator on the ground with the randomization focus on top of it, a free node above the focus (one that is neither "
-    "energized nor being jarred), an ancient pedestal at each of the four corners of the manipulator and an ancient stone on each pedestal. "
-    "Strike the manipulator or the focus with a wand holding 100 vis of each primal, and the pedestals and stones turn into pillars.",
+    "To form it, set the manipulator on the ground with the randomization focus on top of it and a free node above the focus, one that is "
+    "neither energized nor being jarred. An ancient pedestal stands at each of the four corners of the manipulator, with an ancient stone on "
+    "each pedestal. A wand holding 100 vis of each primal, struck against the manipulator or the focus, turns the pedestals and stones into pillars.",
     fix3(o('gadomancy.research_page.NODE_MANIPULATOR.6')))
 
 # ---------------------------------------------------------------- Gate of the Voidwalkers (G4-4)
@@ -268,9 +275,9 @@ L[f'research.{NS}.e_portal_creator.title'] = o('tc.research_name.GADOMANCY.E_POR
 L[f'research.{NS}.e_portal_creator.stage_0'] = join(o('tc.research_text.GADOMANCY.E_PORTAL_CREATOR'), fix3(o('gadomancy.research_page.E_PORTAL_CREATOR.1')))
 L[f'research.{NS}.e_portal_creator.stage_1'] = join(fix3(o('gadomancy.research_page.E_PORTAL_CREATOR.3')), fix3(o('gadomancy.research_page.E_PORTAL_CREATOR.4')))
 L[f'research.{NS}.e_portal_creator.stage_2'] = join(
-    "Forming: build the node manipulator as for the node manipulator, with the redirection focus in place of the randomization focus, and put four "
-    "ancient pedestals anywhere within 8 blocks of the manipulator, from 5 blocks below to 10 above, not two in the same column. Strike the "
-    "manipulator or the focus with a wand holding 150 vis of each primal. The pedestals are not drawn in the pattern.",
+    "To form it, build the node manipulator as before, with the redirection focus in place of the randomization focus, and put four "
+    "ancient pedestals anywhere within eight blocks of the manipulator, from five blocks below to ten above, not two in the same column. A wand "
+    "holding 150 vis of each primal, struck against the manipulator or the focus, wakes the gate. The pedestals are not drawn in the pattern.",
     fix3(o('gadomancy.research_page.E_PORTAL_CREATOR.6')), fix3(o('gadomancy.research_page.E_PORTAL_CREATOR.8')))
 L[f'research.{NS}.ancient_stones.title'] = o('tc.research_name.GADOMANCY.ANCIENT_STONES')
 L[f'research.{NS}.ancient_stones.stage_0'] = join(o('tc.research_text.GADOMANCY.ANCIENT_STONES'), fix3(o('gadomancy.research_page.ANCIENT_STONES.1')))
@@ -284,7 +291,9 @@ L[f'research.{NS}.ancient_stones.stage_1'] = ("Eight arcane stones around an eld
 # What the code does: orbs, wisps, mana beans, vis crystals and primal crystals of any aspect are eaten; orbs (0.7) and wisps (0.8) sate the node least per
 # feed, beans and crystals most (1.4), primals x1.4; a refused feed is eaten for nothing.
 GROW_TEXT = {
-    'GROWING_GROWTH.1': [("such as Wisps or Ethereal Essence.", "such as Wisps or Aspect Orbs.")],
+    # text step 2026-12-01: "pure aspects" read as "primal only" against the code; the user's Q2 c reading (the aspects themselves) said plainly
+    'GROWING_GROWTH.1': [("only attracts things containing pure aspects, such as Wisps or Ethereal Essence.",
+                          "only attracts things made of the aspects themselves, such as Wisps or Aspect Orbs. Primal or compound, any aspect will do.")],
     'GROWING_GROWTH.2': [("like Mana Beans, Ethereal Essence, or Crystallized Essentia may work too",
                           "like Mana Beans, Vis Crystals, or the crystals of the primal aspects may work too")],
     'GROWING_GROWTHCLUE.1': [("It only accepts pure aspects though.", "It favors pure aspects though."),
@@ -333,8 +342,8 @@ L[f'research.{NS}.ethereal_familiar.stage_1'] = join(
     'kill, with the experience and the drops, and a struck creature may turn on the wearer. Only the first familiar worn acts. It draws a '
     'little vis from the aura where its wearer stands; when that aura is drained it rests. It is considerably weaker and slower than its wild '
     'counterparts, however you feel that there are definitely methods of strengthening it.',
-    'Its plain sparks cost nothing more, but every upgrade\'s strike is paid for from the wearer\'s wands (the main inventory from the last '
-    'slot, then the offhand and wand curios), one strike in three. It should be noted that the familiar is also not strong enough to survive '
+    'Its plain sparks cost nothing more, but every upgrade\'s strike, one in three, is paid for from the wands the wearer carries: those '
+    'in the pack first, the last of them first, then one held in the other hand, then one worn on the body. It should be noted that the familiar is also not strong enough to survive '
     'any power, range or speed modifications until it has an elemental upgrade to bolster its strength.',
     'The infusion takes a Fancy Amulet that carries runic shielding on the central pedestal, with essentia crystals that all hold one aspect: '
     'that aspect is the familiar\'s.')
@@ -373,9 +382,9 @@ L[f'enchantment.{NS}.thaumic_sight'] = o('gadomancy.enchantment.revealer')
 L[f'research.{NS}.revealer.title'] = o('tc.research_name.GADOMANCY.REVEALER')
 L[f'research.{NS}.revealer.stage_0'] = join(o('tc.research_text.GADOMANCY.REVEALER'),
     'After extensively studying the Goggles of Revealing, you have devised an enchantment that can give any helmet the same properties.<BR>'
-    'This enchantment lets the wearer of any head armour, also one worn in a head curio slot, see what the goggles show: aura nodes and the amounts '
+    'This enchantment lets the wearer of any head armor, also one worn as a charm upon the head, see what the goggles show: aura nodes and the amounts '
     'of essentia in jars. It does not give the vis discount of the goggles though.')
-L[f'research.{NS}.revealer.stage_1'] = ('The enchantment is placed by infusion: the helmet stands at the centre, with the Goggles of Revealing and two '
+L[f'research.{NS}.revealer.stage_1'] = ('The enchantment is placed by infusion: the helmet stands at the center, with the Goggles of Revealing and two '
     'Salis Mundus around it. It cannot be found in the enchanting table, in loot or from a villager, and a helmet takes it only once.')
 
 # ---------------------------------------------------------------- Armour Disguise (G5-4)
@@ -387,7 +396,7 @@ L[f'research.{NS}.armor_disguise.stage_0'] = join(o('tc.research_text.GADOMANCY.
     'You have found a way to change the appearance of your armor. The effects of the original armor will remain, while the appearance of the armor '
     'when worn will be that of the disguise.<BR>The original armor is placed on the central pedestal of the infusion, and the armor that will disguise '
     'the original is placed on the outer ring of pedestals. It can be any piece worn in an armor slot, also a carved pumpkin, a mob head or armor of '
-    'another mod, as long as both pieces are worn in the same slot. Wings of an elytra cannot be hidden or used.<BR>However, the item that will be used '
+    'foreign make, as long as both pieces are worn in the same slot. Wings of an elytra cannot be hidden or used.<BR>However, the item that will be used '
     'as disguise will merge into the other armor and its appearance will be the only thing left of it.')
 L[f'research.{NS}.armor_disguise.stage_1'] = (
     'After giving it a second thought, you think if you replace the armor you want to have as new appearance with an invisibility potion, the potion '

@@ -3,21 +3,42 @@
 Gadomancy 1.0.7.3 (Thaumcraft 4 addon by Makeo and the Gadomancy team, Forge 1.7.10) ported to NeoForge 1.21.1 on top of
 Thaumaturge. Mod id `gadomancy`, version 0.17.3 (**beta**: the port is complete, not yet played through).
 
-- **Aura:** the Aura Core and Core Cleaning, the Aura Pylon and Pylon Peak, and the aura effects (an open table other mods add to).
-- **Golems:** the Silverwood golem material, the Runic Golem Girdle (Golemic Shielding), the essentia golems (Alchemy Seals).
+Beta: the port is complete but not yet played through in game. Minecraft 1.21.1, NeoForge.
+
+## From the original
+
+- **Aura:** the Aura Core (wand attunement) and Core Cleaning, the Aura Pylon and Pylon Peak, and the aura effects (15 effect types, 5 mob effects).
+- **Golems:** the Silverwood golem material and the Runic Golem Girdle (Golemic Shielding).
 - **Jars and logistics:** sticky jars, the Mirrored Jar, the Essentia Condenser and Element of Darkness, the Arcane Dropper, the Arcane
   Packager, the Infusion Claw (it also turns bookshelves and cauldrons into Thaumonomicons and crucibles) and the Book of Knowledge.
-- **Nodes:** the Enervation Field Emitter, the Node Manipulator, growing nodes, the Gate of the Voidwalkers, the optional Ancient Stones data pack.
-- **Gear:** the Ethereal Familiar (a Curios charm) and its seven augments, Thaumic Sight, Armor Disguise.
+- **Nodes:** the Node Manipulator, growing nodes, the Gate of the Voidwalkers, and the optional Ancient Stones data pack.
+- **Gear:** the Ethereal Familiar (a Curios necklace) with its augments, Thaumic Sight, Armor Disguise.
 - **Research:** a Thaumonomicon tab of its own, with the original's pages where they still hold and the rest rewritten to describe what
   this port does.
-- **Jade** (optional): the Infusion Claw's owner and the Mirrored Jar's network name.
-- What the original had but was not ported (unfinished or without a target on 1.21.1) is listed in `docs/PORT_STATUS.md` "Not ported".
+- **Not ported:** the Transformation focus, Elements of Light and Fire, AI Shutdown, the old familiar, the creative node, the fake
+  placer/shield/icon/loot-bag items, Mystcraft support and the Horizons golem integration; the original's Waila support is replaced by Jade.
+  Details in `docs/PORT_STATUS.md` "Not ported".
+
+## New in this port
+
+- **Balanced attunement:** the Aura Core can attune to balanced crystal clusters (when Thaumic Horizons' balanced clusters are present).
+- **Enervation Field Emitter:** an ordo-fed jar block that keeps a field around it free of explosions, ender teleports and mob griefing.
+- **Infusion Claw target list:** other mods can add things the claw infuses (an open API).
+- **Jade lines** (optional): the Infusion Claw's owner and the Mirrored Jar's network name.
+- **Familiar sight check:** the familiar's attacks use a sight check the original did not have.
+- **Add-on aspect packs:** research entries use Thaumic Additions and Forbidden Magic aspects when those mods are loaded.
+
+## Experimental (moving to Interstice)
+
+These additions are still in this jar and are planned to move to Interstice, a separate content mod.
+
+- **Essentia golems and Alchemy Seals:** golems that draw essentia from jars and fill them (placeholder look).
+- **Familiar aura upkeep:** the familiar drains 1 vis per 200 ticks from the aura (values provisional).
 
 ## Requirements
 
 - Minecraft 1.21.1, NeoForge 21.1.265 or newer
-- Thaumaturge 1.1.x
+- Thaumaturge 1.1.0 or newer, below 1.2
 - Curios 9.5.1 or newer
 - [Castle Lib](https://github.com/k1ngofpentacles/castle-lib) 0.2.0 or newer (draws the research tab's background)
 - Jade 15.10 or newer: optional

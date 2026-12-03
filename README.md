@@ -1,7 +1,7 @@
 # Gadomancy (Thaumaturge port)
 
 Gadomancy 1.0.7.3 (Thaumcraft 4 addon by Makeo and the Gadomancy team, Forge 1.7.10) ported to NeoForge 1.21.1 on top of
-Thaumaturge. Mod id `gadomancy`, version 0.17.3 (**beta**: the port is complete, not yet played through).
+Thaumaturge. Mod id `gadomancy`, version 0.18.0 (**beta**: the port is complete, not yet played through).
 
 Beta: the port is complete but not yet played through in game. Minecraft 1.21.1, NeoForge.
 
@@ -28,16 +28,30 @@ Beta: the port is complete but not yet played through in game. Minecraft 1.21.1,
 - **Familiar sight check:** the familiar's attacks use a sight check the original did not have.
 - **Add-on aspect packs:** research entries use Thaumic Additions and Forbidden Magic aspects when those mods are loaded.
 
+## Moved to Interstice
+
+Since 0.18.0 the essentia golem seals (draw and fill), the golem essentia carry and the familiar's aura upkeep live in
+the separate content mod Interstice (install it to keep them). Interstice is not public yet; it ships in a later release.
+Without it, Gadomancy runs on its own and the familiar is always active, as in the original.
+
+## Looks still owed
+
+The mechanics work; these visual pieces are still being made:
+
+- The Enervation Field Emitter's faint shimmer at the field edge and its sound (waiting for the look to be approved).
+- A wand strike pose when attuning an Aura Core and forming the Node Manipulator.
+
 ## Requirements
 
 - Minecraft 1.21.1, NeoForge 21.1.265 or newer
 - Thaumaturge 1.1.0 or newer, below 1.2
 - Curios 9.5.1 or newer
-- [Castle Lib](https://github.com/k1ngofpentacles/castle-lib) 0.2.0 or newer (draws the research tab's background)
+- [Castle Lib](https://github.com/k1ngofpentacles/castle-lib) 0.7.8.1 or newer (draws the research tab's background; shared claw and aspect-pack helpers)
 - Jade 15.10 or newer: optional
 
 ## Download
 
+The current pre-release is [0.18.0](https://github.com/k1ngofpentacles/gadomancy/releases/tag/v0.18.0).
 Take the newest build from this repository's [Releases](../../releases) page. Builds marked **pre-release** have passed the
 automated tests but not yet the in-game test sweep. The `main` branch is development and may be ahead of any release.
 

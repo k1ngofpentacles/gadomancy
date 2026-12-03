@@ -26,7 +26,7 @@ from techne import *
 # ---------------------------------------------------------------- recipes
 # NODE_MANIPULATOR: centre the wand recharge pedestal, instability 10, auram 42 alienis 22 praecantatio 38 machina 28 tenebrae 14, twelve components
 # (RegisteredRecipes.java:195-215, in the original's ring order).
-CLUSTER = {'tag': 'c:balanced_crystal_clusters'}
+CLUSTER = dict(CLUSTER_TAG)   # without Thaumic Horizons genlib.infusion writes the _no_horizons twin (any primal crystal cluster)
 infusion('node_manipulator', 'node_manipulator', [('auram', 42), ('alienis', 22), ('praecantatio', 38), ('machina', 28), ('tenebrae', 14)],
          it('recharge_pedestal'),
          [it('node_stabilizer'), CLUSTER, it('void_seed'), it('stone_ancient'), it('nitor_yellow'), it('primal_charm'),
@@ -51,7 +51,7 @@ path = f'data/{NS}/thaumaturge/research_entry/node_manipulator.json'
 e = r(path)
 for s in e['stages']:
     s.pop('recipes', None)
-e['stages'][1]['recipes'] = [f'{NS}:infusion/node_manipulator', f'{NS}:infusion/randomization_focus']
+e['stages'][1]['recipes'] = both(f'{NS}:infusion/node_manipulator') + both(f'{NS}:infusion/randomization_focus')
 # The pattern as the host book draws it: layers from the top, then z high to low, then x high to low (3 x 3 x 3). The node is the middle of the
 # top layer, the ancient stones the corners of the middle layer with the focus between, the ancient pedestals the corners of the bottom layer around the
 # manipulator. Cost: 100 of each primal.

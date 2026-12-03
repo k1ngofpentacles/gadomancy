@@ -1,0 +1,112 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "thaumichorizons"
+      }
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumaturge:recharge_pedestal"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:primal_charm"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "item": "thaumaturge:crystal_aer"
+        },
+        {
+          "item": "thaumaturge:crystal_terra"
+        },
+        {
+          "item": "thaumaturge:crystal_ignis"
+        },
+        {
+          "item": "thaumaturge:crystal_aqua"
+        },
+        {
+          "item": "thaumaturge:crystal_ordo"
+        },
+        {
+          "item": "thaumaturge:crystal_perditio"
+        }
+      ]
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "thaumaturge:primal_charm"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "item": "thaumaturge:crystal_aer"
+        },
+        {
+          "item": "thaumaturge:crystal_terra"
+        },
+        {
+          "item": "thaumaturge:crystal_ignis"
+        },
+        {
+          "item": "thaumaturge:crystal_aqua"
+        },
+        {
+          "item": "thaumaturge:crystal_ordo"
+        },
+        {
+          "item": "thaumaturge:crystal_perditio"
+        }
+      ]
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 18
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 18
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 20
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 28
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 30
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "gadomancy:node_manipulator",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "gadomancy:randomization_focus"
+  }
+}

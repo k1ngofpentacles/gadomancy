@@ -24,7 +24,8 @@
     {
       "text": "research.gadomancy.aura_core.stage_1",
       "recipes": [
-        "gadomancy:infusion/aura_core"
+        "gadomancy:infusion/aura_core",
+        "gadomancy:infusion/aura_core_no_horizons"
       ]
     },
     {

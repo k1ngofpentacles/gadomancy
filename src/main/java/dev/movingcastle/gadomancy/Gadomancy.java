@@ -44,17 +44,22 @@ public final class Gadomancy {
         modBus.addListener(dev.movingcastle.gadomancy.network.FamiliarBoltPayload::register);
         GGolems.MATERIALS.register(modBus);
         dev.movingcastle.gadomancy.registry.GAttachments.ATTACHMENTS.register(modBus);
-        dev.movingcastle.gadomancy.registry.GSeals.SEALS.register(modBus);
         // G3-4: the host matrix is the claw's first (default) target; other mods append theirs at their own setup.
-        dev.movingcastle.gadomancy.api.ClawTargets.register(new dev.movingcastle.gadomancy.claw.MatrixClawTarget());
-        dev.movingcastle.gadomancy.api.ClawTargets.register(new dev.movingcastle.gadomancy.claw.SalisClawTarget());
+        // The target list lives in Castle Lib since the split (0.18.0); the owner lookup is the claw block entity above the target.
+        dev.movingcastle.castlelib.shared.claw.ClawTargets.register(new dev.movingcastle.gadomancy.claw.MatrixClawTarget());
+        dev.movingcastle.castlelib.shared.claw.ClawTargets.register(new dev.movingcastle.gadomancy.claw.SalisClawTarget());
+        dev.movingcastle.castlelib.shared.claw.ClawTargets.setOwnerLookup((level, pos) ->
+                level.getBlockEntity(pos.above()) instanceof dev.movingcastle.gadomancy.claw.InfusionClawEntity c ? c.ownerId() : null);
         modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(GolemShieldEvents::registerAccessory));
         // G5-1: the Curios validator that admits the Ethereal Familiar to the necklace slot (it is deliberately not in the curios:necklace tag).
         modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(dev.movingcastle.gadomancy.familiar.FamiliarEvents::registerValidator));
         // G5-2: the original's "any one of the four elements" rule for Arc Amplification and Sensitivity Boost (host unlock conditions, both sides).
         modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(dev.movingcastle.gadomancy.familiar.FamiliarResearch::register));
         // G5-2: built-in data packs that restore the add-on aspects of two research entries when the add-on is loaded.
-        modBus.addListener(dev.movingcastle.gadomancy.AddonAspectPacks::onAddPackFinders);
+        modBus.addListener((net.neoforged.neoforge.event.AddPackFindersEvent event) -> {
+            dev.movingcastle.castlelib.shared.aspect.AddonAspectPacks.add(event, MODID, "thaumadditions", "resourcepacks/addon_thaumadditions", "Gadomancy: Thaumic Additions aspects");
+            dev.movingcastle.castlelib.shared.aspect.AddonAspectPacks.add(event, MODID, "forbiddenmagic", "resourcepacks/addon_forbiddenmagic", "Gadomancy: Forbidden Magic aspects");
+        });
     }
 
     public static ResourceLocation id(String path) {

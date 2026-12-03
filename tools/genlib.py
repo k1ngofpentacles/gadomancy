@@ -111,13 +111,38 @@ def entry(name, col, row, icon, parents, notes, recipes=(), warp=0, meta=None, c
 
 
 # ---------------------------------------------------------------- recipes
+# Thaumic Horizons' tags are empty without it. A recipe that uses one is written twice (Forbidden Magic's pattern, USER 2026-12-03,
+# "Fallback recipes"): under its id with mod_loaded thaumichorizons (the tag, unchanged), and as <id>_no_horizons with the opposite
+# condition, the tag replaced by a host stand-in. Research pages list both ids (see both()); the unloaded one shows nothing.
+HORIZONS = 'thaumichorizons'
+SHARD_TAG = {'tag': 'c:balanced_shards'}
+CLUSTER_TAG = {'tag': 'c:balanced_crystal_clusters'}
+# Host ids (api:gadomancy-fallback-recipes): a plain item ingredient ignores components, so any essentia crystal matches;
+# the six primal crystal cluster items are `thaumaturge:crystal_<primal>` (the host has no tag of just those: placeable_crystals holds vitium too).
+FALLBACKS = [(SHARD_TAG, {'item': f'{T}:essentia_crystal'}),
+             (CLUSTER_TAG, {'type': 'neoforge:compound', 'children': [{'item': f'{T}:crystal_{p}'} for p in PRIMALS]})]
+
+def both(recipe_id):
+    """The ids a research page lists for a recipe that may have a no-Horizons twin: both. Pass the full id ('gadomancy:infusion/x')."""
+    return [recipe_id, recipe_id + '_no_horizons']
+
 def infusion(key, research, aspect_pairs, catalyst, components, tc4_instability, result, stage=1, result_obj=None):
     """data/.../recipe/infusion/<key>.json gated on research entry <research>. result is an item name in NS, or pass result_obj
-    (a full result dict, e.g. focus_result(...)). infusion('x', 'x', [('sensus', 128)], it('minecraft:note_block'), [it('fabric')], 10, 'x')"""
-    w(f'data/{NS}/recipe/infusion/{key}.json', {
+    (a full result dict, e.g. focus_result(...)). infusion('x', 'x', [('sensus', 128)], it('minecraft:note_block'), [it('fabric')], 10, 'x')
+    A component equal to SHARD_TAG or CLUSTER_TAG makes it a pair of recipes (see FALLBACKS); the research page lists both(id)."""
+    base = {
         'type': f'{T}:infusion', 'catalyst': catalyst, 'components': components, 'aspects': aspects(aspect_pairs),
         'instability': instab(tc4_instability), 'research': gate(research, stage),
-        'result': result_obj or {'count': 1, 'id': f'{NS}:{result}'}})
+        'result': result_obj or {'count': 1, 'id': f'{NS}:{result}'}}
+    if not any(c in (SHARD_TAG, CLUSTER_TAG) for c in components):
+        w(f'data/{NS}/recipe/infusion/{key}.json', base)
+        return
+    loaded = {'type': 'neoforge:mod_loaded', 'modid': HORIZONS}
+    w(f'data/{NS}/recipe/infusion/{key}.json', {'neoforge:conditions': [loaded]} | base)
+    swap = dict((json.dumps(a, sort_keys=True), b) for a, b in FALLBACKS)
+    twin = dict(base, components=[swap.get(json.dumps(c, sort_keys=True), c) for c in components])
+    w(f'data/{NS}/recipe/infusion/{key}_no_horizons.json',
+      {'neoforge:conditions': [{'type': 'neoforge:not', 'value': loaded}]} | twin)
 
 def crucible(key, research, aspect_pairs, catalyst, result, stage=1):
     """data/.../recipe/crucible/<key>.json. stage=None leaves the recipe ungated by stage.

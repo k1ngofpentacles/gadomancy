@@ -1,7 +1,7 @@
 package dev.movingcastle.gadomancy.claw;
 
 import com.leclowndu93150.thaumaturge.content.infusion.BlockEntityInfusionMatrix;
-import dev.movingcastle.gadomancy.api.ClawTarget;
+import dev.movingcastle.castlelib.shared.claw.ClawTarget;
 import dev.movingcastle.gadomancy.mixin.InfusionMatrixAccessor;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * The default claw target: the host's infusion matrix (original: {@code blockStoneDevice} meta 2). It costs vis, it is working while a
  * craft runs ({@code isCrafting()}), and the penalty lowers its stability (user, g3 Q6 a; the original added instability).
  */
-public final class MatrixClawTarget implements ClawTarget {
+public class MatrixClawTarget implements ClawTarget {
     @Override
     public boolean matches(Level level, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity) {
         return blockEntity instanceof BlockEntityInfusionMatrix;

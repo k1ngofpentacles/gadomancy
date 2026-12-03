@@ -74,34 +74,6 @@
         "amount": 1
       }
     ],
-    "gadomancy:seal_essentia_draw": [
-      {
-        "aspect": "thaumaturge:aqua",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:instrumentum",
-        "amount": 5
-      },
-      {
-        "aspect": "thaumaturge:vacuos",
-        "amount": 5
-      }
-    ],
-    "gadomancy:seal_essentia_fill": [
-      {
-        "aspect": "thaumaturge:aqua",
-        "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:instrumentum",
-        "amount": 5
-      },
-      {
-        "aspect": "thaumaturge:motus",
-        "amount": 5
-      }
-    ],
     "gadomancy:essentia_condenser": [
       {
         "aspect": "thaumaturge:aqua",

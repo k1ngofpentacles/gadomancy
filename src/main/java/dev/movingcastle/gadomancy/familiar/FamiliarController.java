@@ -53,12 +53,34 @@ public final class FamiliarController {
      */
     public static final int RETRY_TICKS = 10;
 
-    /** PROVISIONAL(G5-1 upkeep): vis drawn from the wearer's chunk aura to keep a worn familiar active (plain or augmented). */
-    public static final float UPKEEP_VIS = 1.0F;
-    /** PROVISIONAL(G5-1 upkeep): ticks between upkeep draws while the familiar is active. */
-    public static final int UPKEEP_PERIOD = 200;
-    /** PROVISIONAL(G5-1 upkeep): ticks between draws while the familiar idles (a failed draw). */
-    public static final int UPKEEP_RETRY = 20;
+    /**
+     * The familiar's aura upkeep, an optional hook. Interstice registers the aura upkeep (split, 2026-12-03). With no hook set (the port
+     * alone) the familiar is always active, as the original: no timer, no aura draw.
+     */
+    public interface Upkeep {
+        /** One upkeep draw for the wearer; true when the familiar stays active. */
+        boolean draw(ServerPlayer player);
+
+        /** Ticks until the next draw while the familiar is active. */
+        int period();
+
+        /** Ticks until the next draw while the familiar idles (a failed draw). */
+        int retry();
+    }
+
+    @Nullable
+    private static volatile Upkeep upkeep;
+
+    /** Interstice registers the aura upkeep (split, 2026-12-03). Pass null to clear it. */
+    public static void setUpkeep(@Nullable Upkeep u) {
+        upkeep = u;
+    }
+
+    /** The upkeep hook in force, or null (the port alone); tests use it to restore the hook they cleared. */
+    @Nullable
+    public static Upkeep upkeep() {
+        return upkeep;
+    }
 
     private int upkeepWait;
     private boolean active;
@@ -141,12 +163,18 @@ public final class FamiliarController {
 
     /** One tick of the wearer's first familiar (the original's {@code tick}, {@code :47-125}). Server only. */
     public void tick(ServerPlayer player, ItemStack stack) {
-        if (upkeepWait > 0) {
-            upkeepWait--;
-        }
-        if (upkeepWait <= 0) {
-            active = drawUpkeep(player);
-            upkeepWait = active ? UPKEEP_PERIOD : UPKEEP_RETRY;
+        Upkeep hook = upkeep;
+        if (hook == null) {
+            active = true;
+            upkeepWait = 0;
+        } else {
+            if (upkeepWait > 0) {
+                upkeepWait--;
+            }
+            if (upkeepWait <= 0) {
+                active = hook.draw(player);
+                upkeepWait = active ? hook.period() : hook.retry();
+            }
         }
         if (!active) {
             return; // idle: no attack, no fuel, no cooldown
@@ -187,22 +215,9 @@ public final class FamiliarController {
         }
     }
 
-    /** True while the familiar is fed (its last upkeep draw succeeded). */
+    /** True while the familiar is active (always, with no upkeep hook; else its last upkeep draw succeeded). */
     public boolean active() {
         return active;
-    }
-
-    /** One upkeep draw from the aura of the wearer's chunk: simulated first, only a whole {@link #UPKEEP_VIS} counts; never where the host preserves the aura. */
-    private static boolean drawUpkeep(ServerPlayer player) {
-        var level = player.serverLevel();
-        var pos = player.blockPosition();
-        if (com.leclowndu93150.thaumaturge.api.aura.AuraHelper.shouldPreserveAura(level, player, pos)) {
-            return false;
-        }
-        if (com.leclowndu93150.thaumaturge.api.aura.AuraHelper.drainVis(level, pos, UPKEEP_VIS, true) < UPKEEP_VIS) {
-            return false;
-        }
-        return com.leclowndu93150.thaumaturge.api.aura.AuraHelper.drainVis(level, pos, UPKEEP_VIS, false) >= UPKEEP_VIS;
     }
 
     // ---------------------------------------------------------------- the attack

@@ -1,58 +1,84 @@
 package dev.movingcastle.gadomancy.api;
 
-import dev.movingcastle.gadomancy.claw.InfusionClawEntity;
-import java.util.List;
 import java.util.UUID;
-import java.util.concurrent.CopyOnWriteArrayList;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * The list of things an Infusion Claw can click (see {@link ClawTarget}). Registration is thread-safe, so it may run from parallel mod
- * setup; targets are matched in the order they were registered and the first match wins.
+ * Forwarder until Horizons switches (lq-118); remove after. Every method delegates to Castle Lib's
+ * {@link dev.movingcastle.castlelib.shared.claw.ClawTargets}; the signatures are those of Gadomancy 0.17.x.
  */
+@Deprecated
 public final class ClawTargets {
-    private static final List<ClawTarget> TARGETS = new CopyOnWriteArrayList<>();
-
     private ClawTargets() {
     }
 
-    /** Appends a target. Call on both sides (common setup): a claw's comparator and its start check read the list on the server only, but a shared setup keeps the sides alike. */
+    /** Forwarder until Horizons switches (lq-118); remove after. */
+    @Deprecated
     public static void register(ClawTarget target) {
-        TARGETS.add(target);
+        dev.movingcastle.castlelib.shared.claw.ClawTargets.register(target);
     }
 
-    /** The first target that matches the block at {@code pos}, or null. */
+    /** Forwarder until Horizons switches (lq-118); remove after. */
+    @Deprecated
     @Nullable
     public static ClawTarget find(Level level, BlockPos pos) {
-        BlockState state = level.getBlockState(pos);
-        if (state.isAir()) {
+        dev.movingcastle.castlelib.shared.claw.ClawTarget found = dev.movingcastle.castlelib.shared.claw.ClawTargets.find(level, pos);
+        if (found == null) {
             return null;
         }
-        BlockEntity be = level.getBlockEntity(pos);
-        for (ClawTarget target : TARGETS) {
-            if (target.matches(level, pos, state, be)) {
-                return target;
-            }
-        }
-        return null;
+        return found instanceof ClawTarget old ? old : new Wrapped(found);
     }
 
-    /**
-     * The owner of the Infusion Claw working on the target at {@code targetPos} (the claw sits directly above it), or null when no claw is
-     * there or it has no owner. A target's {@link ClawTarget#click} may use it to credit the job to the owner; the fake player's own UUID
-     * is not the owner's.
-     */
+    /** Forwarder until Horizons switches (lq-118); remove after. */
+    @Deprecated
     @Nullable
     public static UUID clawOwner(Level level, BlockPos targetPos) {
-        return level.getBlockEntity(targetPos.above()) instanceof InfusionClawEntity claw ? claw.ownerId() : null;
+        return dev.movingcastle.castlelib.shared.claw.ClawTargets.clawOwner(level, targetPos);
     }
 
-    /** For tests: removes a target registered earlier. */
+    /** Forwarder until Horizons switches (lq-118); remove after. */
+    @Deprecated
     public static void unregister(ClawTarget target) {
-        TARGETS.remove(target);
+        dev.movingcastle.castlelib.shared.claw.ClawTargets.unregister(target);
+    }
+
+    /** Presents a Castle Lib target (Gadomancy's own, say) under the old interface for {@link #find}. */
+    private record Wrapped(dev.movingcastle.castlelib.shared.claw.ClawTarget inner) implements ClawTarget {
+        @Override
+        public boolean matches(Level level, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity) {
+            return inner.matches(level, pos, state, blockEntity);
+        }
+
+        @Override
+        public boolean costsVis() {
+            return inner.costsVis();
+        }
+
+        @Override
+        public boolean isWorking(Level level, BlockPos pos) {
+            return inner.isWorking(level, pos);
+        }
+
+        @Override
+        public int comparatorOutput(Level level, BlockPos pos) {
+            return inner.comparatorOutput(level, pos);
+        }
+
+        @Override
+        public void addInstability(ServerLevel level, BlockPos pos, int amount) {
+            inner.addInstability(level, pos, amount);
+        }
+
+        @Override
+        public boolean click(ServerLevel level, BlockPos pos, ItemStack wand, Player fake) {
+            return inner.click(level, pos, wand, fake);
+        }
     }
 }

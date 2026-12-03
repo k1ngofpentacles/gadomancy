@@ -1,0 +1,124 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "thaumichorizons"
+      }
+    }
+  ],
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumaturge:recharge_pedestal"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:node_stabilizer"
+    },
+    {
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "item": "thaumaturge:crystal_aer"
+        },
+        {
+          "item": "thaumaturge:crystal_terra"
+        },
+        {
+          "item": "thaumaturge:crystal_ignis"
+        },
+        {
+          "item": "thaumaturge:crystal_aqua"
+        },
+        {
+          "item": "thaumaturge:crystal_ordo"
+        },
+        {
+          "item": "thaumaturge:crystal_perditio"
+        }
+      ]
+    },
+    {
+      "item": "thaumaturge:void_seed"
+    },
+    {
+      "item": "thaumaturge:stone_ancient"
+    },
+    {
+      "item": "thaumaturge:nitor_yellow"
+    },
+    {
+      "item": "thaumaturge:primal_charm"
+    },
+    {
+      "item": "thaumaturge:paving_stone_barrier"
+    },
+    {
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "item": "thaumaturge:crystal_aer"
+        },
+        {
+          "item": "thaumaturge:crystal_terra"
+        },
+        {
+          "item": "thaumaturge:crystal_ignis"
+        },
+        {
+          "item": "thaumaturge:crystal_aqua"
+        },
+        {
+          "item": "thaumaturge:crystal_ordo"
+        },
+        {
+          "item": "thaumaturge:crystal_perditio"
+        }
+      ]
+    },
+    {
+      "item": "thaumaturge:void_seed"
+    },
+    {
+      "item": "thaumaturge:stone_ancient"
+    },
+    {
+      "item": "thaumaturge:nitor_yellow"
+    },
+    {
+      "item": "thaumaturge:primal_charm"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 42
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 22
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 38
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 28
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 14
+    }
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "gadomancy:node_manipulator",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "gadomancy:node_manipulator"
+  }
+}

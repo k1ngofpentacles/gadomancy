@@ -1,7 +1,6 @@
 package dev.movingcastle.gadomancy.registry;
 
 import dev.movingcastle.gadomancy.Gadomancy;
-import dev.movingcastle.gadomancy.golem.CarriedEssentia;
 import dev.movingcastle.gadomancy.growing.GrowingState;
 import java.util.function.Supplier;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -12,13 +11,6 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 public final class GAttachments {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
             DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, Gadomancy.MODID);
-
-    /** The essentia a host golem carries: saved with the golem, synced to its trackers by NeoForge (no payload of ours). */
-    public static final Supplier<AttachmentType<CarriedEssentia>> CARRIED_ESSENTIA = ATTACHMENTS.register("carried_essentia",
-            () -> AttachmentType.builder(() -> CarriedEssentia.PLACEHOLDER)
-                    .serialize(CarriedEssentia.CODEC)
-                    .sync(CarriedEssentia.STREAM_CODEC)
-                    .build());
 
     /**
      * G4-3: a growing node's state, on the host's node block entity (and on a host jar node that holds one). Having it is what makes a node growing. Saved

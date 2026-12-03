@@ -28,7 +28,9 @@
       "text": "research.gadomancy.node_manipulator.stage_1",
       "recipes": [
         "gadomancy:infusion/node_manipulator",
-        "gadomancy:infusion/randomization_focus"
+        "gadomancy:infusion/node_manipulator_no_horizons",
+        "gadomancy:infusion/randomization_focus",
+        "gadomancy:infusion/randomization_focus_no_horizons"
       ]
     },
     {

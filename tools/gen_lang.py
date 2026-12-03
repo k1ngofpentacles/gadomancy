@@ -197,31 +197,15 @@ L[f'research.{NS}.essentia_condenser.stage_0'] = join(
     fix3(o('gadomancy.research_page.ESSENTIA_COMPRESSOR.1')).strip(), fix3(o('gadomancy.research_page.ESSENTIA_COMPRESSOR.2')))
 L[f'research.{NS}.essentia_condenser.stage_1'] = join(
     fix3(o('gadomancy.research_page.ESSENTIA_COMPRESSOR.4')).replace('200 essentia', '800 essentia'),
+    # USER card 2026-12-03 (split): the condenser starts with Interstice's essentia seals; no tubes, as the original.
     fix3(o('gadomancy.research_page.ESSENTIA_COMPRESSOR.6')) +
-    " A golem with an Essentia Fill seal on one of the four sides of the middle block can pour essentia in (see Alchemy Seals).",
+    " The first essentia must be brought by a golem: with Interstice, a golem with an Essentia Fill seal on one of the four sides of"
+    " the middle block can pour essentia in (see Interstice's Alchemy Seals).",
     fix3(o('gadomancy.research_page.ESSENTIA_COMPRESSOR.8')),
     fix3(o('gadomancy.research_page.ESSENTIA_COMPRESSOR.9')).replace('3000 per aspect', '12000 per aspect'))
 
-# ---------------------------------------------------------------- Alchemy Seals: the essentia golems (G3-E1)
-# New English (the original's Alchemy golem core text is Thaumcraft's and is not copied; the mechanic is credited in CREDITS.md).
-L[f'item.{NS}.seal_essentia_draw'] = 'Control Seal: Essentia Draw'
-L[f'item.{NS}.seal_essentia_fill'] = 'Control Seal: Essentia Fill'
-L[f'research.{NS}.alchemy_seals.title'] = 'Alchemy Seals'
-L[f'research.{NS}.alchemy_seals.stage_0'] = (
-    "A golem's hands were made for things you can hold, but its body can be taught to carry a measure of essentia as well. "
-    "Two seals carry the lesson: one marks where the golem draws essentia from, and the other where it pours it out. "
-    "The golem carries one aspect at a time, only with its hands empty, and a sturdier golem, or one fitted with the hauler "
-    "addon, carries more. What it carries is shown as a jar in front of it, and is lost with the golem if it is destroyed or picked up.")
-L[f'research.{NS}.alchemy_seals.stage_1'] = join(
-    "Essentia Draw goes on a jar, a reservoir, or any block that gives essentia on the face it is set on. Set on the block "
-    "below a stack of alembics, it takes from the whole stack, the topmost first. It takes as much as the golem can carry of "
-    "one aspect.",
-    "Essentia Fill goes on a jar or on any block that takes essentia on that face, such as the middle of a condenser. A sealed jar "
-    "fills every jar connected to it as well. It first seeks a labeled jar of that aspect that is not full, then an empty labeled "
-    "jar, then a full labeled void jar. After those come an unlabeled jar of that aspect that is not full, an empty unlabeled jar, "
-    "an unlabeled void jar holding that aspect, and last an empty void jar. Of each kind the nearest is filled first.",
-    "Each seal is an infusion: a Control Seal: Empty (Draw) or a Control Seal: Store (Fill) in the middle, around it a warded jar "
-    "and three glass bottles.")
+# lq-146: the pylon column's pinned crystal entity (named for Jade and the death messages).
+L[f'entity.{NS}.pylon_crystal'] = 'Pylon Crystal'
 
 # ---------------------------------------------------------------- Infusion Claw and Book of Knowledge (G3-4)
 CLAW_DROPPED = '<BR>This device can also be used to automate production of Thaumonomicons and Crucibles'
@@ -339,8 +323,8 @@ L[f'research.{NS}.ethereal_familiar.stage_1'] = join(
     'By infusing large amounts of magic and a few binding agents into the essentia crystals that wisps leave behind, an artificial wisp can be '
     'created. This Ethereal "Familiar" will anchor to its wearer\'s aura and act similarly to a turret when it is worn in the necklace slot, '
     'shooting sparks at any hostile creature it can see near its wearer, not only those that attack. What it kills counts as the wearer\'s '
-    'kill, with the experience and the drops, and a struck creature may turn on the wearer. Only the first familiar worn acts. It draws a '
-    'little vis from the aura where its wearer stands; when that aura is drained it rests. It is considerably weaker and slower than its wild '
+    'kill, with the experience and the drops, and a struck creature may turn on the wearer. Only the first familiar worn acts. '
+    'It is considerably weaker and slower than its wild '
     'counterparts, however you feel that there are definitely methods of strengthening it.',
     'Its plain sparks cost nothing more, but every upgrade\'s strike, one in three, is paid for from the wands the wearer carries: those '
     'in the pack first, the last of them first, then one held in the other hand, then one worn on the body. It should be noted that the familiar is also not strong enough to survive '

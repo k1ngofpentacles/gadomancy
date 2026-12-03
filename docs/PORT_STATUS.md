@@ -47,7 +47,7 @@ finished entry lets the reader page back through all stages. The seventh (balanc
 - "concealed" is `hidden`, "special" is `round`; "secondary" has no equivalent.
 - The wand exclusion tag; the original had no bracelets.
 - Earth and entropy cores are not marked "unused" (Concilium's gems use them). Their undo recipes exist as in the original but load only without Concilium (answer 18); the Core Cleaning page therefore lists the six washes only.
-- The infusion uses the tag `c:balanced_shards`, filled by Thaumic Horizons; Gadomancy does not require Horizons.
+- With Thaumic Horizons the infusion takes four of its Balanced Shards (tag `c:balanced_shards`); without it (`infusion/aura_core_no_horizons`) any four Thaumaturge essentia crystals (USER 2026-12-03, Forbidden Magic's pattern). Gadomancy does not require Horizons.
 
 ### Needs in-game testing
 
@@ -468,3 +468,14 @@ Text only, in `tools/gen_lang.py` (the user's rules of 2026-12-01: entries descr
 - **Golemic Shielding** stage 2: one sentence names what the shield lets through (drowning, wither, starvation, the void: G2 Q5).
 - **Lux** ("Stops monster spawning in the area") left: still true; the per-dimension rule (G1-3 Q2) only drops the original's same-coordinates leak into other dimensions.
 - Style: British spellings, digits one to twelve, "mod"/"curios"/"offhand", UI openers ("Right-click", "Sneak", "Click"), "Forming:" labels, semicolons and over-long sentences rewritten in ours (alchemy seals, aura core, pylon, dropper, sticky and mirrored jars, manipulator, gate, familiar, Thaumic Sight, Armor Disguise, Core Cleaning). Lint 10 FAIL / 24 WARN -> 0 FAIL / 10 WARN.
+
+## 0.18.0 split (2026-12-03): the unfinished additions leave the port
+
+- **What left** (user ruling, `docs/design/split-finished-review.md:65-66`): the essentia golem seals with the golem carry (`registry/GSeals`, `golem/CarriedEssentia`, `EssentiaCarry`, `EssentiaDrawBehavior`, `EssentiaFillBehavior`, `EssentiaSpots`, `client/GolemCarryRenderer`, `mixin/client/GolemRendererMixin`, the `CARRIED_ESSENTIA` attachment, the two seal items with their models, textures, infusions, aspects, the research entry `alchemy_seals`, their lang keys, `tools/gen_g3_golems.py`) and the familiar aura upkeep (`UPKEEP_*`, `drawUpkeep`). The sections "G3-E1" and the upkeep paragraph of "G5-1" above describe code that is gone from this jar.
+- **Where it goes:** Interstice, rebuilt from this module git history (the tree before this step is the 0.17.3 commit). Moved tests and QA checks wait in `tools/pack-test/pending/gadomancy-split/`.
+- **Upkeep is now a hook:** `FamiliarController.setUpkeep(Upkeep)` (`draw`, `period`, `retry`). With none set the familiar is always active, as the original. Interstice registers the aura upkeep. The familiar research text no longer mentions drawing vis from the aura; the condenser research page no longer mentions the Essentia Fill seal.
+- **Castle Lib helpers:** the claw target list (`shared.claw.ClawTarget`, `ClawTargets`, with the owner lookup set at setup) and the add-on aspect packs (`shared.aspect.AddonAspectPacks`, called from an `AddPackFindersEvent` listener) now come from Castle Lib; `castlelib` is a compile dependency and a required mod at `[0.7.8.1,)`. The packs stay in this jar.
+- **Forwarders:** `api/ClawTarget` and `api/ClawTargets` stay as `@Deprecated` forwarders to Castle Lib until Horizons switches (lq-118); nothing in Gadomancy calls them. `ClawTargets.find` keeps its old return type, wrapping a Castle Lib target that is not an old-interface one; `MatrixClawTarget` and `SalisClawTarget` are no longer `final` so a test may still test them with `instanceof` through the old interface.
+- **lq-146:** lang key `entity.gadomancy.pylon_crystal` = "Pylon Crystal".
+- **Fallback recipes without Horizons (0.18.0, USER card 2026-12-03):** every recipe that used `c:balanced_shards` (Aura Core) or `c:balanced_crystal_clusters` (Node Manipulator, Randomization Focus: the Mixed Crystal Cluster) is written twice by `tools/genlib.py` `infusion()`: under its id with `neoforge:mod_loaded thaumichorizons` (Horizons' Balanced Shard / Balanced Crystal Cluster), and as `<id>_no_horizons` with the opposite condition: any essentia crystal / any of the six `thaumaturge:crystal_<primal>` clusters. The research pages list both ids. Unchanged: the balanced attunement wand strike stays Horizons-only.
+- **Not testable here:** the condenser has no way to receive its first essentia in this port alone (the original used the golem); an Interstice step must give it one.

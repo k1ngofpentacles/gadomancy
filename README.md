@@ -23,17 +23,10 @@ Beta: the port is complete but not yet played through in game. Minecraft 1.21.1,
 
 - **Balanced attunement:** the Aura Core can attune to balanced crystal clusters (when Thaumic Horizons' balanced clusters are present).
 - **Enervation Field Emitter:** an ordo-fed jar block that keeps a field around it free of explosions, ender teleports and mob griefing.
-- **Infusion Claw target list:** other mods can add things the claw infuses (an open API).
+- **Infusion Claw target list:** other mods can add things the claw infuses (an open API, now in Castle Lib).
 - **Jade lines** (optional): the Infusion Claw's owner and the Mirrored Jar's network name.
 - **Familiar sight check:** the familiar's attacks use a sight check the original did not have.
 - **Add-on aspect packs:** research entries use Thaumic Additions and Forbidden Magic aspects when those mods are loaded.
-
-## Experimental (moving to Interstice)
-
-These additions are still in this jar and are planned to move to Interstice, a separate content mod.
-
-- **Essentia golems and Alchemy Seals:** golems that draw essentia from jars and fill them (placeholder look).
-- **Familiar aura upkeep:** the familiar drains 1 vis per 200 ticks from the aura (values provisional).
 
 ## Requirements
 

@@ -22,7 +22,7 @@ CLUSTER = {t: f'{T}:crystal_{p}' for t, p in TYPES.items()}
 # RegisteredRecipes.recipeAuraCore: catalyst primal charm; 4 balanced shards and 8 thaumium ingots; aura 9, magic 19, eldritch 17, void 34.
 infusion('aura_core', 'aura_core',
          [('auram', 9), ('praecantatio', 19), ('alienis', 17), ('vacuos', 34)],
-         it('primal_charm'), [{'tag': 'c:balanced_shards'}] * 4 + [it('ingot_thaumium')] * 8, 6, 'aura_core')
+         it('primal_charm'), [dict(SHARD_TAG)] * 4 + [it('ingot_thaumium')] * 8, 6, 'aura_core')
 
 def core(kind):
     return {'type': 'neoforge:components', 'items': f'{NS}:aura_core', 'components': {f'{NS}:core_type': kind}}
@@ -45,14 +45,14 @@ for t in UNUSED:
 # draws blocks only, so only the cluster is drawn; the wand and the blank core are named in each stage's text).
 AURA_STAGES = 2 + 7
 entry('aura_core', -1, 6, f'{NS}:aura_core', [f'{T}:infusion', f'{T}:metallurgy'],
-      [('auram', 22), ('praecantatio', 10)] + [(p, 8) for p in PRIMALS], [f'{NS}:infusion/aura_core'],
+      [('auram', 22), ('praecantatio', 10)] + [(p, 8) for p in PRIMALS], both(f'{NS}:infusion/aura_core'),
       meta=['hidden', 'round'], complexity=2, stages=AURA_STAGES)
 path = f'data/{NS}/thaumaturge/research_entry/aura_core.json'
 e = r(path)
 # the infusion recipe belongs to stage 1 (the original's page 2), not to the last stage
 for s in e['stages']:
     s.pop('recipes', None)
-e['stages'][1]['recipes'] = [f'{NS}:infusion/aura_core']
+e['stages'][1]['recipes'] = both(f'{NS}:infusion/aura_core')
 # page 4: RegisteredRecipes.createAuraCoreRecipes. Cost 84 of the cluster's primal, or 14 of each for the seventh (balanced) display.
 # Layout 3 x 2 x 3 as the original; the host lists cells top layer first, then z high to low, then x high to low: the cluster is the
 # middle of the top layer (original cell 13); the wand (cell 4) and the blank core (cell 14) are items, which the host does not draw.

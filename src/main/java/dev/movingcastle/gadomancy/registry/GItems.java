@@ -2,7 +2,6 @@ package dev.movingcastle.gadomancy.registry;
 
 import dev.movingcastle.gadomancy.Gadomancy;
 import com.leclowndu93150.thaumaturge.content.essentia.jar.JarItem;
-import com.leclowndu93150.thaumaturge.content.golem.ItemSealPlacer;
 import dev.movingcastle.gadomancy.item.AuraCore;
 import dev.movingcastle.gadomancy.packager.PackageItem;
 import dev.movingcastle.gadomancy.jar.MirroredJarItem;
@@ -82,13 +81,6 @@ public final class GItems {
 
     public static final DeferredItem<BlockItem> REDIRECTION_FOCUS = ITEMS.registerSimpleBlockItem("redirection_focus", GBlocks.REDIRECTION_FOCUS,
             new Item.Properties());
-
-    // ---------------------------------------------------------------- G3-E1: the essentia golem seals (placers of the seals in GSeals)
-
-    public static final DeferredItem<ItemSealPlacer> SEAL_ESSENTIA_DRAW = ITEMS.register("seal_essentia_draw",
-            () -> new ItemSealPlacer(Gadomancy.id("essentia_draw"), new Item.Properties()));
-    public static final DeferredItem<ItemSealPlacer> SEAL_ESSENTIA_FILL = ITEMS.register("seal_essentia_fill",
-            () -> new ItemSealPlacer(Gadomancy.id("essentia_fill"), new Item.Properties()));
 
     // ---------------------------------------------------------------- G3-3: the Essentia Condenser and the Element of Darkness
 

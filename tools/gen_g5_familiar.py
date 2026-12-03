@@ -159,7 +159,7 @@ def aug_entry(name, col, row, icon, parents, notes, levels):
 
 
 BASE = f'{NS}:ethereal_familiar'
-# Lightning Impact: original cell (4, -1) holds alchemy_seals here, so (3, -1) (free, its parent line crosses no icon). Notes: WEATHER 4,
+# Lightning Impact: original cell (4, -1) held the Alchemy Seals entry here (now gone), so (3, -1) (free, its parent line crosses no icon). Notes: WEATHER 4,
 # WEAPON 4, AIR 8. Weather is thaumadditions:ventus note(4) = 2; the main data carries the host fallback aer = ceil(2 x 1.5) = 3 (merged with
 # AIR's note 3 = 6), the ventus entry is the pack resourcepacks/addon_thaumadditions (same id, replaces the fallback when the add-on is loaded).
 aug_entry('shock', 3, -1, 'lightning', [BASE], [('aer', 4), ('aversio', 4), ('aer', 8)], 3)

@@ -7,7 +7,7 @@ import com.leclowndu93150.thaumaturge.content.recipe.dust.DustTriggerSwapQueue;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTRecipeTypes;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
-import dev.movingcastle.gadomancy.api.ClawTarget;
+import dev.movingcastle.castlelib.shared.claw.ClawTarget;
 import java.util.Optional;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -31,7 +31,7 @@ import net.minecraft.world.phys.Vec3;
  * transformation with a fresh salis mundus stack that is never taken from anywhere, gated on the owner's research the way the host gates it.
  * Not working, so the comparator is 0 and there is no instability (the original's default behaviour).
  */
-public final class SalisClawTarget implements ClawTarget {
+public class SalisClawTarget implements ClawTarget {
     /** The host's own swap delay (SalisMundusItem.SWAP_DELAY_TICKS, private). */
     private static final int SWAP_DELAY_TICKS = 50;
 

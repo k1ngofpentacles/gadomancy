@@ -56,16 +56,15 @@ versionRange = "[15.10,)"
 ordering = "NONE"
 side = "BOTH"
 
-# Research tab background drawn as one copy by Castle Lib's hook, from assets/gadomancy/castlelib/research_backgrounds.json; data only, no compile dependency.
+# Research tab background drawn as one copy by Castle Lib's hook, from assets/gadomancy/castlelib/research_backgrounds.json. Also a compile
+# dependency since the split (0.18.0): the claw target API (shared.claw) and the add-on aspect packs (shared.aspect).
 [[dependencies.gadomancy]]
 modId = "castlelib"
 type = "required"
-versionRange = "[0.2.0,)"
+versionRange = "[0.7.8.1,)"
 ordering = "AFTER"
 side = "BOTH"
 
-# G3-E1 look: gives the host golem renderer the jar a golem carries, so the host model holds it (optional, client only;
-# without it GolemCarryRenderer draws the jar itself).
 [[mixins]]
 config = "gadomancy.client.mixins.json"
 
